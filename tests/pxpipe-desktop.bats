@@ -26,12 +26,23 @@ setup() {
     # PowerShell's shortcut writer, mocked: logs the env it got, writes the .lnk.
     export TW_STARTUP_DIR="$HOME/Startup"
     printf '#!/usr/bin/env bash\necho "powershell LNK=$LNK TGT=$TGT ARGS=$ARGS" >> "%s"\n[[ -n "$LNK" ]] && touch "$(cygpath -u "$LNK")"\nexit 0\n' "$CALLS" > "$MOCK_BIN/powershell"
-    # The launcher "starts" both proxies; curl answers once they are up.
-    printf '#!/usr/bin/env bash\necho launched >> "%s"; touch "%s/up"\n' "$CALLS" "$HOME" > "$MOCK_BIN/launcher"
+    # The launcher "starts" both proxies and the watchdog (the test's own live
+    # pid stands in for it); curl answers once they are up.
+    printf '#!/usr/bin/env bash\necho launched >> "%s"; touch "%s/up"; mkdir -p "%s/.pxpipe"; echo %s > "%s/.pxpipe/watchdog.pid"\n' "$CALLS" "$HOME" "$HOME" "$$" "$HOME" > "$MOCK_BIN/launcher"
     cat > "$MOCK_BIN/curl" <<EOF
 #!/usr/bin/env bash
 [[ -f "$HOME/up" ]] || exit 7
 printf 200
+EOF
+    # schtasks, mocked: /Create keeps the XML, /Query answers, /Delete forgets.
+    cat > "$MOCK_BIN/schtasks" <<EOF
+#!/usr/bin/env bash
+echo "schtasks \$*" >> "$CALLS"
+case "\$1" in
+    /Create) cp "\$(cygpath -u "\$5")" "$HOME/task.xml" ;;
+    /Query)  [[ -f "$HOME/task.xml" ]] ;;
+    /Delete) rm -f "$HOME/task.xml" ;;
+esac
 EOF
     chmod +x "$MOCK_BIN"/*
     export TW_PXPIPE_LAUNCHER="$MOCK_BIN/launcher"
@@ -73,10 +84,20 @@ env_of() {
     [ "$status" -eq 0 ]
     [ -f "$HOME/Startup/tokenwar-pxpipe-desktop.lnk" ]
     grep -q 'powershell LNK=.*tokenwar-pxpipe-desktop.lnk TGT=.*mintty.exe ARGS=-w hide -e /usr/bin/bash -l ".*pxpipe-desktop.sh" run' "$CALLS"
+    grep -q 'schtasks /Create /TN tokenwar-pxpipe-watchdog /XML .* /F' "$CALLS"
+    local xml; xml="$(iconv -f UTF-16 -t UTF-8 "$HOME/task.xml")"
+    [[ "$xml" == *"<Interval>PT5M</Interval>"* ]]
+    [[ "$xml" == *"<LogonType>InteractiveToken</LogonType>"* ]]
+    [[ "$xml" == *"<ExecutionTimeLimit>PT0S</ExecutionTimeLimit>"* ]]
+    [[ "$xml" == *'<Command>'*'mintty.exe</Command>'* ]]
+    [[ "$xml" == *'<Arguments>-w hide -e /usr/bin/bash -l &quot;'*'pxpipe-desktop.sh&quot; run</Arguments>'* ]]
     run bash "$SCRIPT" status
     [ "$status" -eq 0 ]
+    [[ "$output" == *"backstop: scheduled task tokenwar-pxpipe-watchdog"* ]]
     run bash "$SCRIPT" off
     [ ! -e "$HOME/Startup/tokenwar-pxpipe-desktop.lnk" ]
+    [ ! -f "$HOME/task.xml" ]
+    grep -q 'schtasks /Delete /TN tokenwar-pxpipe-watchdog /F' "$CALLS"
 }
 
 @test "off: removes only our keys, and leaves a foreign proxy alone" {
@@ -132,4 +153,49 @@ env_of() {
     run bash "$BATS_TEST_DIRNAME/../scripts/tokenwar.sh" pxpipe desktop bogus
     [ "$status" -eq 2 ]
     [[ "$output" == *"usage: tokenwar pxpipe desktop on|off|status"* ]]
+}
+
+@test "run: restarts a dead proxy and logs its exit code" {
+    printf '#!/usr/bin/env bash\necho node-ran >> "%s"; exit 3\n' "$CALLS" > "$MOCK_BIN/node"
+    chmod +x "$MOCK_BIN/node"
+    TW_PXPIPE_RUN_ONCE=1 run bash "$SCRIPT" run
+    [ "$status" -eq 0 ]
+    grep -qx node-ran "$CALLS"
+    grep -q 'desktop proxy exited (3)' "$HOME/.pxpipe/desktop.log"
+    [ ! -f "$HOME/.pxpipe/watchdog.pid" ]
+}
+
+@test "run: waits without restarting while a proxy answers" {
+    touch "$HOME/up"
+    printf '#!/usr/bin/env bash\necho node-ran >> "%s"\n' "$CALLS" > "$MOCK_BIN/node"
+    chmod +x "$MOCK_BIN/node"
+    TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
+    [ "$status" -eq 0 ]
+    ! grep -q node-ran "$CALLS" 2>/dev/null
+}
+
+@test "run: a second watchdog exits at once" {
+    mkdir -p "$HOME/.pxpipe"
+    sleep 30 & local pid=$!
+    echo "$pid" > "$HOME/.pxpipe/watchdog.pid"
+    run bash "$SCRIPT" run
+    kill "$pid" 2>/dev/null
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"watchdog already running (pid $pid)"* ]]
+}
+
+@test "run: trims a log past 1 MB to its tail" {
+    touch "$HOME/up"
+    mkdir -p "$HOME/.pxpipe"
+    yes 'old log line padding padding padding padding' | head -n 30000 > "$HOME/.pxpipe/desktop.log"
+    TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
+    [ "$status" -eq 0 ]
+    [ "$(wc -l < "$HOME/.pxpipe/desktop.log")" -le 2001 ]
+    grep -q 'watchdog started' "$HOME/.pxpipe/desktop.log"
+}
+
+@test "status flags a missing watchdog" {
+    touch "$HOME/up"
+    run bash "$SCRIPT" status
+    [[ "$output" == *"watchdog: not running"* ]]
 }

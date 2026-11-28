@@ -39,6 +39,12 @@ if (process.argv.includes("--ca-path")) {
 
 const log = (msg) => console.log(`[${new Date().toISOString()}] ${msg}`);
 
+// Say why we stop, so the log explains a dead proxy. Non-zero: the watchdog restarts us.
+for (const sig of ["SIGTERM", "SIGINT", "SIGHUP"]) {
+  process.on(sig, () => { log(`stopped by ${sig}`); process.exit(1); });
+}
+process.on("uncaughtException", (err) => { log(`crashed: ${err?.stack || err}`); process.exit(1); });
+
 const pxpipeUp = () => new Promise((resolve) => {
   const req = get({ host: "127.0.0.1", port: PXPIPE_PORT, path: "/", timeout: 2000 }, (res) => {
     res.resume();

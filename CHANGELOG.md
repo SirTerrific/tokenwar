@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+### Added
+- `pxpipe-desktop.sh`: per-user scheduled task `tokenwar-pxpipe-watchdog` (no admin) runs
+  the watchdog every 5 min, so the proxy comes back even when its whole process tree is
+  killed. `on` creates it, `off` removes it, `status` reports it.
+
+### Changed
+- `pxpipe-desktop.sh run` is a watchdog that never stops on its own: it waits while
+  another proxy holds the port and takes over if it dies. One watchdog at a time
+  (`~/.pxpipe/watchdog.pid`); `on` starts one even when a proxy already answers.
+- Every proxy exit is logged (exit code, signal, crash stack); `desktop.log` is trimmed
+  to its last 2000 lines past 1 MB. `status` flags a missing watchdog.
+
 ### Fixed
 - `--version` failures of a provider CLI no longer abort `status`, `check-updates`, `gain`
   (no more `set -o pipefail` side effect from `lib/providers.sh`).
