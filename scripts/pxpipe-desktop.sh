@@ -56,7 +56,7 @@ launch_hidden() {
         "$TW_PXPIPE_LAUNCHER"; return
     fi
     if tw_is_windows; then
-        "$(cygpath -u "$(mintty_path)")" -w hide -e /usr/bin/bash -l "$(tw_node_path "${SCRIPT_DIR}/pxpipe-desktop.sh")" run &
+        "$(cygpath -u "$(mintty_path)")" -w hide -e /usr/bin/bash -l "$(tw_node_path "${SCRIPT_DIR}/pxpipe-desktop.sh")" run </dev/null >/dev/null 2>&1 &
     else
         nohup bash "${SCRIPT_DIR}/pxpipe-desktop.sh" run >/dev/null 2>&1 &
     fi

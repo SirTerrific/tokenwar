@@ -17,6 +17,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
   to its last 2000 lines past 1 MB. `status` flags a missing watchdog.
 
 ### Fixed
+- `pxpipe-desktop.sh on` on Windows no longer hangs when its output is piped: the
+  hidden watchdog no longer inherits the caller's stdin/stdout/stderr.
 - `--version` failures of a provider CLI no longer abort `status`, `check-updates`, `gain`
   (no more `set -o pipefail` side effect from `lib/providers.sh`).
 - `install.sh` no longer overwrites an unparseable `settings.json`; it warns and leaves it.
