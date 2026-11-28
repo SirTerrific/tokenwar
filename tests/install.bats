@@ -560,6 +560,9 @@ EOF
     mkdir -p "$TOKENWAR_DIR/scripts/lib"
     cp "$BATS_TEST_DIRNAME/../scripts/lib/osdetect.sh" "$TOKENWAR_DIR/scripts/lib/"
     export TW_STARTUP_DIR="$HOME/startup"; mkdir -p "$TW_STARTUP_DIR"
+    # `off` deletes the scheduled task: never let it reach the real one on the host.
+    printf '#!/usr/bin/env bash\necho "schtasks $*" >> "%s/schtasks.calls"\nexit 0\n' "$HOME" > "$MOCK_BIN/schtasks"
+    chmod +x "$MOCK_BIN/schtasks"
     node -e '
         const fs = require("fs"), f = process.argv[1];
         const s = JSON.parse(fs.readFileSync(f, "utf8"));
@@ -571,6 +574,9 @@ EOF
     run grep -c 'HTTPS_PROXY' "$HOME/.claude/settings.json"
     [ "$output" = "0" ]
     grep -q '"KEEP"' "$HOME/.claude/settings.json"
+    if [[ "$(uname -s)" == MINGW* || "$(uname -s)" == MSYS* ]]; then
+        grep -q 'schtasks /Query /TN tokenwar-pxpipe-watchdog' "$HOME/schtasks.calls"
+    fi
 }
 
 @test "a CLAUDE.md block with BEGIN but no END is left untouched, not truncated" {
