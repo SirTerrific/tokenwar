@@ -16,12 +16,14 @@ sources:
     resource: repo://tests/gain.bats
   - id: openwiki-source-9666ee7208c6e3243cdfb1e6
     resource: repo://tests/history.bats
+  - id: openwiki-source-5ebaf224a069bbffdbe49021
+    resource: repo://tests/providers.bats
   - id: openwiki-source-44ae2da287d0f1976ea724ce
     resource: repo://tests/sqlite_helper.bash
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:51:57.686Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 ---
 
 # Test suite and CI
@@ -122,6 +124,16 @@ ponytail, pxpipe, graphify) and every registered provider appears in the
 output. This catches a tool that was added to the text output but left out of
 the JSON. Exit codes are ignored on purpose, because a bare runner has none of
 the tools installed. The step only checks the shape of the output.
+
+**Time-zone tests.** Tests that depend on a local time zone (for example
+`tw_sql_local_month` in `tests/providers.bats`, including a daylight-saving
+month boundary) set `TZ` to a POSIX rule such as `EST5EDT,M3.2.0,M11.1.0`. IANA
+names like `America/Toronto` work on Linux but are ignored by SQLite's
+`localtime` on Windows, and some Linux runners ship without that zone file.
+
+**Pre-push routine used by the maintainer.** `shellcheck -S warning`, the full
+bats suite in both Windows modes (one suite at a time, never in parallel), then
+the Linux job through `act push -j test`.
 
 The workflow runs on a push to any branch (this fork is a solo working copy, so
 feature branches are never opened as pull requests), on pull requests to `main`,

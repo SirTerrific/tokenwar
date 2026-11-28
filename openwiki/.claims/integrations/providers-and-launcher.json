@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b3c7e3c8466548d7d047de61f6fea9b8f0a7f8fbb5d7f22515dafe9185b7e105",
+  "pageVersion": "sha256:f342e9742a7b04ab856adb0f1fa8406e41346164d7d3ef2f229feece232fac8e",
   "claims": [
     {
       "id": "claim_2c4dbae0f4b34eb2bbf98cc58e98055b",
@@ -55,12 +55,12 @@
       "statement": "install.sh wraps codex, gemini, kimi, opencode and copilot in shell functions that run tokenwar-launch.sh before the real CLI, routes claude through pxpipe-claude.sh, and writes the functions against TOKENWAR_DIR (written out in full when custom).",
       "evidence": [
         {
-          "resource": "repo://install.sh#L285-L330",
-          "version": "repo-lines-v1:sha256:e67dd908dba98d54e702ac4c239da34eebd63b0883605874aec4b081c1105255:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDgxODdhOWU1NDExNDE4MjY2ZmEyZTQzNGE4Y2E4NzhlNWIwZGEzMWEyNTFkN2ZhMDBkNTFjMTIxMmJhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODNmYjhiMjA2NTAzN2RiNjg0ZmQ3OGZhZjg4NTNmNTE4NjVkOTc3ZTQzMGI2ZGRkNzJhMDQ5YzQ0NWRlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTU0ODJkYjFkZWQ0YmFlNmU0M2M2OGM3YjM2MzM3M2Q3ZmVlMjljZmI1NTZiNDI3MDcxZTc2MDRkYWRkNzgifQ"
+          "resource": "repo://install.sh#L296-L337",
+          "version": "repo-lines-v1:sha256:0f134c1826226d6c4790ead09a8881f804543b2a65f41d4a94e0be8edc3512cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDgxODdhOWU1NDExNDE4MjY2ZmEyZTQzNGE4Y2E4NzhlNWIwZGEzMWEyNTFkN2ZhMDBkNTFjMTIxMmJhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODNmYjhiMjA2NTAzN2RiNjg0ZmQ3OGZhZjg4NTNmNTE4NjVkOTc3ZTQzMGI2ZGRkNzJhMDQ5YzQ0NWRlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTU0ODJkYjFkZWQ0YmFlNmU0M2M2OGM3YjM2MzM3M2Q3ZmVlMjljZmI1NTZiNDI3MDcxZTc2MDRkYWRkNzgifQ"
         },
         {
-          "resource": "repo://install.sh#L36-L48",
-          "version": "repo-lines-v1:sha256:29279918f84699ac8e1bbdd3bdfa139344b24f75e7c5327f5572da955cc9e10c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGRjYjE2ZWZhYWRhNGZlOGEzMjkxNTM4OWVkNGViZjhlMjg4YjFjYjgyODk5ZDY5ZmZjN2IwODM0YWRhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTU5OWM1MjlkZTQ5NWFiZDYyNDhlODE3NTlhYjZjOTJiYWVkNmFkODdmZjM0ZTYzNDRiMTY5ZTcwNzkxOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiODdmMjlkNzg5NzI2ZjEzNWQ1YmY0NTkxNmRiYzFjYzRmN2JmZWUxMmI5NDAxOWVmYjY4YmJkODhkZDFhZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwN2FlYjNjMTYzYmZhMDEwNjYzMDlkOTg5MzM0ODc3MWY3MzY0ZTVjZjlhNGQxMGY4YTA0MDVmZGNiNzc2MjQifQ"
+          "resource": "repo://install.sh#L36-L49",
+          "version": "repo-lines-v1:sha256:3be19d8b066379e692683c0f1c796c635032ff48e052731d0ea1e7a0090335fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3ZGRjYjE2ZWZhYWRhNGZlOGEzMjkxNTM4OWVkNGViZjhlMjg4YjFjYjgyODk5ZDY5ZmZjN2IwODM0YWRhZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTU5OWM1MjlkZTQ5NWFiZDYyNDhlODE3NTlhYjZjOTJiYWVkNmFkODdmZjM0ZTYzNDRiMTY5ZTcwNzkxOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiODdmMjlkNzg5NzI2ZjEzNWQ1YmY0NTkxNmRiYzFjYzRmN2JmZWUxMmI5NDAxOWVmYjY4YmJkODhkZDFhZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwN2FlYjNjMTYzYmZhMDEwNjYzMDlkOTg5MzM0ODc3MWY3MzY0ZTVjZjlhNGQxMGY4YTA0MDVmZGNiNzc2MjQifQ"
         }
       ]
     },
@@ -93,7 +93,7 @@
       "statement": "copilot.sh check is read-only, wire applies missing wiring after confirmation, wire --yes skips the prompt, and install.sh --with-copilot delegates to it.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L599-L607",
+          "resource": "repo://install.sh#L602-L610",
           "version": "repo-lines-v1:sha256:3a74744c6ba33a8260712e51091e70f66b542139a873c94a87001913349b7eab:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY5MDRjZjMyYWI5NGRlMDVjNzU0MjVhNjE1MzU2YjUxMTMwN2NmM2E0ZWNkYjk5ZTk2OGUwNzZkOTE4MDg3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgzNjBhYjJjNGU5NTYyOWUxNTdiMTI2MjViNmJjNmI1YmEwMTc4NWQ3YzA5OTViMmNiY2M1ZTYyZWJjMDY2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVmYzQ4ZGU2Yzk3ZTk2M2VkZTVkYzU3ZDZlNmVkMzI0MzMzMzU1YmM2NTk3YzY2ZTQwZjk5MzMyZWUwOGUzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VjMDRjZmVjYTgwZmMxMmNjZTI2N2E0YTM5Y2Y0NGNiZDQyMGZiNGU2ODE2MDg2MTU3ODg2NGE3NjNjOGEwOSJ9"
         },
         {
@@ -122,13 +122,13 @@
         },
         {
           "resource": "repo://tests/copilot.bats",
-          "version": "repo-file-v1:sha256:0a5cb87fefef816963eec2dda0eb848a1d7d6c93bd896ec4bc28ad4cb7a1b00b"
+          "version": "repo-file-v1:sha256:1ac91a1312ad96556a4c4a288573ccb69578074ea92775566ec8b37e16ac6092"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:51:57.686Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

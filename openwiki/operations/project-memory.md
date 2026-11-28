@@ -12,10 +12,10 @@ sources:
     resource: repo://install.sh
   - id: openwiki-source-1e2898c546292dad2bfa5898
     resource: repo://tests/graphify.bats
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:51:57.686Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 ---
 
 # Project memory: graphify and OpenWiki
@@ -45,8 +45,7 @@ Both are opt-in `install.sh` flags (also part of `--all`):
 
 ## Upgrade and status
 
-<!-- openwiki: broken internal link [/openwiki/workflows/upgrade-and-update-check.md] link "/openwiki/workflows/upgrade-and-update-check.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-graphify is one of the seven tracked tools (see [Upgrade and update check](/openwiki/workflows/upgrade-and-update-check.md)), covered by `tests/graphify.bats`:
+graphify is one of the seven tracked tools (see [Upgrade and update check](../workflows/upgrade-and-update-check.md)), covered by `tests/graphify.bats`:
 
 - the statusline shows a green `graphify` badge with its version, red when the CLI is absent, and the update arrow when an update is pending;
 - `check-updates` reads the latest version from the PyPI JSON API and degrades to `unknown` when the registry is unreachable;
@@ -61,6 +60,7 @@ OpenWiki is upgraded by `tokenwar upgrade` via `npm install -g openwiki@latest`;
 |---|---|
 | Triggers | `workflow_dispatch` and daily cron `0 8 * * *` |
 | Checkout | `fetch-depth: 0`, so `openwiki code --update` can diff HEAD against the last documented commit |
+| Key check | A first step surfaces whether the `OPENAI_API_KEY` secret is set; when it is not (forks, fresh clones) every later step is skipped with a notice instead of failing the job |
 | Toolchain | Node 22; `npm install --global openwiki@0.7.2 mermaid@11.16.0 jsdom@29.1.1` (mermaid/jsdom only validate Mermaid diagrams) |
 | Run | `openwiki code --update --print`, provider `openai`, model `gpt-5.6-terra`, `continue-on-error: true`; secrets `OPENAI_API_KEY`, `OPENWIKI_LANGSMITH_API_KEY`, optional `LANGSMITH_API_KEY` tracing |
 | Output | removes `openwiki/.run.json`, then opens a PR on branch `openwiki/update` (`docs: update OpenWiki`) staging `openwiki`, `AGENTS.md`, the workflow, and `CLAUDE.md` only if present |

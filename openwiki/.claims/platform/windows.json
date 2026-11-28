@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2e6fd5b42b10b7f98a5e1e93501463d42040232a1aec10c6310177f1431d33ee",
+  "pageVersion": "sha256:7134388f01ef23afe2f9989052fd5e004aa39a94a53a053ce1c708e3f01ab643",
   "claims": [
     {
       "id": "claim_391c8012600846ac9e9243a9357d3077",
@@ -37,8 +37,8 @@
       "statement": "install.ps1 locates Git Bash (TOKENWAR_BASH first, never System32\\bash.exe), delegates to install.sh, adds bin to the user PATH and best-effort writes a $PROFILE function; -SkipProfile skips both.",
       "evidence": [
         {
-          "resource": "repo://install.ps1#L40-L188",
-          "version": "repo-lines-v1:sha256:162c62a2044d6ee80a52a034d992416a20edc4de9b70c5a0cd5dee8f488ad084:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZmYxMTY5OWY2MDFhODY5YjE4NWFmZjVlNTRhMjI1ZDVhMjA0ZTRlYTMwZjU3Y2VmOGVlNWVjNTFmZjc3NDA1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ODY4YjgyZDA0ZTgzZGI2ZWRiZmExN2RlMjVjM2RmZThlYWMxMzIwMGI4MWJkOGYyYmUxNWFkZjI2NmRhYTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTg4MWFmZjI3YWVmYjkxMTQwMWRkNGI2YTJmZDljYzM3NzRlYmY2ZmZmMDM1MmJhZjUzZGExYjJhZWUwZmQxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1ODg1OGI5MDkwNzkyZDZkOGViMzM0NzdkYmM1YzI5NGI4NGMzODI4YTliMmEyZTI4NDViODg2ZWI4MGM0ZDNjIn0"
+          "resource": "repo://install.ps1#L40-L200",
+          "version": "repo-lines-v1:sha256:0f4126f2ab77897969ac5b1c39d438436ae69481e6a76002b747eb435b82ef22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZmYxMTY5OWY2MDFhODY5YjE4NWFmZjVlNTRhMjI1ZDVhMjA0ZTRlYTMwZjU3Y2VmOGVlNWVjNTFmZjc3NDA1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ODY4YjgyZDA0ZTgzZGI2ZWRiZmExN2RlMjVjM2RmZThlYWMxMzIwMGI4MWJkOGYyYmUxNWFkZjI2NmRhYTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTg4MWFmZjI3YWVmYjkxMTQwMWRkNGI2YTJmZDljYzM3NzRlYmY2ZmZmMDM1MmJhZjUzZGExYjJhZWUwZmQxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1ODg1OGI5MDkwNzkyZDZkOGViMzM0NzdkYmM1YzI5NGI4NGMzODI4YTliMmEyZTI4NDViODg2ZWI4MGM0ZDNjIn0"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "statement": "On Windows install.sh copies the pxpipe shim instead of symlinking because MSYS turns ln -s into a silent copy without Developer Mode or winsymlinks:nativestrict.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L490-L500",
+          "resource": "repo://install.sh#L520-L530",
           "version": "repo-lines-v1:sha256:6d7b5f68e74226ffe1ed22d92075f5b2007be90082e6a6ebfcba6bf4ce1a1e83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmU5MmM1ZGZlN2NlZDVlYzRmMmY0ODhjMDA3ZGE3NjQyODJkNTBiMzY3ZTNmZDc0ZDc4MTJmMTZlZDg2MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMGRhYjE3NWE3N2JkOTQ4MmIyYWZjYzkwM2U0YWI2OWIzNGFhOWZhZmVhMjNlMGYxMTFjYThkNDYyOWQ4MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZWFiNGY5NjMyNTVlZjk1M2I5MTcxZjk0NDBjODZmMDdlOGE0ZjZlYjYyYzliYzRkYWZmMjE4YjZiYjRkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YWVhYjU3OTcyMWQ3ZDlkOGZiNjkyMmMyNjY0MmMzYjc5ZDg1NThiMDQ3ZTNiOGUwNmQxYzQyZTM4MTRjZGUifQ"
         }
       ]
@@ -75,10 +75,34 @@
           "version": "repo-file-v1:sha256:26047bcb5d94e005fc72f1bf5395bc244cf5040a7d32049f1d1c0c59582092c9"
         }
       ]
+    },
+    {
+      "id": "claim_b2f56db1162a4550bf5e4de739a84d99",
+      "statement": "Desktop proxy autostart on Windows needs no admin: a Startup-folder shortcut plus a per-user scheduled task tokenwar-pxpipe-watchdog created with schtasks /Create /XML every 5 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pxpipe-desktop.sh",
+          "version": "repo-file-v1:sha256:ea287079851447a50d9eeea3c02aaf35e3d1d9f590a8166ad52b24c5233b1948"
+        },
+        {
+          "resource": "repo://tests/pxpipe-desktop.bats",
+          "version": "repo-file-v1:sha256:ce39fae43abbfd3c106375fb7fd064e7e9a4cb0b3af623ef5f67b8536c0ccfff"
+        }
+      ]
+    },
+    {
+      "id": "claim_c82021ac94514015abd0b10f4fc37275",
+      "statement": "Tests that depend on a local time zone use a POSIX TZ rule such as EST5EDT,M3.2.0,M11.1.0 because Windows ignores IANA names in TZ for SQLite localtime.",
+      "evidence": [
+        {
+          "resource": "repo://tests/providers.bats",
+          "version": "repo-file-v1:sha256:ce27f82ebbb8ec5bb96644d56c840d6da87a60155b6e69a78f3eeab27ce9ce2a"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.0",
-    "at": "2026-10-05T04:01:37.525Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

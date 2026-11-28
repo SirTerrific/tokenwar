@@ -4,8 +4,8 @@ title: Scan and session audit
 description: How `tokenwar scan` parses coding-agent session logs, takes an inventory of what loads on every request, infers a workload profile, scores four categories against the cache-aware cost model, and writes terminal, HTML, JSON or sanitized snapshot reports.
 tags: [scan, audit, parse, report, recommendations]
 verified:
-  - by: openwiki/0.7.0
-    at: 2026-10-05T04:01:37.525Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 sources:
   - id: openwiki-source-bb5866897242801738c71436
     resource: repo://docs/scan.md
@@ -25,7 +25,7 @@ sources:
     resource: repo://scripts/scan.mjs
   - id: openwiki-source-8e7c03781fb8009c89a2e169
     resource: repo://scripts/scan.sh
-generated: { by: "claude-code", at: "2026-10-05T04:01:37.525Z" }
+generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 ---
 
 # Scan and session audit
@@ -70,7 +70,7 @@ An earlier version counted JSONL **lines** that matched regexes such as `git|gre
 `parse.mjs` now does the following:
 
 - Walks `message.content[]` and deduplicates on `tool_use.id`.
-- Keeps sidechain (subagent) traffic separate.
+- Keeps sidechain (subagent) traffic separate inside a parent transcript. A file under `subagents/` is a subagent's own transcript: its usage counts as spend, but it is not counted as a conversation (`session.subagent`).
 - Splits compound commands and tokenizes each one to recover `argv[0]`, unwrapping `sudo`, `env`, `timeout` and leading `VAR=value` (`splitCommands`, `commandHead`, `classifyCommand`, `COMMAND_FAMILIES`).
 
 ## Clients

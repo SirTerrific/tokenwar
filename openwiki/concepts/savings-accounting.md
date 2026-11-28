@@ -4,8 +4,8 @@ title: Savings accounting
 description: How `tokenwar gain` measures per-tool savings from each tool's own telemetry, reads per-provider usage, values savings in dollars month by month, and prices cached prompt blocks with the cache-aware cost model.
 tags: [gain, telemetry, pricing, economics, providers]
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:51:57.686Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 sources:
   - id: openwiki-source-d58dc385f90d98331b19009a
     resource: repo://scripts/gain.sh

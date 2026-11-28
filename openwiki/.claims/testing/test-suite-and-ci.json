@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a33bfb0eaafffbd21c2746125a261ae78bba1ae38ee2a69d2419b5c86ab80f44",
+  "pageVersion": "sha256:1856d36ec92dc195f218c79f81f3e60634eb99d1dfd8a669d4e79ad52e5f9b2e",
   "claims": [
     {
       "id": "claim_3de95f66a13446eaaec6c3795e1bbb57",
@@ -38,7 +38,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L84-L160",
-          "version": "repo-lines-v1:sha256:b1d114c73352fcc11af04544ce56704b3e5f647ff9f67273de25acb1e068b33b:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYTI3OGFkNmVhMDAzNmM1ZjlmYTNlZDgxM2RjYjkxYWJkMGZjY2M2OWJjNzkyNDdkYjM4MjFmYzExODJkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZWVjM2U4MTZjMjVkYjdmYmRiOTMyODA3NmY3NjI1OTk4YmNmYjZiYjRjYzIzYTYzNTFjZDI5OTBhYzQyZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NDM3ZjI5NjhlZWE3NjU4Mzg4Y2Y2OWE5YTIxNTI2N2MyZmJmYWNjYzA0MThjYmIzNWIyMTE2YTg0NDI3ZTMifQ"
+          "version": "repo-lines-v1:sha256:872dd583188ee36c95ed65c58b81e6d1b4f65f49ab13fef100471ad2e405a1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYTI3OGFkNmVhMDAzNmM1ZjlmYTNlZDgxM2RjYjkxYWJkMGZjY2M2OWJjNzkyNDdkYjM4MjFmYzExODJkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZWVjM2U4MTZjMjVkYjdmYmRiOTMyODA3NmY3NjI1OTk4YmNmYjZiYjRjYzIzYTYzNTFjZDI5OTBhYzQyZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NDM3ZjI5NjhlZWE3NjU4Mzg4Y2Y2OWE5YTIxNTI2N2MyZmJmYWNjYzA0MThjYmIzNWIyMTE2YTg0NDI3ZTMifQ"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/ci.yml#L1-L83",
-          "version": "repo-lines-v1:sha256:acdcda9c9918b8d2fefa6bace9212be6fd43eaddea1c162ec26478766cf896e0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWExNmE0OGZlNmY1NDdjMzQzN2Q1N2M5NTc4ODM1NjRhZmU2OTU2MzU5NjE1MzIxZjA0YjEyNjgzYWI5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1Y2ViMWZjMzQ1NGQ3ZGQyMGYxNTNhYTA1YmRiMmMxMzg2YmEyMWZmMmRkMWRlNWY5MGVmNmM0YzExODgxYjgifQ"
+          "version": "repo-lines-v1:sha256:26c48fd93b4503e0e521472e3de2c8e677db1d8b61bbcc2fb6481f50df5a60d6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWExNmE0OGZlNmY1NDdjMzQzN2Q1N2M5NTc4ODM1NjRhZmU2OTU2MzU5NjE1MzIxZjA0YjEyNjgzYWI5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1Y2ViMWZjMzQ1NGQ3ZGQyMGYxNTNhYTA1YmRiMmMxMzg2YmEyMWZmMmRkMWRlNWY5MGVmNmM0YzExODgxYjgifQ"
         }
       ]
     },
@@ -58,7 +58,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:c31005f16763845e6dcd826d671cf11890a4c8e12498fd2b59428be80e3b585a"
+          "version": "repo-file-v1:sha256:755e1166b5de914ef1adba7f676948ad4cc20676a0b3ccb3806c58d910d011d4"
         }
       ]
     },
@@ -75,10 +75,20 @@
           "version": "repo-file-v1:sha256:1863a32f10af7a763e5beacbe5aa758c95a7794a8e3b31a7d41a8e9f4d938a4b"
         }
       ]
+    },
+    {
+      "id": "claim_3e9fe73cef454498a755373bb6df9e0f",
+      "statement": "Tests that depend on a local time zone use a POSIX TZ rule such as EST5EDT,M3.2.0,M11.1.0 instead of an IANA name, because Windows SQLite localtime ignores IANA names.",
+      "evidence": [
+        {
+          "resource": "repo://tests/providers.bats",
+          "version": "repo-file-v1:sha256:ce27f82ebbb8ec5bb96644d56c840d6da87a60155b6e69a78f3eeab27ce9ce2a"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:51:57.686Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

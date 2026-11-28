@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:68da4541716dd1d22f5ad016f170f4d163490f255f670659bd24244cb1ff74b5",
+  "pageVersion": "sha256:b0e4c6382a733d4b45a076ae9d7e95924d31d48b2cd9ec1b3b088dc6551e51ef",
   "claims": [
     {
       "id": "claim_32852836ba08428ba066a894ba5fdc4f",
       "statement": "install.sh flags are opt-in; --all enables plugins, RTK, pxpipe, graphify, OpenWiki and Copilot wiring.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L183-L208",
+          "resource": "repo://install.sh#L184-L209",
           "version": "repo-lines-v1:sha256:6bf3d12a7430d1df27bf20843251ad507823edf5cec4f0faa04b3a405cc1d5f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNzlkMzQ2M2I5NWFhZGY2ODg3ZjQ3ZDE4ODY2YzhiODA5M2VlZTZjZTkxY2Y2NmYwMGU0Y2JjN2I0OTllMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZTllNTg1MDRkMDA2NmVmMTY0NzkzOTE5NDA5NDI2MDE5YWFjMTNhOGY0Y2EyMDkzMmFkODY4NzE3NTgyZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk3MDU5OTE3ZTY4NzgyY2JkYjU2NWMyNjRkNTcxNjhlYzNhMmY0MWMwZjQ3M2MxMzA1ZjM5YzgxZDI5OGNkZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmODUyZjBlMjZmOGEyY2U2MjQ0MTY3MjEyYTk3OTM2MWI5YzFlZDU0NDQ1NzFkZmI2ZjEyZWJjMjU0M2VkYTkifQ"
         }
       ]
@@ -17,7 +17,7 @@
       "statement": "install.sh clones into ~/.claude/skills/tokenwar, or runs git pull --ff-only on an existing checkout, and moves a non-git directory aside to a .bak-timestamp copy instead of deleting it.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L215-L233",
+          "resource": "repo://install.sh#L216-L234",
           "version": "repo-lines-v1:sha256:bcc9479274ed7ce08d4349385fe888c0af1a618f5a3c04b61965e915b5e7874f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwMjJlZDIyZmM2MjViMGVhYjEzMmU5YmIxNjkxYTBmOWMxY2FiMDM3ODdlMjVjM2E1ZjIwYzVmNzcwOGViMGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNzFhMWNlY2QxMTU3YjMxMGZiNDFlZWEwMGRiNGFjNzU1ZWQyNmMyZTdjNmUxMDQ2NzUxYzljYzRlZmE5NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3Mzg5MmI2NTUxMTY5NGU3ZGJiNjg0N2U4NzUxOWYyZmYyMjJjOWNkOTgyNTJjY2JkNTU5N2I4M2VhY2JhNjUifQ"
         }
       ]
@@ -27,8 +27,8 @@
       "statement": "The statusLine in settings.json is patched after a timestamped backup and left alone when already wired; on Windows the command names bash.exe by full path with -c; if settings.json is not valid JSON, install.sh reports an error and leaves the file untouched.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L236-L290",
-          "version": "repo-lines-v1:sha256:53626f8353bfd2044300f17800ebddb9e8059e338591b31ededf9c7a4204b957:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMTNhNGVkNzgwYzViMzU3N2UyMTkyOWM0M2JiZDkyNmQ5Mzc4YTI1Y2RkNDMwZjY4NjhlZWNlY2ViNTI4MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MGE0MWY4OTExZmQwZGFiYWU5MWRiMWYxZjVkNjc4NDI1ZDhkNDcyODVmNGE1NDVhYjIxMTA5MWVkMjZlM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkODlhM2E4Mzc2MmU4YjUwMDFjMGEwNTI2ZjllODJhMDAyODAzYmY5NWZhMTEyN2QxYTcxMGNjMDE4YTQwZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmN2U0OTlkNWEwYTJlNTExNjVmZTE2ZGQ5ZWFhYjBmOTA2MzdjYjE2YTM0YjZjMjI2NzcxMmIyZjVjMTE2MTUifQ"
+          "resource": "repo://install.sh#L237-L301",
+          "version": "repo-lines-v1:sha256:71e1ac34b650059de8c16f0af5d8fea0de9ac3dcf767388eda0f8b1a36b06a43:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMTNhNGVkNzgwYzViMzU3N2UyMTkyOWM0M2JiZDkyNmQ5Mzc4YTI1Y2RkNDMwZjY4NjhlZWNlY2ViNTI4MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MGE0MWY4OTExZmQwZGFiYWU5MWRiMWYxZjVkNjc4NDI1ZDhkNDcyODVmNGE1NDVhYjIxMTA5MWVkMjZlM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkODlhM2E4Mzc2MmU4YjUwMDFjMGEwNTI2ZjllODJhMDAyODAzYmY5NWZhMTEyN2QxYTcxMGNjMDE4YTQwZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmN2U0OTlkNWEwYTJlNTExNjVmZTE2ZGQ5ZWFhYjBmOTA2MzdjYjE2YTM0YjZjMjI2NzcxMmIyZjVjMTE2MTUifQ"
         }
       ]
     },
@@ -37,8 +37,8 @@
       "statement": "wire_shell_rc strips any previous marked tokenwar block with awk (refusing when the END marker is missing) and appends a fresh one, written back with cat so symlinks and file mode survive, that exports ~/.local/bin and defines tokenwar(), claude() and wrappers for codex, gemini, kimi, opencode and copilot against the TOKENWAR_DIR install path.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L285-L335",
-          "version": "repo-lines-v1:sha256:b2b2d9e772bcb30fc83d5f4cc3ac005d2770dcfff69b545871249f5af7db7fc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDgxODdhOWU1NDExNDE4MjY2ZmEyZTQzNGE4Y2E4NzhlNWIwZGEzMWEyNTFkN2ZhMDBkNTFjMTIxMmJhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDg0MTgwNzAzYjE2MWJlY2UxYjI2MmU1MmU4ZmJmMWU4MmI0OTAxNjY0NGIzOTc1MzMyYzU3M2RmMWY2ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODNmYjhiMjA2NTAzN2RiNjg0ZmQ3OGZhZjg4NTNmNTE4NjVkOTc3ZTQzMGI2ZGRkNzJhMDQ5YzQ0NWRlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YTk2ZmYyNWNmYzQ4ZTlhNjhiM2RiOWQ0MjM5ZGIyMmI3OWE0MDM1YmY0NjA3ODRlNzYyYTM0YjYyNzgwMzMifQ"
+          "resource": "repo://install.sh#L296-L342",
+          "version": "repo-lines-v1:sha256:d72fca2621c310f012ff61326e3555dcd8588e5fa3891a8200948fefe6516256:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDgxODdhOWU1NDExNDE4MjY2ZmEyZTQzNGE4Y2E4NzhlNWIwZGEzMWEyNTFkN2ZhMDBkNTFjMTIxMmJhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDg0MTgwNzAzYjE2MWJlY2UxYjI2MmU1MmU4ZmJmMWU4MmI0OTAxNjY0NGIzOTc1MzMyYzU3M2RmMWY2ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODNmYjhiMjA2NTAzN2RiNjg0ZmQ3OGZhZjg4NTNmNTE4NjVkOTc3ZTQzMGI2ZGRkNzJhMDQ5YzQ0NWRlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YTk2ZmYyNWNmYzQ4ZTlhNjhiM2RiOWQ0MjM5ZGIyMmI3OWE0MDM1YmY0NjA3ODRlNzYyYTM0YjYyNzgwMzMifQ"
         }
       ]
     },
@@ -47,8 +47,8 @@
       "statement": "wire_claude_md writes an idempotent context-mode routing block into ~/.claude/CLAUDE.md only with --with-plugins, refusing to touch a block that has no END marker.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L338-L370",
-          "version": "repo-lines-v1:sha256:95eca4379acc193a15dcb991ce943f0e417ff8d8f3fc1b5fd5bbf09d222c7d0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZWFlZTI3NTg0OWI1ZjNmOTllZGU5YmJhNDZhODEwMjZhNjgwYWRmOTc4MzY4YzI5Zjg1ZGI1MWE3MzBhMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDcwM2EzZGM2NWNiMGQwMTZmZDc4Njg0NGY4ZTViNGY2ZGVjNWZlNzdlY2M4NjA5OTBiZWUzMGFmYmI5YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYWUyN2ZhYmI2NTBiYWEwZjY1MTE0ZmFkYmUzZGFmZjUwZTZkMWQ3NWRiZTcxZDAxZWMyN2E0NWM4NWJhN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4Zjk4MDM1NjNhMDU4NTY3YjE2NmIzNzcwNTE3OWZhYTI1ZjQzNzdiNDNlZmFlOWQ1NzQxNDYyOWJjZGEwNDUifQ"
+          "resource": "repo://install.sh#L345-L373",
+          "version": "repo-lines-v1:sha256:9060ef1ffdda19a79661c3a86c33e28951a16c3942509e005dfe46cdd1a44053:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZWFlZTI3NTg0OWI1ZjNmOTllZGU5YmJhNDZhODEwMjZhNjgwYWRmOTc4MzY4YzI5Zjg1ZGI1MWE3MzBhMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZDcwM2EzZGM2NWNiMGQwMTZmZDc4Njg0NGY4ZTViNGY2ZGVjNWZlNzdlY2M4NjA5OTBiZWUzMGFmYmI5YmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxYWUyN2ZhYmI2NTBiYWEwZjY1MTE0ZmFkYmUzZGFmZjUwZTZkMWQ3NWRiZTcxZDAxZWMyN2E0NWM4NWJhN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4Zjk4MDM1NjNhMDU4NTY3YjE2NmIzNzcwNTE3OWZhYTI1ZjQzNzdiNDNlZmFlOWQ1NzQxNDYyOWJjZGEwNDUifQ"
         }
       ]
     },
@@ -57,7 +57,7 @@
       "statement": "install_plugins snapshots the enabled plugin set and re-enables any plugin that claude plugin enable disabled.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L387-L430",
+          "resource": "repo://install.sh#L390-L433",
           "version": "repo-lines-v1:sha256:fbb911479be94c6f9dd9752a7c024e083d5ab6b0d670ab1aa99ac55aed83e0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiYTcxMDhiNmE1Nzg5ODAzYWQyYzc4YzA5YmIwMGQ5ODIxODBlMTg3MmI1MjgxOWM3NTE0MmY3ODUzOTU1ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTk1YjRhZGY3MWY4NGVmNDU4ZmIwN2IyN2U3YjcxZWMzZDQyOGZkMmIyYWI0YTRhZDFkMjQ0ZDgxYzYxOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0NjE0NGJhMTNlODFmOWIwMjFhMzViNWJlZDQ1NjZhMTUxYjg1YTNiYTlhNzVmMjMxM2FhNzRkMjllZTFhMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMGFlMDVmMTE5OGVkY2MyZDMwNGI2Y2I3MjZiYjlmOTgyMzcxYTU1ZjE4MWU4MDBmYTMwMzRmNzFlZjk3NTAifQ"
         }
       ]
@@ -67,7 +67,7 @@
       "statement": "RTK's hook is wired with rtk init -g --auto-patch --hook-only, plus rtk init -g --opencode when opencode is present.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L432-L447",
+          "resource": "repo://install.sh#L435-L450",
           "version": "repo-lines-v1:sha256:493ea29a7cac88078d4b9bf20aeac3ffb6adf6c0800ce4178f254948966b82e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYTJmYTRjMzJiMjdlMGQzNjFhZmRkMjRiOTBjZTdjYmI3OWFhMWI4NTcyYWM2NDUyNzU3Y2QzNTQ1MzFmZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDMxZTdiNWZhMGE2OTQyYTkwYmJlMDM4MzE5YjQ3MWRmZjdmYzE1MWQ0ZTk5ODkxNTY3NDRjMDFiZDVjYWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNjBmNGQ2ZTE1OTg1YTQ5OGM3NjMzOTEyZDJlNGVjODdhMWFkZmFhODk2ODMzMGVlMmMyMGE3NTdlZmRjMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1YzliOGQ1ZDQxOGQ1ODRiODg0YzFhMWIyZTliYjNmYTkxOWUwOTMzZGQzYTIyZWU1NTg4N2JjNDQyYTMwMmMifQ"
         }
       ]
@@ -77,7 +77,7 @@
       "statement": "install_pxpipe handles npm's Windows global bin layout, copying the shim into ~/.local/bin on Windows, symlinking on POSIX, and skipping the link when source and target are the same file.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L472-L539",
+          "resource": "repo://install.sh#L475-L542",
           "version": "repo-lines-v1:sha256:d1f2ca3ba687bb267b238da0f53eaec22afe070b54d5633c86f07b80edd9dbb4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNDNmNDdhY2I1OTM1YTU1NTE5Mjg5MDBiMzkxOGRjNjg2NWNlOTQzNGY5ZjYzOTBkNWU5ZGE3YjRlYzU4MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyNDc4ZDhiNjE2YTk4ZjA3M2Q1YWMxNGQwNTI3M2I0MTI2OGQ5ZDNkYjYzM2QzMzU4MjMxYWFjYmUyZGFkZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5ZDU3ODFmYTc5YmFkNmE1OGFjZjBjMzM4ZjM3ZjM0OGFlOTFhZjM3ZmRlYzhiMjc1YjViNDU2NTdhNTBiODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YTM5M2E4Njk2MjFhNWRmODFmNzRkYWFmMzQ2MTkyNDcxNGFjNGY4NjZhMmJjOTNmNzkyNTJmYmI3NWI5MDMifQ"
         }
       ]
@@ -87,7 +87,7 @@
       "statement": "install_graphify tries uv tool, then pipx, then pip, and registers the skill with graphify install; install_openwiki installs via npm and never initializes a repository.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L541-L599",
+          "resource": "repo://install.sh#L544-L602",
           "version": "repo-lines-v1:sha256:f84fa31471a76b25c2b929ebef0278a2ec5946d3dd31bfdb5952d872001a60fe:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZWMxNTk5Zjg1MjJmNDQyMDYzOTJhMWRhN2EyNTc5ZmIxNjY3M2Q0NGEzNmMxMWFhNDA4OGM4NjI1YjI5ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTA0Y2YzMmFiOTRkZTA1Yzc1NDI1YTYxNTM1NmI1MTEzMDdjZjNhNGVjZGI5OWU5NjhlMDc2ZDkxODA4NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYWE1NTc0NTAzOWY5OGRlNWRkYzFlYmFhZDQ4ZWJmOTFlNGRkMmRlMzY3MzBhZTA4MTA1OTdmMGQwOGU5YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjOWE0YjI4MDFlODZmM2I3NTZiNTZmOGRmNmM1NWY5OTExM2M2OTcxOTM0YTc5OGVhZmRiNTU2Y2YzYTM4YTIifQ"
         }
       ]
@@ -97,11 +97,11 @@
       "statement": "Copilot wiring delegates to scripts/copilot.sh wire --yes and runs last so it reflects tools installed in the same run.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L601-L615",
+          "resource": "repo://install.sh#L604-L618",
           "version": "repo-lines-v1:sha256:c558ff4e10d038581276d81c0b770c49b3a83637b2ec8623e823593b8c50334d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYjQ2Njg0NjM2NDhmM2VmZDBmZjQxODAyZmZkZTZmMWY3NDI5ODE2MzZhMWNkOWUxMzk0NGEzMGVkZjZhMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYmQzNWZhYTRiOTZjNmVkZWQzODM4NzVkMmE4MmJiY2M2ZWVlNGVmMDcxMTE0YjA3ZjVhZTJjYjljNDg5N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlN2Y0MGI4YTFjMjY5NmRhMzcwOWJlNjQ1ZmYxZmQ2NzhjYjhmZDNhOWRhOWMyNzU5YTYwNGM2MGI0ZDNkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5YjAxZjRlZGRjOGYxMjY4ODQ1NmQyY2Q5YWRhNTI3OTFkMzA2M2YxMTQ4ZmFkZGE2Yjk0N2Q5MTFiZWNiNGEifQ"
         },
         {
-          "resource": "repo://install.sh#L627-L637",
+          "resource": "repo://install.sh#L630-L640",
           "version": "repo-lines-v1:sha256:41f0764a515b3c8d147425030d737c7ac2f3e274a8854cef03b0460aae488199:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDVjNzVjNTYzYjZmMzE3YzBjZTdhY2FmMWNlZmE2NzliZDVkNjI5YzA2YzNlMjFjZjc0ZDYxMzk2NzYzNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYTJkNzEyNzgzZjM2NDUwZTMxZDQ0MjgwMzVmZDFjNTg0M2ZlOGNjNDQ4OTc5OTdmZGU3YTQ0MjhkNmQ4ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMzI5NDdjYzg0Y2ZiZGYwMTJiOTQwNmU3NmU4Y2I0NTJkMDEwZmFiNTgxNTY3ZmZkODYwY2Y4NDNiOGRjYTUifQ"
         }
       ]
@@ -115,8 +115,8 @@
           "version": "repo-lines-v1:sha256:14a1b74a2b24028baea0aec2f878f31c9b6bcf817584d8657ef04cb73dda7c21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMTUyZjE3MGRkNTQ1NjA0MzdlZTAxNzY5MmUwNjRlZWNiMTJiZTEzYWMyMzRkZjlmMTU1ZTdiYzkyNDk3ZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxMTE0NGY5OWEwMzlkNjcyMDgzYzc0MDdhODkyODgxNTY5ZjFiOWM1ZWEyMDY4OGJmOTAxZDk4MzlmNTU1MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3Y2E2NTBlNDMyMGJmODdmMDM3MDRiOGRiODhmMTdhZWJhMmY0YmNlYTEwNDEyZmI3Yzc3MDY4YTg1NWU1NDkifQ"
         },
         {
-          "resource": "repo://install.ps1#L91-L184",
-          "version": "repo-lines-v1:sha256:a010969919d1ff6509c00de92df826878d3f267ae154ed72eb4b8a47ae887b2e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhMjlkN2RmNjNjZWIxNTAwNjI3NzI3YzgzZjdiNWE2ODhjZTZhZmM0NDA0YTllMzRmNzJiZTFkMjA3ZjZjNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NmE0Y2Y1ZTY2ODI0NzczMzFkNjNjN2QwZjc4YzhhNjE5MDMxMzlmMjNkZWE4MmJiYWNjNjY4MjhiNmJmZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1MGFmYmZiNzM2ZTIwOGFjMWQ2ZGY4YTE5OWM2ZjViNjUyNzc1NjQ4NWIxNjgzOTQwZDM3OGRiNzA1NTAwOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZGU5ZDZmYWJmNjBjOTk0MDEzMjI1MjI1NTg0Y2NiMTU3NmZhNTk1NDUyYjQwZjk5YjIwZjIyZThhMDM0NDEifQ"
+          "resource": "repo://install.ps1#L91-L196",
+          "version": "repo-lines-v1:sha256:b2572f1c2d7cd67a7246240f63220ac4e3ba5ba5c93253259e34f88bfc450df7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0YTI5ZDdkZjYzY2ViMTUwMDYyNzcyN2M4M2Y3YjVhNjg4Y2U2YWZjNDQwNGE5ZTM0ZjcyYmUxZDIwN2Y2YzYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwNzZhNGNmNWU2NjgyNDc3MzMxZDYzYzdkMGY3OGM4YTYxOTAzMTM5ZjIzZGVhODJiYmFjYzY2ODI4YjZiZmQ0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NTBhZmJmYjczNmUyMDhhYzFkNmRmOGExOTljNmY1YjY1Mjc3NTY0ODViMTY4Mzk0MGQzNzhkYjcwNTUwMDhkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmZmRlOWQ2ZmFiZjYwYzk5NDAxMzIyNTIyNTU4NGNjYjE1NzZmYTU5NTQ1MmI0MGY5OWIyMGYyMmU4YTAzNDQxIn0"
         }
       ]
     },
@@ -142,7 +142,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:51:57.686Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

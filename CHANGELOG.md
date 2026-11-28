@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.2.0] - 2026-11-28
+
 ### Added
 - `pxpipe-desktop.sh`: per-user scheduled task `tokenwar-pxpipe-watchdog` (no admin) runs
   the watchdog every 5 min, so the proxy comes back even when its whole process tree is

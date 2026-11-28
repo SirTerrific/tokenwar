@@ -4,8 +4,8 @@ title: Windows support
 description: How tokenwar runs on Windows through Git Bash — OS detection, path and line-ending handling, the PowerShell installer, and known limitations.
 tags: [windows, git-bash, msys2, osdetect, install, powershell]
 verified:
-  - by: openwiki/0.7.0
-    at: 2026-10-05T04:01:37.525Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 sources:
   - id: openwiki-source-5745bdc3f982182a15424be8
     resource: repo://docs/windows.md
@@ -15,9 +15,15 @@ sources:
     resource: repo://install.sh
   - id: openwiki-source-25ec849fb675ff56e872b106
     resource: repo://scripts/lib/osdetect.sh
+  - id: openwiki-source-d1cc8f4e3d97c7f80cc54992
+    resource: repo://scripts/pxpipe-desktop.sh
+  - id: openwiki-source-5ebaf224a069bbffdbe49021
+    resource: repo://tests/providers.bats
+  - id: openwiki-source-c6ad78c4f811fe2c4e420c25
+    resource: repo://tests/pxpipe-desktop.bats
   - id: openwiki-source-d14d4a301c3889866a5cef90
     resource: repo://tests/windows.bats
-generated: { by: "claude-code", at: "2026-10-05T04:01:37.525Z" }
+generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 ---
 
 # Windows support
@@ -119,6 +125,12 @@ a path to report.
   anyway.
 - Claude Code must be able to launch Git Bash for the status bar and hooks to
   work.
+- Desktop proxy autostart avoids admin rights: a Startup-folder shortcut plus a
+  per-user scheduled task (`tokenwar-pxpipe-watchdog`, every 5 min, created with
+  `schtasks /Create /XML`). Neither needs elevation; see the pxpipe integration page.
+- Windows ignores IANA names in `TZ` for SQLite's `localtime`, so tests that
+  depend on a local time zone use a POSIX `TZ` rule (for example
+  `EST5EDT,M3.2.0,M11.1.0`) instead of `America/Toronto`.
 
 ## Tests
 

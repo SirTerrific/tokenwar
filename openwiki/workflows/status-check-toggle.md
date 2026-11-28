@@ -24,8 +24,8 @@ sources:
     resource: repo://tests/bundle.bats
 generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:51:57.686Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 ---
 
 # Status, check, toggle and maintenance commands

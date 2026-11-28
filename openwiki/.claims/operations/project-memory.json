@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:273ffaed0ccdd8eed8d4d32485fcae2d7e5de9a4c0e56a337379f091db7a5a7c",
+  "pageVersion": "sha256:58c8aa674e36b122b86ec710ccccdaf00a0036c062c0cc12eb0e16124e9506d8",
   "claims": [
     {
       "id": "claim_901eb9ab4be5440fab127d7382313e94",
@@ -27,11 +27,11 @@
       "statement": "install.sh --with-openwiki installs openwiki@latest and never initializes a repository, because initialization writes generated docs and invokes an LLM.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L575-L594",
+          "resource": "repo://install.sh#L578-L597",
           "version": "repo-lines-v1:sha256:9ebdaad409c510b1cfed4c1aedc69b0882803bcadab1f8c4a43ee114cee19615:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNjQ4ZWQ1MzVhMzBiM2Y5ZWJhMTYzZjMyNjM1ZGYzMzMzOTIwMTJkOWJmZTY3YjM0NGIxM2U1OTFiNDNhY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGUwNjU3MTEzZDYyYTk4OGNhYzNiZDEzMzI4NDdkYWUzY2M4ZjQ2OGI0M2JiMWJmMDM2NTBkZWRjYjZhY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NWJkYWQ5ZThiNTIzNjZiYzEyNWU0MTRkZDE5MDEwYzU0OGIyZWI0YzVkOGNlMWI3YjkyOTI5ZDI4NDE3MGMifQ"
         },
         {
-          "resource": "repo://install.sh#L102-L103",
+          "resource": "repo://install.sh#L103-L104",
           "version": "repo-lines-v1:sha256:ccbc7621adb805f0b928404affba27396c46a3904016b0856b3ee915c7f698a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmMDU4ZjMyNmE0MDY3NjUyOGQzYWJmNjBlNTdmNWI5MzIxOTA5ZTg1NGRiYmY2NDk5Nzc1M2Y0NTVjZGNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU3ZTgzZmY0YmY2OWM3YTBiYThkZjgwNmY2MTJjYWM3NjdjYzY0NjMxZDQwOTc3YmExNGIxMTA0ZjYxMGEyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhjOTFmODRkNjg2NTFlZTRiYzY2NjA1NDdkODg5MmJhOWE0MWZhNmIxM2Y4YjhhODIwMTNmNzk4ZWIyZTgyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZkZDExYzYwMzliNmI2NGM4ZGY2ZGU1MzVjY2JhMmM5ZGJhOGUzYTIyNzJhMWQwMzJiZWE4NWMyOTFiMjhmNSJ9"
         }
       ]
@@ -41,7 +41,7 @@
       "statement": "graphify is installed from the graphifyy PyPI package as the graphify CLI.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L97-L98",
+          "resource": "repo://install.sh#L98-L99",
           "version": "repo-lines-v1:sha256:70075b4628f3c5134284919b996a36c58239dae6ea3d0532fc6542d0c183c35e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI0NmFhNGU3ZmIzMjVkMDNmYjkwMzRiMDg4MjZmOTk0M2FmMTNhYzI1YTFmMGNhNjU3Mjk1MTliZDQzY2NlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODI2NmZjNmE3Mzc3M2EwY2YzY2EyMjhhNzQwMWU2MmY0YzAxOWZjNDMxNjUxYWQ2MDgwNThlYjkyNjZhMDZiMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjYyYjBjNDM4MmU5ZTY3ZTIxODY1NzQxODJlYTQxODQ2ZmRiZGEzODIzMzliN2Y5NjgyNzliYzBkYTA0Y2VjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDhjOTFmODRkNjg2NTFlZTRiYzY2NjA1NDdkODg5MmJhOWE0MWZhNmIxM2Y4YjhhODIwMTNmNzk4ZWIyZTgyOSJ9"
         }
       ]
@@ -67,36 +67,6 @@
       ]
     },
     {
-      "id": "claim_0665c9cba4404e8ca3d892b711405db5",
-      "statement": "The OpenWiki Update workflow runs on workflow_dispatch and a daily 08:00 cron, with full git history so openwiki code --update can diff against the last documented commit.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L22",
-          "version": "repo-lines-v1:sha256:06764e6229c12c590f39629b59b873c40b528a4f70cfd5875ae1eca4b5bbdb24:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMDk3NWM3ZTIwZWJhODg1N2VmZDMxZTYyYjY2NWY3ODdlNTE2NDE5NTFhNjYwNzg5ZmJhOTMzYTYzNDcyMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YjFmMjRlNjE4MDVlZTFhOWJjNzgwNDdlMWU0YjNkODYxNTdkNmUzN2Q4YWMwYmNiZWJkNWU2NWU1ZWYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlZjE2ZTNjOGI1NGUyYjIwNDgxOTZhYmI0Y2Q4MGQyMmE1MDhlY2Q2MDc0NjEyNGEyZWEyZGNjMzQxNzk5ZDEifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_facda5f5c64e460280d089ce5d2863fa",
-      "statement": "The workflow installs openwiki@0.7.2 with mermaid and jsdom and runs openwiki code --update --print with the openai provider, continuing on error.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L29-L48",
-          "version": "repo-lines-v1:sha256:8c26e7a819aef8814ce1d66d65d348dd96dde5fe5b81cae72335847a0e392943:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2UwYjBkM2IzODEyMmJjMjc1MTVhOGQ5Njk2MTVkOWUxMGUyODA2NDRmNzYxMjIxZDA0NDc5YWQyNTM5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjhiODAyNzQxYWZjN2ZiMzg0MGZlY2RjNDNkN2Y4ZTQwMjNiYmZjYjViN2VjNjVlZTA4ODc5OGQ4NTE3MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZjNiODgwMmIzMTBmZjJhZGQwMDI2YjgyZWUyZTllNTcxNTkxMmVhZjA4MWFmODZjZTExMGRkNjQyZmMxYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZTc5NGRkZjMyYTNlMmRhYWFkODgyNjMxM2MyNGY0ZTRjZGE2ZjYxYWJmNDE3ZTQ4OWJlMzlkNWI5OGE1NTkifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_28ebfb29e6674b37a0d7d7bc47ce7109",
-      "statement": "The workflow opens a PR on branch openwiki/update staging openwiki, AGENTS.md, the workflow file and CLAUDE.md only when present, then fails the job if the OpenWiki run failed.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L50-L88",
-          "version": "repo-lines-v1:sha256:8a16c25992e382f80a5b31b3d85e8d23224696724c52368fb8e668084ee2430c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OWM4ODBmNjJkNDIyNTM4YmNhODRjYjU1ZWNlOGZlMTBlOTY1OGIwNjExMTVjM2ZhYmNkYzdiM2JlY2Y0NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxOTEzNzMyNTgyYzNlNjAzNTkwNzg2Yzg2ODM2OTUxZmYzNWU5YjJkMGY4ZDMxMDY3ZDRmNGM4NzQzZGIyYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_297d8befe8024291b969e6f7874e184a",
       "statement": "Agents should read the wiki index and open only relevant pages rather than injecting the whole wiki into every prompt.",
       "evidence": [
@@ -105,10 +75,50 @@
           "version": "repo-lines-v1:sha256:a40e5530cab8bfc106db12d091a51c62bbaf0786eaef4e9f7c266a8974487cb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE5Y2VhZjA3ZTI0OTQyN2ZmYWIyMWEyNDIxNmJlYTMxNWYzMmMwOWNkNGM3NDExZDMyZTM1MTgxYjhjYzQ1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjA1MDkxMGFiMDVlMDYyNDYyYWViNGUwM2U5OTZkMTQ5YWU3NzdmMDgyYjZmNzhhZTNhY2MzNjU4Nzc0YjNiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDhiMmE4ODViYjM3YjJhZThjOTcwYmI1MTE3YWQzYTg5ZDJmOWQ5M2I5MTY3ZjZmMjAwMWEzZjZkMGFjMzk5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTU4OWVlNWQxYThhOWJmYzA3M2ExMmE2NzRlNWU0NTM5OGRlNTQ1ZWQyNzQ5YmQ1MjFlOWM4NjRhZjhkOTJkOCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_18d00439fcb2419684ef1c79515902d3",
+      "statement": "The OpenWiki Update workflow runs on workflow_dispatch and a daily 08:00 cron, with full git history (fetch-depth 0) so openwiki code --update can diff against the last documented commit.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L22",
+          "version": "repo-lines-v1:sha256:bdc93f9d20bd6e906ae708e9d38a37c1b8e8817f7204ef953e4b13c69e3ecd26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMDk3NWM3ZTIwZWJhODg1N2VmZDMxZTYyYjY2NWY3ODdlNTE2NDE5NTFhNjYwNzg5ZmJhOTMzYTYzNDcyMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YjFmMjRlNjE4MDVlZTFhOWJjNzgwNDdlMWU0YjNkODYxNTdkNmUzN2Q4YWMwYmNiZWJkNWU2NWU1ZWYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YjY0MjAwZjBiYTEwMzdkYzk3YTEwN2I4MmJhZWFmZTAzZDRiMWM2OWJkYjM4MjM1NTIxNTI0MmUxMzBmNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59476aa05b194e24b6885d58859607e8",
+      "statement": "The OpenWiki Update workflow checks whether the OPENAI_API_KEY secret is set and skips every later step with a notice when it is not.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L24-L36",
+          "version": "repo-lines-v1:sha256:d17412b0a40e344d7e8f984483986329a0cf2e7e11ea28dffd2ed14c94fc50b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjOTk4YWJiNTRkOWQ5NjNkM2Y3OTUxODgwYTUyZDVkZDM5ZWU1ZGU2YzIyZjczNTQ1ODAzNjE2MmM0NjgyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhZDVlY2I5NDI1MGZlNjFjYWJhYTJiZTQzMGYyMjc2YTgxOWM1OWUwMDFmNzNmMGI3NTFlZmM1ZTkyMGZjYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZmUwNzQ5NjUwZmI3YzlkZWJlYmNjZTEzMDA2OTU2NGQxOTcyNmQ4MGIxOTBiY2M5OThlMzgxN2M1YmYxZjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0c5a7795853f46f3a75f6224b9787948",
+      "statement": "The workflow installs openwiki@0.7.2 with mermaid and jsdom and runs openwiki code --update --print with the openai provider, continuing on error.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L44-L65",
+          "version": "repo-lines-v1:sha256:3d06d7da579a51b4917d5648d854ca1511a4e41fa4b054c9b861953c5048aa9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2Y2UwYjBkM2IzODEyMmJjMjc1MTVhOGQ5Njk2MTVkOWUxMGUyODA2NDRmNzYxMjIxZDA0NDc5YWQyNTM5M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZjhiODAyNzQxYWZjN2ZiMzg0MGZlY2RjNDNkN2Y4ZTQwMjNiYmZjYjViN2VjNjVlZTA4ODc5OGQ4NTE3MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzZjNiODgwMmIzMTBmZjJhZGQwMDI2YjgyZWUyZTllNTcxNTkxMmVhZjA4MWFmODZjZTExMGRkNjQyZmMxYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGJiNjhmYTI2NmNjMzU5Y2JjYmZkYmJhYTI4ZmE2MWY5ZTI5NDEwOTk4ZTk1ZGJlODJjMTQ4YTU4MDhmYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a25f93a1be444d0eaadec45d25e69f12",
+      "statement": "The workflow opens a PR on branch openwiki/update staging openwiki, AGENTS.md, the workflow file and CLAUDE.md only when present, then fails the job if the OpenWiki run failed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L71-L105",
+          "version": "repo-lines-v1:sha256:d397250a5ce7c4d4b8487b1af83295041b5187b9f03ae3efa3369f268a59581c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0NTViYjdjMWRlN2UzZTA1MmVlYmI5MDkwOTYwZjk2YzAyZDI3ZTc5YzBlYTZhOTcyMzI5MWFlNGYyZmIxZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MmMyY2U2OTI4MzZmNGExMDkyNmYxYTkwZDI2YmEzZGU1ZTI0MjIxOTQ4NTUxMGE2MTI2MWUyMTA2ODE5NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.2",
-    "at": "2026-10-27T17:51:57.686Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

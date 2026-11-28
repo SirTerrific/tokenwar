@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bb2fb369152945d562ab1c069a584bf22599143b2ec72aab44b1abac644a1395",
+  "pageVersion": "sha256:8c879466abd36d464cc8df989d3fa9501f64bf1c39f9c1ba0d1c26ed8699d746",
   "claims": [
     {
       "id": "claim_33bcb95933fb48c3bfd11cfaec038349",
@@ -22,7 +22,7 @@
         },
         {
           "resource": "repo://scripts/lib/parse.mjs",
-          "version": "repo-file-v1:sha256:6a9ff98f1019b664e036d57ce9efe136d27cad51c8586443b7e217005ba52127"
+          "version": "repo-file-v1:sha256:84083750080d26c6d6f912a2737983732c9d71053a705bcfb9fcc139e481ce6e"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "statement": "Non-Claude clients are parsed through ADAPTERS, which covers Codex (rollout-*.jsonl, with usage) and Gemini (logs.json, no usage).",
       "evidence": [
         {
-          "resource": "repo://scripts/lib/adapters.mjs#L282-L289",
+          "resource": "repo://scripts/lib/adapters.mjs#L238-L245",
           "version": "repo-lines-v1:sha256:d1edc49ca2ee201964e5bccc694babbef4e3e4829ee00c3870ec1f4a5d8a41d3:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTI1MDdhODkzMDBkMGI3YzZmODY2ODZmOTViZjJjMjU4MjBjZjE0N2MyYmExM2UzNWI3NjhhMzUyNTgwM2Q2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGVlODM4ODUxMzRkOGEwZGFhZTlhOTIzZWU4MzQ3NGE3MDc5NzVmN2EwYWRhMmY3YjBlODFjZmQxNzg4NjUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -91,7 +91,7 @@
           "version": "repo-lines-v1:sha256:a9f4a4e727b3ae3b83524c131f71ec7f16a5c3981a56a3078bba84626439439d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMDM1ODJhM2MwNTU4NTFmOTkyNzgzYWRlNTYxMzEzMjZmOTA1ZDc1NGEwNjM0N2ZiZWJhMzE4ZGVlYmEzMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://scripts/scan.mjs#L370-L385",
+          "resource": "repo://scripts/scan.mjs#L371-L386",
           "version": "repo-lines-v1:sha256:005375dd821bbe09e7ef3ebf1697ce2eea26f0068214c56e747e2d2afd77a5b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZWFhNDM0YmE3Y2I2ZDc5OWRlMjY2MTFmNGVjM2E0MTllMmM1NTE3ZjA4ODUzNDNlYWMxYzg3NGZlMzI2OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkZWEzYjI3ZWQ5Y2Q3Y2VjZGE0YzY3YzlmYjM1MDIyYTAxZjUyOGMyYjRkZThlNDk3OTkyNGFmZDhmMjMxMTUifQ"
         }
       ]
@@ -108,7 +108,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.0",
-    "at": "2026-10-05T04:01:37.525Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-28T21:45:17.042Z"
   }
 }

@@ -16,10 +16,10 @@ sources:
     resource: repo://tests/pxpipe-desktop.bats
   - id: openwiki-source-4ccef873414d626ff66115e6
     resource: repo://uninstall.sh
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 verified:
-  - by: openwiki/0.7.2
-    at: 2026-10-27T17:51:57.686Z
+  - by: openwiki/0.9.0
+    at: 2026-11-28T21:45:17.042Z
 ---
 
 # pxpipe integration (terminal and desktop)
@@ -59,14 +59,14 @@ A long-lived Node HTTPS (CONNECT) proxy on `127.0.0.1:47822` (`TW_PXPIPE_CONNECT
 
 | Subcommand | Effect |
 |---|---|
-| `on` | Requires `pxpipe` (0.14+, for its CA). Starts the proxy hidden if it is not up (log `~/.pxpipe/desktop.log`, waits up to `TW_PXPIPE_WAIT_SECS`, default 20 s). **Only if it came up**, adds a Startup-folder shortcut `tokenwar-pxpipe-desktop.lnk` (hidden mintty running `pxpipe-desktop.sh run`) and writes `HTTPS_PROXY`, `NO_PROXY=localhost,127.0.0.1,::1` and `NODE_EXTRA_CA_CERTS` into `settings.json` (first run backs it up to `settings.json.tokenwar-pxpipe.bak`). Values the user already had for those three keys are saved once to `settings.json.tokenwar-pxpipe.prev`. If `settings.json` is not valid JSON, the write fails, the file is left untouched, and `on` reports the failure instead of claiming success. Then quit the desktop app from the tray and reopen it. |
-| `off` | Removes only the keys it owns (`HTTPS_PROXY` only while it still points at this proxy — a foreign proxy is left alone), restores the values saved in the `.prev` file, and removes the Startup shortcut. If `settings.json` cannot be updated, `off` warns and exits non-zero rather than saying it removed the settings. `uninstall.sh` runs `pxpipe-desktop.sh off` before deleting the install directory, so `HTTPS_PROXY` never stays pointing at a proxy whose script no longer exists. The running proxy becomes unused and stops at logoff. |
-| `status` | Reports settings wiring, desktop proxy, pxpipe proxy and autostart; warns loudly when settings are wired to a proxy that is down. |
-| `run` | The supervised loop the Startup shortcut runs: restarts the daemon if it dies. |
+| `on` | Requires `pxpipe` (0.14+, for its CA). Starts the proxy hidden if it is not up (log `~/.pxpipe/desktop.log`, waits up to `TW_PXPIPE_WAIT_SECS`, default 20 s). **Only if it came up**, adds a Startup-folder shortcut `tokenwar-pxpipe-desktop.lnk` (hidden mintty running `pxpipe-desktop.sh run`), a per-user scheduled task `tokenwar-pxpipe-watchdog` (no admin, every 5 min) that restarts the watchdog if its whole process tree was killed, and writes `HTTPS_PROXY`, `NO_PROXY=localhost,127.0.0.1,::1` and `NODE_EXTRA_CA_CERTS` into `settings.json` (first run backs it up to `settings.json.tokenwar-pxpipe.bak`). Values the user already had for those three keys are saved once to `settings.json.tokenwar-pxpipe.prev`. If `settings.json` is not valid JSON, the write fails, the file is left untouched, and `on` reports the failure instead of claiming success. Then quit the desktop app from the tray and reopen it. |
+| `off` | Removes only the keys it owns (`HTTPS_PROXY` only while it still points at this proxy — a foreign proxy is left alone), restores the values saved in the `.prev` file, and removes the Startup shortcut and the scheduled task. If `settings.json` cannot be updated, `off` warns and exits non-zero rather than saying it removed the settings. `uninstall.sh` runs `pxpipe-desktop.sh off` before deleting the install directory, so `HTTPS_PROXY` never stays pointing at a proxy whose script no longer exists. The running proxy becomes unused and stops at logoff. |
+| `status` | Reports settings wiring, desktop proxy, pxpipe proxy, watchdog, autostart and the scheduled-task backstop; warns loudly when settings are wired to a proxy that is down or the watchdog is missing. |
+| `run` | A watchdog that never stops on its own: it restarts the proxy if it dies, waits while another proxy holds the port and takes over if that one dies. One watchdog at a time (`~/.pxpipe/watchdog.pid`). Every proxy exit is logged (exit code, signal, crash stack); `desktop.log` is trimmed to its last 2000 lines once past 1 MB. |
 
-Autostart uses a Startup shortcut rather than `schtasks /SC ONLOGON`, which needs admin rights. Off Windows, `on` warns that there is no autostart; run `tokenwar pxpipe desktop run` under your own supervisor.
+Autostart uses a Startup shortcut rather than `schtasks /SC ONLOGON`, which needs admin rights. The scheduled task is a backstop created with a per-user interactive logon, so it needs no admin either; the Windows watchdog is started detached from the caller's stdio, so `on` no longer hangs when its output is piped. Off Windows, `on` warns that there is no autostart; run `tokenwar pxpipe desktop run` under your own supervisor.
 
-> **If the proxy is not running, nothing works.** While `settings.json` carries `HTTPS_PROXY=http://127.0.0.1:47822`, every outbound HTTPS request from Claude Code goes through that port — API calls, remote MCP servers and connectors alike (only `localhost`, `127.0.0.1` and `::1` are excluded, through `NO_PROXY`). With nothing listening, Claude stops answering and connectors time out. The Startup shortcut `tokenwar-pxpipe-desktop.lnk` is the only thing that restarts the proxy after a reboot or logoff; deleting or moving it while wired leaves `settings.json` pointing at a proxy that never starts again.
+> **If the proxy is not running, nothing works.** While `settings.json` carries `HTTPS_PROXY=http://127.0.0.1:47822`, every outbound HTTPS request from Claude Code goes through that port — API calls, remote MCP servers and connectors alike (only `localhost`, `127.0.0.1` and `::1` are excluded, through `NO_PROXY`). With nothing listening, Claude stops answering and connectors time out. The Startup shortcut `tokenwar-pxpipe-desktop.lnk` restarts the proxy after a reboot or logoff, and the `tokenwar-pxpipe-watchdog` scheduled task brings it back within 5 minutes if the whole watchdog tree is killed; removing both while wired leaves `settings.json` pointing at a proxy that never starts again.
 >
 > Fix: `tokenwar pxpipe desktop status` (warns when wired to a down proxy), then `on` to restart the proxy and restore the wiring and shortcut, or `off` to unwire and restore previous values.
 
