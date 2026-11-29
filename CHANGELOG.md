@@ -4,6 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+### Fixed
+- `pxpipe-desktop`: trimming `desktop.log` rewrites it in place, so a running proxy keeps logging (a regression test holds the file open across the trim).
+
 ## [v0.2.0] - 2026-11-28
 
 ### Added

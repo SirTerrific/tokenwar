@@ -194,6 +194,20 @@ env_of() {
     grep -q 'watchdog started' "$HOME/.pxpipe/desktop.log"
 }
 
+@test "run: trimming keeps the log file a running proxy has open" {
+    touch "$HOME/up"
+    mkdir -p "$HOME/.pxpipe"
+    yes 'old log line padding padding padding padding' | head -n 30000 > "$HOME/.pxpipe/desktop.log"
+    # Stand-in for the proxy: holds the log open in append mode across the trim.
+    exec 7>>"$HOME/.pxpipe/desktop.log"
+    TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
+    echo 'written-after-trim' >&7
+    exec 7>&-
+    [ "$status" -eq 0 ]
+    [ "$(wc -l < "$HOME/.pxpipe/desktop.log")" -le 2002 ]
+    grep -qx 'written-after-trim' "$HOME/.pxpipe/desktop.log"
+}
+
 @test "status flags a missing watchdog" {
     touch "$HOME/up"
     run bash "$SCRIPT" status
