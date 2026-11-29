@@ -185,7 +185,9 @@ stamp() { printf '[%s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" >>"$LOG"; }
 # The log only grows; keep its tail once it passes LOG_MAX_BYTES.
 trim_log() {
     [[ -f "$LOG" ]] && (( $(wc -c <"$LOG") > LOG_MAX_BYTES )) || return 0
-    tail -n 2000 "$LOG" >"$LOG.tmp" && mv -f "$LOG.tmp" "$LOG"
+    # Rewrite in place, never mv: a proxy still running holds $LOG open in
+    # append mode, and replacing the file would send its output to a dead copy.
+    tail -n 2000 "$LOG" >"$LOG.tmp" && cat "$LOG.tmp" >"$LOG" && rm -f "$LOG.tmp"
 }
 
 watchdog_alive() { local p; p="$(cat "$WATCHDOG_PID" 2>/dev/null)" && [[ -n "$p" ]] && kill -0 "$p" 2>/dev/null; }
