@@ -389,3 +389,59 @@ JSONL
     [ "$status" -eq 0 ]
     [ "$output" = "gpt-5-codex known" ]
 }
+
+@test "a response written as several lines counts once, with its last usage" {
+    rm -f "${FIXTURE_ROOT}/logs/session.jsonl"
+    # Claude Code writes one line per content block, each repeating the same
+    # message.id and usage while output_tokens grows during streaming.
+    cat > "${FIXTURE_ROOT}/logs/streamed.jsonl" <<'JSONL'
+{"sessionId":"d1","type":"assistant","message":{"id":"msg_1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":100,"output_tokens":5},"content":[{"type":"text","text":"a"}]}}
+{"sessionId":"d1","type":"assistant","message":{"id":"msg_1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":100,"output_tokens":50},"content":[{"type":"tool_use","id":"u1","name":"Bash","input":{"command":"ls"}}]}}
+{"sessionId":"d1","type":"assistant","message":{"id":"msg_1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":100,"output_tokens":300},"content":[{"type":"text","text":"b"}]}}
+{"sessionId":"d1","type":"assistant","message":{"id":"msg_2","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":200,"output_tokens":7},"content":[{"type":"text","text":"c"}]}}
+JSONL
+    run bash "$SCAN" --client claude --days 3650 --json
+    [ "$status" -eq 0 ]
+    echo "$output" | node -e '
+      let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>{
+        const j=JSON.parse(r);
+        if(j.meta.turns!==2) throw new Error("expected 2 turns, got "+j.meta.turns);
+        if(j.cacheStats.cacheRead!==300) throw new Error("expected cacheRead 300, got "+j.cacheStats.cacheRead);
+      })'
+}
+
+@test "each session is priced at its own model, not the dominant one" {
+    rm -f "${FIXTURE_ROOT}/logs/session.jsonl"
+    cat > "${FIXTURE_ROOT}/logs/opus.jsonl" <<'JSONL'
+{"sessionId":"o1","type":"assistant","message":{"id":"mo","role":"assistant","model":"claude-opus-5","usage":{"input_tokens":1000000,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0},"content":[{"type":"text","text":"x"}]}}
+JSONL
+    cat > "${FIXTURE_ROOT}/logs/haiku.jsonl" <<'JSONL'
+{"sessionId":"h1","type":"assistant","message":{"id":"mh","role":"assistant","model":"claude-haiku-4-5","usage":{"input_tokens":1000000,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0},"content":[{"type":"text","text":"x"}]}}
+JSONL
+    input_cost() {
+        bash "$SCAN" --client claude --days 3650 --json "$@" \
+            | node -e 'let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>console.log(JSON.parse(r).spend.observed.input))'
+    }
+    mixed="$(input_cost)"
+    opus="$(input_cost --model claude-opus)"
+    haiku="$(input_cost --model claude-haiku)"
+    # One million tokens on each: the mixed bill is one Opus plus one Haiku.
+    node -e 'const [m,o,h]=process.argv.slice(1).map(Number); if(Math.abs(m-(o+h)/2)>1e-9||!(h<o)) process.exit(1)' "$mixed" "$opus" "$haiku"
+}
+
+@test "1-hour cache writes are costed at 2x in the rewrite estimate" {
+    rm -f "${FIXTURE_ROOT}/logs/session.jsonl"
+    cat > "${FIXTURE_ROOT}/logs/onehour.jsonl" <<'JSONL'
+{"sessionId":"w1","type":"assistant","message":{"id":"m1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":1000000,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"output_tokens":0},"content":[{"type":"text","text":"a"}]}}
+{"sessionId":"w1","type":"assistant","message":{"id":"m2","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":0,"cache_creation_input_tokens":1000000,"cache_creation":{"ephemeral_1h_input_tokens":1000000},"cache_read_input_tokens":0,"output_tokens":0},"content":[{"type":"text","text":"b"}]}}
+JSONL
+    run bash "$SCAN" --client claude --days 3650 --json
+    [ "$status" -eq 0 ]
+    # observed.input is one million fresh tokens, so it equals the input price per M.
+    echo "$output" | node -e '
+      let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>{
+        const j=JSON.parse(r);
+        const ratio=j.cacheStats.rewriteDollars/j.spend.observed.input;
+        if(Math.abs(ratio-2)>1e-9) throw new Error("expected rewrite at 2x input, got "+ratio);
+      })'
+}

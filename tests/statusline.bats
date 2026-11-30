@@ -349,3 +349,20 @@ EOF
     [ "$status" -eq 0 ]
     [[ "$output" == *"${RED}[ponytail off]"* ]]
 }
+
+@test "empty plugin CLI answer falls back to installed_plugins.json instead of showing plugins missing" {
+    write_settings <<'EOF'
+{"enabledPlugins":{"context-mode@context-mode":true}}
+EOF
+    mkdir -p "$HOME/.claude/plugins"
+    cat > "$HOME/.claude/plugins/installed_plugins.json" <<'EOF'
+{"version":2,"plugins":{"context-mode@context-mode":[{"scope":"user","version":"2.0.3"}]}}
+EOF
+    # The CLI answers with nothing at all (timeout, old CLI, slow Windows spawn).
+    mock_claude_with_plugins ''
+    mock_rtk_alive
+
+    run bash "$SCRIPT" <<<'{}'
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"${GREEN}[ctx 2.0.3]"* ]]
+}

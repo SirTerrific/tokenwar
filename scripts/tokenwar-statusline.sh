@@ -194,6 +194,11 @@ maybe_refresh_updates
 IFS='|' read -r ctx_upd mem_upd rtk_upd cave_upd pxpipe_upd graphify_upd <<<"$(update_states)"
 
 plugin_list_json=$(cache_or_run "$PLUGIN_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$CLAUDE_BIN" plugin list --json)
+# The CLI can time out or answer with an empty list (a 1 s budget is tight on
+# Windows). Without this fallback every installed plugin reads as missing.
+if [[ -z "${plugin_list_json//[[:space:]]/}" || "${plugin_list_json//[[:space:]]/}" == "[]" ]]; then
+    plugin_list_json=$(tw_plugin_list_from_disk)
+fi
 plugin_list_json="${plugin_list_json:-[]}"
 
 # Read enabledPlugins from BOTH settings files and OR-merge.

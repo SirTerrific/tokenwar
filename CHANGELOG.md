@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 ## [Unreleased]
 
 ### Fixed
+- `scan` counts a Claude response once: Claude Code writes one JSONL line per content block, each repeating the same `message.id` and usage, so turns, tokens and cache figures were inflated about 2x. The last usage per id wins.
+- `scan` prices each session at its own model instead of billing the whole aggregate at the dominant model's rates (Haiku subagents and Codex volume no longer get Opus prices).
+- 1-hour cache writes are costed at 2x input (not 1.25x) in the prefix-block, invalidation, rewrite and recommendation estimates, matching `observedCost`.
+- The statusline falls back to `installed_plugins.json` when `claude plugin list --json` times out or comes back empty, instead of showing installed plugins as missing.
 - `pxpipe-desktop`: trimming `desktop.log` rewrites it in place, so a running proxy keeps logging (a regression test holds the file open across the trim).
 - `install.sh` no longer empties an existing `~/.bashrc` whose tokenwar block has no END marker.
 - `uninstall.sh` treats a block with no END marker as a warning and still unwires the pxpipe proxy and removes the install dir.

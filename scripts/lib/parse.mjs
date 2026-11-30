@@ -207,6 +207,8 @@ export function emptySession(path) {
     // Cache behaviour: how often the prefix had to be rebuilt after turn 1.
     cacheWriteTurns: 0,
     cacheWriteTokensAfterFirst: 0,
+    // Of those, the part written with the 1-hour TTL.
+    cacheWriteTokensAfterFirst1h: 0,
     cacheReadTurns: 0,
     firstRequestTokens: 0,
     peakInputTokens: 0,
@@ -290,7 +292,8 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
   // tool_use.id -> {name, family, lane}; lets a result be attributed to its call.
   const pending = new Map();
   const seenCallIds = new Set();
-  let firstUsageSeen = false;
+  // message.id -> last usage seen for it; totals are summed after the loop.
+  const usageByMessage = new Map();
 
   for (const line of raw.split("\n")) {
     if (!line) continue;
@@ -318,28 +321,11 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
     const usage = message?.usage;
     if (usage && !isSidechain) {
       if (!session.model && message?.model) session.model = message.model;
-      const fresh = usage.input_tokens || 0;
-      const create = usage.cache_creation_input_tokens || 0;
-      const read = usage.cache_read_input_tokens || 0;
-      session.turns += 1;
-      session.freshInput += fresh;
-      session.cacheCreate += create;
-      session.cacheCreate1h += usage.cache_creation?.ephemeral_1h_input_tokens || 0;
-      session.cacheRead += read;
-      session.output += usage.output_tokens || 0;
-
-      const presented = fresh + create + read;
-      if (presented > session.peakInputTokens) session.peakInputTokens = presented;
-      if (!firstUsageSeen) {
-        session.firstRequestTokens = presented;
-        firstUsageSeen = true;
-      } else if (create > 0) {
-        // A cache write after turn 1 means the prefix changed and had to be
-        // rebuilt at 1.25x instead of read at 0.1x.
-        session.cacheWriteTurns += 1;
-        session.cacheWriteTokensAfterFirst += create;
-      }
-      if (read > 0) session.cacheReadTurns += 1;
+      // Claude Code writes one line per content block of a response, and each
+      // line repeats the same message.id and usage (output_tokens grows while
+      // streaming). Keep the last usage per id so a response counts once.
+      // Map keeps first-insertion order, so turn order is preserved.
+      usageByMessage.set(message.id || `line:${session.lines}`, usage);
     }
 
     const content = message?.content;
@@ -403,6 +389,33 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
     }
   }
 
+  let firstUsageSeen = false;
+  for (const usage of usageByMessage.values()) {
+    const fresh = usage.input_tokens || 0;
+    const create = usage.cache_creation_input_tokens || 0;
+    const read = usage.cache_read_input_tokens || 0;
+    session.turns += 1;
+    session.freshInput += fresh;
+    session.cacheCreate += create;
+    session.cacheCreate1h += usage.cache_creation?.ephemeral_1h_input_tokens || 0;
+    session.cacheRead += read;
+    session.output += usage.output_tokens || 0;
+
+    const presented = fresh + create + read;
+    if (presented > session.peakInputTokens) session.peakInputTokens = presented;
+    if (!firstUsageSeen) {
+      session.firstRequestTokens = presented;
+      firstUsageSeen = true;
+    } else if (create > 0) {
+      // A cache write after turn 1 means the prefix changed and had to be
+      // rebuilt at 1.25x (5 min TTL) or 2x (1 h TTL) instead of read at 0.1x.
+      session.cacheWriteTurns += 1;
+      session.cacheWriteTokensAfterFirst += create;
+      session.cacheWriteTokensAfterFirst1h += usage.cache_creation?.ephemeral_1h_input_tokens || 0;
+    }
+    if (read > 0) session.cacheReadTurns += 1;
+  }
+
   return session.turns > 0 || session.bashCount > 0 ? session : null;
 }
 
@@ -425,6 +438,7 @@ export function aggregateSessions(sessions) {
     output: 0,
     cacheWriteTurns: 0,
     cacheWriteTokensAfterFirst: 0,
+    cacheWriteTokensAfterFirst1h: 0,
     cacheReadTurns: 0,
     compactions: 0,
     bashCount: 0,
@@ -460,6 +474,7 @@ export function aggregateSessions(sessions) {
     total.output += session.output;
     total.cacheWriteTurns += session.cacheWriteTurns;
     total.cacheWriteTokensAfterFirst += session.cacheWriteTokensAfterFirst;
+    total.cacheWriteTokensAfterFirst1h += session.cacheWriteTokensAfterFirst1h || 0;
     total.cacheReadTurns += session.cacheReadTurns;
     total.compactions += session.compactions;
     total.bashCount += session.bashCount;

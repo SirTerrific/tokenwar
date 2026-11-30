@@ -9,7 +9,7 @@
 // output volume, and adding their individual claims produces a total larger
 // than the spend it claims to reduce.
 
-import { cacheReadRate, dollars } from "./economics.mjs";
+import { cacheReadRate, dollars, writeMultiplier, write1hShare } from "./economics.mjs";
 import { CHARS_PER_TOKEN } from "./inventory.mjs";
 
 export const VERDICT = {
@@ -38,14 +38,16 @@ function tokensFromBytes(bytes) {
 // A tool result enters context once as a cache write, then is re-read on each
 // later turn of that session. Value it accordingly rather than at fresh-input
 // price, which would overstate it by roughly an order of magnitude.
-function laneValue(tokens, price, turnsRemaining) {
-  const write = dollars(tokens, price.input * 1.25);
+function laneValue(tokens, price, turnsRemaining, write1h = 0) {
+  const write = dollars(tokens, price.input * writeMultiplier(write1h));
   const reads = dollars(tokens * Math.max(0, turnsRemaining), cacheReadRate(price));
   return write + reads;
 }
 
 export function buildRecommendations({ aggregate, price, profile, toolStates = {}, avgTurns = 20 }) {
   const lanes = aggregate.lanes;
+  // Writes made with the 1-hour TTL cost 2x, not 1.25x; use the observed mix.
+  const writeShare = write1hShare(aggregate.cacheCreate1h, aggregate.cacheCreate);
   const state = (id) => toolStates[id] || "unknown";
   const enabled = (id) => state(id) === "OK" || state(id) === "enabled";
 
@@ -67,7 +69,7 @@ export function buildRecommendations({ aggregate, price, profile, toolStates = {
 
   // RTK — compresses shell stdout at the hook level.
   {
-    const value = laneValue(shellTokens, price, horizon);
+    const value = laneValue(shellTokens, price, horizon, writeShare);
     const meets = bashShare >= 0.30 && shellTokens >= 20000;
     items.push({
       id: "rtk",
@@ -108,7 +110,7 @@ export function buildRecommendations({ aggregate, price, profile, toolStates = {
 
   // context-mode — sandboxes heavy payloads so raw bytes stay out of context.
   {
-    const value = laneValue(heavyTokens + shellTokens * 0.3, price, horizon);
+    const value = laneValue(heavyTokens + shellTokens * 0.3, price, horizon, writeShare);
     const meets = heavyTokens >= 10000 || shellTokens >= 50000;
     items.push({
       id: "context-mode",
@@ -129,7 +131,7 @@ export function buildRecommendations({ aggregate, price, profile, toolStates = {
   // graphify — replaces repeated discovery sweeps with bounded graph queries.
   // Build cost is real, so this needs sustained sweep volume to pay back.
   {
-    const value = laneValue(discoveryTokens, price, horizon);
+    const value = laneValue(discoveryTokens, price, horizon, writeShare);
     const meets = discoveryCalls >= 200 && discoveryTokens >= 150000;
     items.push({
       id: "graphify",

@@ -49,6 +49,19 @@ export function dollars(tokens, perMillion) {
   return (tokens / 1_000_000) * perMillion;
 }
 
+// Multiplier on the input price for a cache write, given the share of writes
+// that used the 1-hour TTL (2x) rather than the 5-minute TTL (1.25x). One place
+// for the rule, so every cost estimate agrees with observedCost.
+export function writeMultiplier(share1h = 0) {
+  const share = Math.min(1, Math.max(0, share1h || 0));
+  return CACHE_WRITE_5M_MULTIPLIER + share * (CACHE_WRITE_1H_MULTIPLIER - CACHE_WRITE_5M_MULTIPLIER);
+}
+
+// Share of cache-written tokens that used the 1-hour TTL.
+export function write1hShare(total, written) {
+  return written > 0 ? Math.min(1, (total || 0) / written) : 0;
+}
+
 // Actual spend from provider-reported usage. No estimation.
 export function observedCost(usage, price) {
   const input = dollars(usage.freshInput || 0, price.input);
@@ -73,7 +86,8 @@ export function uncachedCost(usage, price) {
 // Cost of a static prefix block (a skill listing, an MCP schema set) across a
 // session. Returns both the naive and the cache-adjusted number so a report can
 // show the gap rather than quietly pick the flattering one.
-export function prefixBlockCost({ blockTokens, turns, price, cacheWriteTurns = 1 }) {
+export function prefixBlockCost({ blockTokens, turns, price, cacheWriteTurns = 1, write1h = 0 }) {
+  const writeMult = writeMultiplier(write1h);
   const naiveTokens = blockTokens * turns;
   const naiveDollars = dollars(naiveTokens, price.input);
 
@@ -85,9 +99,9 @@ export function prefixBlockCost({ blockTokens, turns, price, cacheWriteTurns = 1
   const writes = Math.max(1, Math.min(cacheWriteTurns, turns));
   const reads = Math.max(0, turns - writes);
   const equivalentTokens =
-    blockTokens * (writes * CACHE_WRITE_5M_MULTIPLIER + reads * (price.cacheRead ?? CACHE_READ_MULTIPLIER));
+    blockTokens * (writes * writeMult + reads * (price.cacheRead ?? CACHE_READ_MULTIPLIER));
   const cachedDollars =
-    dollars(blockTokens * writes, price.input * CACHE_WRITE_5M_MULTIPLIER) +
+    dollars(blockTokens * writes, price.input * writeMult) +
     dollars(blockTokens * reads, cacheReadRate(price));
 
   return {
@@ -118,8 +132,8 @@ export function windowOccupancy({ blockTokens, contextWindow, firstRequestTokens
 // Cost of one prefix invalidation: the prefix is rewritten at 1.25x instead of
 // read at the cache-read rate — a 12.5x step at 0.1x, 25x on Opus 5.5 — on
 // every token before the change point.
-export function invalidationCost({ prefixTokens, price }) {
-  const rewrite = dollars(prefixTokens, price.input * CACHE_WRITE_5M_MULTIPLIER);
+export function invalidationCost({ prefixTokens, price, write1h = 0 }) {
+  const rewrite = dollars(prefixTokens, price.input * writeMultiplier(write1h));
   const read = dollars(prefixTokens, cacheReadRate(price));
   return { prefixTokens, rewrite, read, penalty: rewrite - read };
 }

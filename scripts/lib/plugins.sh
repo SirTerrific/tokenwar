@@ -33,6 +33,13 @@ tw_load_plugin_list() {
     fi
 
     # 2. Fallback: derive from on-disk config when the CLI cannot answer.
+    tw_plugin_list_from_disk
+}
+
+# tw_plugin_list_from_disk — same JSON shape, built from installed_plugins.json
+# and the settings files only. Callers that already tried the CLI (the
+# statusline, which caches its answer) use this directly when it came back empty.
+tw_plugin_list_from_disk() {
     local config_dir="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
     local installed_file="${config_dir}/plugins/installed_plugins.json"
     if [[ ! -f "$installed_file" ]]; then

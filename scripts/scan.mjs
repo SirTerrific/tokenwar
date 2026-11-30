@@ -12,7 +12,7 @@ import { hostname } from "node:os";
 import { buildSnapshot, compareSnapshots, recordSnapshot } from "./lib/history.mjs";
 
 import { listSessionFiles, parseSessionFile, aggregateSessions, median, expandHome } from "./lib/parse.mjs";
-import { pricingFor, observedCost, uncachedCost, prefixBlockCost, windowOccupancy, invalidationCost, dollars, CACHE_WRITE_5M_MULTIPLIER, CACHE_READ_MULTIPLIER } from "./lib/economics.mjs";
+import { pricingFor, observedCost, uncachedCost, prefixBlockCost, windowOccupancy, invalidationCost, dollars, writeMultiplier, write1hShare, CACHE_READ_MULTIPLIER } from "./lib/economics.mjs";
 import { collectSkills, collectMcpServers, crossReference } from "./lib/inventory.mjs";
 import { inferProfile } from "./lib/profile.mjs";
 import { adapterFor } from "./lib/adapters.mjs";
@@ -277,6 +277,21 @@ function main() {
   }
   const price = pricingFor(args.model || dominantModel);
 
+  // Spend is priced per session at that session's own model. The dominant
+  // price above only drives the hypothetical figures (prefix block, rewrites).
+  // Pricing the whole aggregate at one rate bills Haiku subagents and Codex
+  // volume at Opus rates, and the reverse.
+  const sessionPrice = (session) => (args.model || !session.model ? price : pricingFor(session.model));
+  const spend = { observed: { input: 0, write: 0, read: 0, output: 0, total: 0 }, uncached: 0 };
+  for (const session of sessions) {
+    const sessionRate = sessionPrice(session);
+    const cost = observedCost(session, sessionRate);
+    for (const key of Object.keys(spend.observed)) spend.observed[key] += cost[key];
+    spend.uncached += uncachedCost(session, sessionRate);
+  }
+  const writeShare = write1hShare(aggregate.cacheCreate1h, aggregate.cacheCreate);
+  const rewriteShare = write1hShare(aggregate.cacheWriteTokensAfterFirst1h, aggregate.cacheWriteTokensAfterFirst);
+
   // Inventory: what is loaded on every request, and what was invoked.
   const skills = collectSkills();
   const mcpServers = collectMcpServers({ knownToolCounts: loadKnownMcpCounts() });
@@ -307,6 +322,7 @@ function main() {
     // that appends to the conversation. One write per session is the honest
     // floor; TTL expiry during idle gaps can add more, which we cannot see.
     cacheWriteTurns: Math.max(1, skillBearingSessions.length),
+    write1h: writeShare,
   });
 
   const medianFirst = median(aggregate.firstRequestTokens);
@@ -321,7 +337,7 @@ function main() {
   // at 1.25x instead of read at the cache-read rate. Priced at a typical
   // mid-session size.
   const typicalPrefix = median(aggregate.peakInputTokens) / 2;
-  const invalidation = invalidationCost({ prefixTokens: typicalPrefix, price });
+  const invalidation = invalidationCost({ prefixTokens: typicalPrefix, price, write1h: writeShare });
 
   const cacheStats = {
     turns: aggregate.turns,
@@ -330,7 +346,7 @@ function main() {
     cacheCreate: aggregate.cacheCreate,
     cacheWriteTurns: aggregate.cacheWriteTurns,
     meanRewrite,
-    rewriteDollars: dollars(aggregate.cacheWriteTokensAfterFirst, price.input * CACHE_WRITE_5M_MULTIPLIER),
+    rewriteDollars: dollars(aggregate.cacheWriteTokensAfterFirst, price.input * writeMultiplier(rewriteShare)),
     invalidationPenalty: invalidation.penalty,
     typicalPrefixTokens: Math.round(typicalPrefix),
     readMultiplier: price.cacheRead ?? CACHE_READ_MULTIPLIER,
@@ -365,10 +381,7 @@ function main() {
     profile,
     recommendations,
     overlaps,
-    spend: {
-      observed: observedCost(aggregate, price),
-      uncached: uncachedCost(aggregate, price),
-    },
+    spend,
     bundles: BUNDLES,
   };
 
