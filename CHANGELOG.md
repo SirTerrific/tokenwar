@@ -6,6 +6,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ### Fixed
 - `pxpipe-desktop`: trimming `desktop.log` rewrites it in place, so a running proxy keeps logging (a regression test holds the file open across the trim).
+- `install.sh` no longer empties an existing `~/.bashrc` whose tokenwar block has no END marker.
+- `uninstall.sh` treats a block with no END marker as a warning and still unwires the pxpipe proxy and removes the install dir.
+- `install.ps1` refuses to rewrite a `$PROFILE` whose tokenwar block has no END marker, instead of dropping every later line.
+- `restore-settings.sh` merges one level deep (a local `hooks` no longer wipes rtk's `PreToolUse` hook; `permissions.allow` keeps both lists) and takes a timestamped backup only when it changes something.
 
 ## [v0.2.0] - 2026-11-28
 

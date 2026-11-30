@@ -622,8 +622,10 @@ for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
         wire_shell_rc "$rc" && wired_any=true
     fi
 done
-if ! $wired_any; then
-    # No rc found — create ~/.bashrc so the integration lands somewhere.
+# No rc file at all: create ~/.bashrc so the integration lands somewhere.
+# Never truncate one that exists — wire_shell_rc may have refused to touch it
+# (block with no END marker), and `: >` would then wipe the user's file.
+if ! $wired_any && [[ ! -e "$HOME/.bashrc" && ! -e "$HOME/.zshrc" ]]; then
     : > "$HOME/.bashrc"
     wire_shell_rc "$HOME/.bashrc" || warn "could not create shell integration in ~/.bashrc"
 fi

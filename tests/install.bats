@@ -589,6 +589,19 @@ EOF
     cmp -s "$HOME/before.md" "$HOME/.claude/CLAUDE.md"
     run bash "$BATS_TEST_DIRNAME/../uninstall.sh"
     cmp -s "$HOME/before.md" "$HOME/.claude/CLAUDE.md"
+    # A broken block is a warning, not a stop: uninstall still finishes.
+    [ "$status" -eq 0 ]
+    [ ! -d "$TOKENWAR_DIR" ]
+}
+
+@test "a .bashrc block with BEGIN but no END is not truncated by install" {
+    mock_claude_empty
+    printf '%s\n' '# my aliases' '# >>> tokenwar shell integration >>>' 'alias ll="ls -l"' > "$HOME/.bashrc"
+    rm -f "$HOME/.zshrc"
+    cp "$HOME/.bashrc" "$HOME/before.rc"
+    run bash "$SCRIPT"
+    [[ "$output" == *"no END marker"* ]]
+    cmp -s "$HOME/before.rc" "$HOME/.bashrc"
 }
 
 @test "uninstall.sh keeps a symlinked .bashrc a symlink" {

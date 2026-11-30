@@ -164,6 +164,11 @@ try {
     if (Test-Path -LiteralPath $PROFILE) {
         $existing = @(Get-Content -LiteralPath $PROFILE -ErrorAction Stop)
     }
+    # A BEGIN with no END would make the loop below drop every later line of
+    # the profile. Refuse, like install.sh does; the catch turns it into a warning.
+    if (($existing -contains $TwBegin) -and -not ($existing -contains $TwEnd)) {
+        throw "tokenwar block in $PROFILE has no END marker - not touching it"
+    }
     $kept = New-Object System.Collections.Generic.List[string]
     $inBlock = $false
     foreach ($line in $existing) {

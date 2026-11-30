@@ -327,6 +327,8 @@ JSON
     # The profile write must not trust New-Item: it re-checks, and it cannot abort.
     grep -q "profile directory could not be created" "$f"
     grep -q "bin. is on your PATH" "$f"
+    # A BEGIN with no END must stop the rewrite, or every later profile line is lost.
+    grep -q -- '-not (\$existing -contains \$TwEnd)' "$f"
 }
 
 @test "bin/ ships no .ps1 that would shadow the .cmd on PATH" {

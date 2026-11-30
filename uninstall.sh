@@ -112,10 +112,12 @@ unwire_block() {
 }
 
 say "Removing shell integration"
+# A block that cannot be removed (no END marker) is warned about, not fatal:
+# under set -e it would stop here, before the pxpipe proxy is unwired below.
 for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
-    unwire_block "$rc"
+    unwire_block "$rc" || true
 done
-unwire_block "$CLAUDE_MD" "$TW_MD_BEGIN" "$TW_MD_END" "context-mode routing"
+unwire_block "$CLAUDE_MD" "$TW_MD_BEGIN" "$TW_MD_END" "context-mode routing" || true
 
 # Undo `tokenwar pxpipe desktop on` before its script is deleted: otherwise
 # settings.json keeps HTTPS_PROXY pointing at a proxy that never starts again.

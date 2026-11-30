@@ -21,7 +21,7 @@ teardown() {
     echo '{"b":true,"c":2}' > "$CLAUDE_CONFIG_DIR/settings.local.json"
     run bash "$SCRIPT"
     [ "$status" -eq 0 ]
-    [[ "$output" == *"restored keys: c" ]]
+    [[ "$output" == *"restored keys: c"* ]]
     run node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(s.a,s.b,s.c)' "$(cygpath -m "$CLAUDE_CONFIG_DIR/settings.json" 2>/dev/null || echo "$CLAUDE_CONFIG_DIR/settings.json")"
     [ "$output" = "1 true 2" ]
 }
@@ -33,4 +33,28 @@ teardown() {
     [ "$status" -eq 1 ]
     [[ "$output" == *"not valid JSON"* ]]
     [ "$(cat "$CLAUDE_CONFIG_DIR/settings.json")" = "{bad" ]
+}
+
+@test "nested objects merge one level deep and lists keep entries from both files" {
+    echo '{"hooks":{"PreToolUse":[{"m":"rtk"}]},"permissions":{"allow":["A"]}}' > "$CLAUDE_CONFIG_DIR/settings.json"
+    echo '{"hooks":{"Stop":[{"m":"x"}],"PreToolUse":[{"m":"rtk"},{"m":"y"}]},"permissions":{"allow":["B"]}}' > "$CLAUDE_CONFIG_DIR/settings.local.json"
+    run bash "$SCRIPT"
+    [ "$status" -eq 0 ]
+    run node -e 'const s=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log(JSON.stringify([s.hooks.PreToolUse,s.hooks.Stop,s.permissions.allow]))' "$(cygpath -m "$CLAUDE_CONFIG_DIR/settings.json" 2>/dev/null || echo "$CLAUDE_CONFIG_DIR/settings.json")"
+    [ "$output" = '[[{"m":"rtk"},{"m":"y"}],[{"m":"x"}],["A","B"]]' ]
+}
+
+@test "backup is timestamped and only taken when the merge changes something" {
+    echo '{"a":1}' > "$CLAUDE_CONFIG_DIR/settings.json"
+    echo '{"c":2}' > "$CLAUDE_CONFIG_DIR/settings.local.json"
+    run bash "$SCRIPT"
+    [ "$status" -eq 0 ]
+    run bash -c 'ls "$1"/settings.json.tokenwar-bak-* | wc -l' _ "$CLAUDE_CONFIG_DIR"
+    [ "$output" -eq 1 ]
+    grep -q '"a":1' "$CLAUDE_CONFIG_DIR"/settings.json.tokenwar-bak-*
+    # Second run: nothing to change, so no new backup over the good one.
+    run bash "$SCRIPT"
+    [[ "$output" == *"no-op"* ]]
+    run bash -c 'ls "$1"/settings.json.tokenwar-bak-* | wc -l' _ "$CLAUDE_CONFIG_DIR"
+    [ "$output" -eq 1 ]
 }
