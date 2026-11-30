@@ -124,6 +124,12 @@ fi
 }
 
 status=0
+# True when `claude plugin list` shows a plugin named $1 (any marketplace).
+tool_installed() {
+    local list
+    list="$("${TW_CLAUDE_BIN:-claude}" plugin list --json 2>/dev/null)" || return 1
+    grep -Eq "\"id\" *: *\"${1}@" <<<"$list"
+}
 # toggle.sh exits 3 for rtk/pxpipe/graphify: standalone tools, not plugins, so
 # it cannot switch them. That means "do it by hand", not failure.
 apply_tool() {
@@ -132,7 +138,14 @@ apply_tool() {
     case "$rc" in
         0) printf '  %-9s %s\n' "$past" "$tool" ;;
         3) printf '  manual    %s (not a plugin: %s)\n' "$tool" "$(printf '%s' "$out" | tail -n 1)" ;;
-        *) printf '  skipped   %s (not installed)\n' "$tool"; return 1 ;;
+        *)
+            if tool_installed "$tool"; then
+                printf '  failed    %s (exit %s)\n' "$tool" "$rc"
+                [[ -n "$out" ]] && printf '%s\n' "$out" | sed 's/^/            /'
+            else
+                printf '  skipped   %s (not installed)\n' "$tool"
+            fi
+            return 1 ;;
     esac
 }
 for tool in $enable_list; do

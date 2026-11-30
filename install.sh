@@ -383,6 +383,30 @@ list_enabled_ids() {
     ' 2>/dev/null || true
 }
 
+# Install scope (user|local|project|managed) of one plugin id, empty if unknown.
+# Duplicated from scripts/lib/plugins.sh (this script is piped from curl).
+plugin_scope() {
+    "$CLAUDE_BIN" plugin list --json 2>/dev/null | PLUGIN_QUERY="$1" node --input-type=module -e '
+        let s = "";
+        process.stdin.on("data", d => s += d).on("end", () => {
+            let arr = []; try { arr = JSON.parse(s || "[]"); } catch {}
+            const e = arr.find(p => p && p.id === process.env.PLUGIN_QUERY);
+            if (e && e.scope) console.log(e.scope);
+        });
+    ' 2>/dev/null || true
+}
+
+# Enable one plugin at the scope it is installed at (a bare enable targets user scope).
+enable_plugin() {
+    local scope
+    scope="$(plugin_scope "$1")"
+    if [[ -n "$scope" ]]; then
+        "$CLAUDE_BIN" plugin enable "$1" --scope "$scope" >/dev/null 2>&1 || true
+    else
+        "$CLAUDE_BIN" plugin enable "$1" >/dev/null 2>&1 || true
+    fi
+}
+
 # --with-plugins: register marketplaces, then install + enable the 4 plugins.
 # Anti-clobber (gotcha 2026-05-18): the first `claude plugin enable` materialises
 # enabledPlugins in settings.json and can flip implicitly-enabled plugins to
@@ -406,7 +430,7 @@ install_plugins() {
     local slug
     for slug in "${PLUGIN_SLUGS[@]}"; do
         "$CLAUDE_BIN" plugin install "$slug" >/dev/null 2>&1 || warn "install $slug failed"
-        "$CLAUDE_BIN" plugin enable  "$slug" >/dev/null 2>&1 || true
+        enable_plugin "$slug"
     done
 
     local now_enabled id
@@ -415,7 +439,7 @@ install_plugins() {
         [[ -z "$id" ]] && continue
         if ! grep -qxF "$id" <<<"$now_enabled"; then
             warn "re-enabling $id (clobbered by plugin enable)"
-            "$CLAUDE_BIN" plugin enable "$id" >/dev/null 2>&1 || true
+            enable_plugin "$id"
         fi
     done <<<"$before_enabled"
 

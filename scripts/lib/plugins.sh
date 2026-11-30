@@ -19,6 +19,21 @@
 # shellcheck source=osdetect.sh
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/osdetect.sh"
 
+# plugin_scope <slug> — a plugin's install scope (user|local|project|managed)
+# from `claude plugin list --json`. Empty if unknown. Needed because
+# `plugin update|enable|disable` default to user scope and fail on a plugin
+# installed at another scope (e.g. claude-mem is commonly installed `local`).
+plugin_scope() {
+    "${TW_CLAUDE_BIN:-${CLAUDE_BIN:-claude}}" plugin list --json 2>/dev/null | PLUGIN_QUERY="$1" node --input-type=module -e '
+        let s = "";
+        process.stdin.on("data", d => s += d).on("end", () => {
+            let arr = []; try { arr = JSON.parse(s || "[]"); } catch {}
+            const e = arr.find(p => p && p.id === process.env.PLUGIN_QUERY);
+            if (e && e.scope) console.log(e.scope);
+        });
+    ' 2>/dev/null || true
+}
+
 # tw_load_plugin_list — echo a JSON array of {id, enabled, version}.
 tw_load_plugin_list() {
     local claude_bin="${TW_CLAUDE_BIN:-claude}"

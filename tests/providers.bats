@@ -325,3 +325,34 @@ INSERT INTO assistant_usage_events (session_id, model, input_tokens, output_toke
     [ "$status" -eq 0 ]
     [ "$output" = "2026-11 2026-11 2026-11 2026-11" ]
 }
+
+@test "gain.sh counts an opencode session whose token column is NULL" {
+    mock_rtk_alive
+    mock_opencode
+    local data_home="$BATS_TEST_TMPDIR/opencode-null"
+    mkdir -p "$data_home"
+    # tokens_output is NULL on s1: `(tokens_input+tokens_output) > 0` is NULL and
+    # would drop the whole row; the COALESCEd sum keeps its 12000 input tokens.
+    make_sqlite_db "$data_home/opencode.db" "
+CREATE TABLE session (
+  id text PRIMARY KEY, time_created integer NOT NULL,
+  tokens_input integer, tokens_output integer, tokens_reasoning integer);
+INSERT INTO session VALUES ('s1', 1748000000000, 12000, NULL, NULL);
+INSERT INTO session VALUES ('s2', 1748000000000, 8000, 4000, 0);
+" || skip "no SQLite engine available to build the fixture"
+    OPENCODE_DATA_HOME="$data_home" run bash "$GAIN_SCRIPT"
+    [ "$status" -eq 0 ]
+    # 12000 + 12000 = 24000 over BOTH sessions.
+    [[ "$output" == *"opencode"*"24.0K"* ]]
+    [[ "$output" == *"2 opencode sessions (real token cols)"* ]]
+}
+
+@test "tw_sqlite_probe sets the engine once, later engine calls never re-probe" {
+    local fake="$BATS_TEST_TMPDIR/fakebin"
+    mkdir -p "$fake"
+    printf '#!/usr/bin/env bash\necho x >> "%s/probes"\nexit 0\n' "$BATS_TEST_TMPDIR" > "$fake/python3"
+    chmod +x "$fake/python3"
+    run env PATH="$fake:$PATH" bash -c "source '$BATS_TEST_DIRNAME/../scripts/lib/providers.sh'; tw_sqlite_probe; a=\$(tw_sqlite_engine); b=\$(tw_sqlite_engine); echo \$a \$b"
+    [ "$output" = "python3 python3" ]
+    [ "$(wc -l < "$BATS_TEST_TMPDIR/probes")" -eq 1 ]
+}

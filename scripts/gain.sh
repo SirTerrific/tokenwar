@@ -31,6 +31,10 @@ readonly SCRIPT_DIR
 # shellcheck source=lib/providers.sh
 source "${SCRIPT_DIR}/lib/providers.sh"
 
+# Probe the SQLite engine here, in the main shell: every later use is inside a
+# $(...) subshell, whose TW_SQLITE_ENGINE assignment would be thrown away.
+tw_sqlite_probe
+
 readonly CHARS_PER_TOKEN=4
 readonly RTK_BIN="rtk"
 
@@ -246,6 +250,25 @@ tools_monthly() {
             }
         ' 2>/dev/null
     fi
+    # pxpipe: same per-event savings as pxpipe_summary, bucketed by the event's
+    # local month (`ts`); events without a usable ts cannot be placed in a month.
+    if [[ -f "$PXPIPE_EVENTS_LOG" ]]; then
+        PXPIPE_EVENTS="$(tw_node_path "$PXPIPE_EVENTS_LOG")" node --input-type=module -e "$PXPIPE_JS_DELTA"'
+            import { readFileSync } from "node:fs";
+            const byMonth = {};
+            for (const line of readFileSync(process.env.PXPIPE_EVENTS, "utf8").split("\n")) {
+                if (!line.trim()) continue;
+                let event;
+                try { event = JSON.parse(line); } catch { continue; }
+                const delta = eventDelta(event);
+                const d = new Date(event.ts);
+                if (delta <= 0 || Number.isNaN(d.getTime())) continue;
+                const m = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+                byMonth[m] = (byMonth[m] || 0) + delta;
+            }
+            for (const [m, t] of Object.entries(byMonth)) console.log(m + " pxpipe " + Math.round(t));
+        ' 2>/dev/null || true
+    fi
     [[ "$(tw_sqlite_engine)" != "none" ]] || return 0
     # A month column in a row: anything else is an unreadable or undated row.
     # shellcheck disable=SC2016  # an awk program: $1 is awk's, not the shell's
@@ -283,6 +306,30 @@ caveman_summary() {
 # call. Its proxy writes one JSON object per request; field names have changed
 # across releases, so accept explicit saved-token fields first, then baseline
 # minus actual token fields.
+# JS shared by the total and the monthly breakdown: eventDelta(event) is the
+# tokens one event saved (0 when it was not applied or carries no usable fields).
+readonly PXPIPE_JS_DELTA='
+const pick = (o, keys) => {
+    for (const k of keys) {
+        const v = k.split(".").reduce((acc, p) => acc && acc[p], o);
+        if (typeof v === "number" && Number.isFinite(v)) return v;
+    }
+    return undefined;
+};
+const savedKeys = ["saved_tokens", "tokens_saved", "savedInputTokens", "input_tokens_saved", "savings.tokens", "savings.input_tokens"];
+const baselineKeys = ["baseline_input_eff", "baselineInputEff", "baseline_eff", "baseline_tokens", "baselineInputTokens", "counterfactual_input_eff"];
+const actualKeys = ["actual_input_eff", "actualInputEff", "actual_eff", "actual_tokens", "actualInputTokens", "proxied_input_eff"];
+const eventDelta = (event) => {
+    if (event.applied === false || event.compressed === false) return 0;
+    let delta = pick(event, savedKeys);
+    if (delta === undefined) {
+        const baseline = pick(event, baselineKeys);
+        const actual = pick(event, actualKeys);
+        if (baseline !== undefined && actual !== undefined) delta = baseline - actual;
+    }
+    return (typeof delta === "number" && delta > 0) ? delta : 0;
+};'
+
 pxpipe_summary() {
     if [[ ! -f "$PXPIPE_EVENTS_LOG" ]]; then
         echo "N/A|pxpipe events log not found ($PXPIPE_EVENTS_LOG)|0"; return
@@ -302,18 +349,8 @@ pxpipe_summary() {
             return
         fi
     fi
-    PXPIPE_EVENTS="$(tw_node_path "$PXPIPE_EVENTS_LOG")" node --input-type=module -e "$TW_JS_PRELUDE"'
+    PXPIPE_EVENTS="$(tw_node_path "$PXPIPE_EVENTS_LOG")" node --input-type=module -e "$TW_JS_PRELUDE$PXPIPE_JS_DELTA"'
         import { readFileSync } from "node:fs";
-        const pick = (o, keys) => {
-            for (const k of keys) {
-                const v = k.split(".").reduce((acc, p) => acc && acc[p], o);
-                if (typeof v === "number" && Number.isFinite(v)) return v;
-            }
-            return undefined;
-        };
-        const savedKeys = ["saved_tokens", "tokens_saved", "savedInputTokens", "input_tokens_saved", "savings.tokens", "savings.input_tokens"];
-        const baselineKeys = ["baseline_input_eff", "baselineInputEff", "baseline_eff", "baseline_tokens", "baselineInputTokens", "counterfactual_input_eff"];
-        const actualKeys = ["actual_input_eff", "actualInputEff", "actual_eff", "actual_tokens", "actualInputTokens", "proxied_input_eff"];
         let saved = 0;
         let compressed = 0;
         let parsed = 0;
@@ -322,14 +359,8 @@ pxpipe_summary() {
             let event;
             try { event = JSON.parse(line); } catch { continue; }
             parsed++;
-            if (event.applied === false || event.compressed === false) continue;
-            let delta = pick(event, savedKeys);
-            if (delta === undefined) {
-                const baseline = pick(event, baselineKeys);
-                const actual = pick(event, actualKeys);
-                if (baseline !== undefined && actual !== undefined) delta = baseline - actual;
-            }
-            if (typeof delta === "number" && delta > 0) {
+            const delta = eventDelta(event);
+            if (delta > 0) {
                 saved += delta;
                 compressed++;
             }
@@ -635,8 +666,8 @@ if $has_any_monthly; then
         CLAUDE_IN="$CLAUDE_INPUT_USD_PER_MTOK" \
         node -e "$TW_JS_PRELUDE"'
             const CL = parseFloat(process.env.CLAUDE_IN);
-            const TOOLS = ["RTK", "context-mode", "claude-mem"];
-            const W = [9, 9, 12, 10, 9];
+            const TOOLS = ["RTK", "context-mode", "claude-mem", "pxpipe"];
+            const W = [9, 9, 12, 10, 9, 9];
             const row = cells => console.log("  " + cells.map((c, i) => i < W.length ? String(c).padEnd(W[i]) : c).join("  "));
             const byMonth = {};
             for (const ln of process.env.TOOLS_MONTHLY.split("\n")) {

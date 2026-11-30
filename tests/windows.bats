@@ -377,3 +377,68 @@ JSON
         grep -q -- "'$flag'" "$ps" || { echo "install.ps1 does not forward $flag"; return 1; }
     done
 }
+
+# ── install.sh / uninstall.sh carry their own copies of the helpers ──
+# Both scripts can be piped from curl, so they cannot source osdetect.sh and
+# keep deliberate copies. The tests above only cover the lib; these run the
+# copies the scripts actually use and pin them to the lib's behaviour.
+
+# Run a snippet with the helper functions copied out of install.sh/uninstall.sh
+# (the scripts do real work on load, so only the function bodies are sourced).
+copy_eval() {
+    local file="$1" snippet="$2" code="" n body
+    for n in tw_is_windows tw_node_path tw_win_bash_path tw_strip_block; do
+        body="$(sed -n "/^$n() {/,/^}/p" "$REPO_ROOT/$file")"
+        code+="$body"$'\n'
+    done
+    bash -c "$code $snippet"
+}
+
+@test "install.sh and uninstall.sh still define their helper copies" {
+    for n in tw_is_windows tw_node_path tw_win_bash_path tw_strip_block; do
+        grep -q "^$n() {" "$REPO_ROOT/install.sh"
+    done
+    for n in tw_is_windows tw_node_path; do
+        grep -q "^$n() {" "$REPO_ROOT/uninstall.sh"
+    done
+}
+
+@test "the copied tw_is_windows agrees with the lib" {
+    local want=0 got
+    od_eval "tw_is_windows" || want=1
+    for f in install.sh uninstall.sh; do
+        got=0; copy_eval "$f" "tw_is_windows" || got=1
+        [ "$got" -eq "$want" ]
+    done
+}
+
+@test "the copied tw_node_path gives the same answer as the lib" {
+    for p in "/tmp/x y/settings.json" "C:/Users/a/b" "relative/p"; do
+        want="$(od_eval "tw_node_path '$p'")"
+        for f in install.sh uninstall.sh; do
+            [ "$(copy_eval "$f" "tw_node_path '$p'")" = "$want" ]
+        done
+    done
+}
+
+@test "the copied tw_win_bash_path matches the lib's tw_bash_path on Windows" {
+    od_eval "tw_is_windows" || skip "not running on Windows"
+    [ "$(copy_eval install.sh "tw_win_bash_path")" = "$(od_eval "tw_bash_path")" ]
+}
+
+@test "the copied tw_strip_block removes only the marked block" {
+    printf 'keep1\n# BEGIN\ndrop\n# END\nkeep2\n' > "$BATS_TEST_TMPDIR/rc"
+    run copy_eval install.sh "tw_strip_block '$BATS_TEST_TMPDIR/rc' '# BEGIN' '# END'"
+    [ "$status" -eq 0 ]
+    [ "$output" = "keep1
+keep2" ]
+}
+
+# ── install.ps1 ─────────────────────────────────────────────────────
+
+@test "install.ps1 does not pipe curl into bash (a failed download must not look like success)" {
+    run grep -qE 'curl[^|]*[|][[:space:]]*bash' "$REPO_ROOT/install.ps1"
+    [ "$status" -eq 1 ]
+    grep -qE 'curl -fsSL .* -o ' "$REPO_ROOT/install.ps1"
+    grep -q 'could not download install.sh' "$REPO_ROOT/install.ps1"
+}

@@ -28,6 +28,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly SCRIPT_DIR
 # shellcheck source=lib/osdetect.sh
 source "${SCRIPT_DIR}/lib/osdetect.sh"
+# shellcheck source=lib/plugins.sh
+source "${SCRIPT_DIR}/lib/plugins.sh"
 
 readonly SLUG_CTX="context-mode@context-mode"
 readonly SLUG_MEM="claude-mem@thedotmack"
@@ -111,21 +113,6 @@ tools_needing_update() {
         }
         console.log(out.join(" "));
     ' 2>/dev/null || echo "$ALL_TOOLS"
-}
-
-# Look up a plugin's install scope (user|local|project|managed) from
-# `claude plugin list --json`. Empty if unknown. Needed because `plugin update`
-# defaults to user scope and fails on a plugin installed at another scope
-# (e.g. claude-mem is commonly installed `local`).
-plugin_scope() {
-    "$CLAUDE_BIN" plugin list --json 2>/dev/null | PLUGIN_QUERY="$1" node --input-type=module -e '
-        let s = "";
-        process.stdin.on("data", d => s += d).on("end", () => {
-            let arr = []; try { arr = JSON.parse(s || "[]"); } catch {}
-            const e = arr.find(p => p && p.id === process.env.PLUGIN_QUERY);
-            if (e && e.scope) console.log(e.scope);
-        });
-    ' 2>/dev/null || true
 }
 
 # Fast-forward a plugin's marketplace clone to its fetched upstream before

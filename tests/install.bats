@@ -633,3 +633,19 @@ EOF
     [ "$output" = "0" ]
     grep -qF "$TOKENWAR_DIR/scripts/tokenwar-statusline.sh" "$HOME/.claude/settings.json"
 }
+
+@test "--with-plugins enables a plugin at the scope it is installed at" {
+    cat > "$MOCK_BIN/claude" <<EOF
+#!/usr/bin/env bash
+echo "\$*" >> "$CLAUDE_LOG"
+if [[ "\$1 \$2 \$3" == "plugin list --json" ]]; then
+    echo '[{"id":"claude-mem@thedotmack","enabled":true,"scope":"local"}]'
+fi
+exit 0
+EOF
+    chmod +x "$MOCK_BIN/claude"
+    run bash "$SCRIPT" --with-plugins
+    [ "$status" -eq 0 ]
+    grep -qF "plugin enable claude-mem@thedotmack --scope local" "$CLAUDE_LOG"
+    grep -qx "plugin enable ponytail@ponytail" "$CLAUDE_LOG"
+}

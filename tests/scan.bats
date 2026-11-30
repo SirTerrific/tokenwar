@@ -445,3 +445,78 @@ JSONL
         if(Math.abs(ratio-2)>1e-9) throw new Error("expected rewrite at 2x input, got "+ratio);
       })'
 }
+
+@test "a skill active across many lines counts as one invocation" {
+    cat > "${FIXTURE_ROOT}/logs/skill.jsonl" <<'JSONL'
+{"sessionId":"s2","type":"user","attributionSkill":"askcodex","message":{"role":"user","content":"go"}}
+{"sessionId":"s2","type":"assistant","attributionSkill":"askcodex","message":{"id":"m1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"tool_use","id":"k1","name":"Skill","input":{"skill":"askcodex"}}]}}
+{"sessionId":"s2","type":"user","attributionSkill":"askcodex","message":{"role":"user","content":"more"}}
+{"sessionId":"s2","type":"assistant","message":{"id":"m2","role":"assistant","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"text","text":"done"}]}}
+JSONL
+    run bash "$SCAN" --client claude --days 3650 --json
+    [ "$status" -eq 0 ]
+    echo "$output" | node -e '
+      let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>{
+        const s=JSON.parse(r).inventory.skills.used.find(s=>s.name==="askcodex");
+        // setup session: 1 tool_use; this one: 1 run (tool_use seen too) -> 2.
+        if(!s||s.invocations!==2) throw new Error("expected 2 invocations, got "+(s&&s.invocations));
+      })'
+}
+
+@test "a JSON null line is a parse error, not a crash" {
+    printf 'null\n' >> "${FIXTURE_ROOT}/logs/session.jsonl"
+    run bash "$SCAN" --client claude --days 3650 --json
+    [ "$status" -eq 0 ]
+    local codex="${FIXTURE_ROOT}/codex/sessions/2026/01/01"
+    mkdir -p "$codex"
+    printf '{"type":"session_meta","payload":{"id":"c1"}}\nnull\n{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":10,"output_tokens":5}}}}\n' > "${codex}/rollout-2026-01-01T00-00-00-abc.jsonl"
+    export TOKENWAR_CODEX_LOG_ROOT="${FIXTURE_ROOT}/codex/sessions"
+    run bash "$SCAN" --client codex --days 3650 --json
+    [ "$status" -eq 0 ]
+}
+
+@test "a session with no model is flagged as priced on an assumed model" {
+    printf '{"sessionId":"n1","type":"assistant","message":{"id":"m1","role":"assistant","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"text","text":"x"}]}}\n' > "${FIXTURE_ROOT}/logs/session.jsonl"
+    run bash "$SCAN" --client claude --days 3650 --json
+    [ "$status" -eq 0 ]
+    echo "$output" | node -e '
+      let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>{
+        const a=JSON.parse(r).meta.priceAssumedFor;
+        if(a!=="unknown") throw new Error("expected unknown, got "+a);
+      })'
+}
+
+@test "a codex model recorded only in turn_context is used for pricing" {
+    local codex="${FIXTURE_ROOT}/codex/sessions/2026/01/01"
+    mkdir -p "$codex"
+    cat > "${codex}/rollout-2026-01-01T00-00-00-abc.jsonl" <<'JSONL'
+{"type":"session_meta","payload":{"id":"c1","cwd":"/tmp/proj"}}
+{"type":"turn_context","payload":{"model":"gpt-5-codex"}}
+{"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":10,"output_tokens":5}}}}
+JSONL
+    export TOKENWAR_CODEX_LOG_ROOT="${FIXTURE_ROOT}/codex/sessions"
+    run bash "$SCAN" --client codex --days 3650 --json
+    [ "$status" -eq 0 ]
+    echo "$output" | node -e '
+      let r="";process.stdin.on("data",c=>r+=c);process.stdin.on("end",()=>{
+        const a=JSON.parse(r).meta.priceAssumedFor;
+        if(a!=="gpt-5-codex") throw new Error("expected gpt-5-codex, got "+a);
+      })'
+}
+
+@test "vendored skill copies are skipped even with backslash paths" {
+    run node --input-type=module -e '
+        import { collectSkills } from "./scripts/lib/inventory.mjs";
+        import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+        import { tmpdir } from "node:os";
+        import { join } from "node:path";
+        const root = mkdtempSync(join(tmpdir(), "tw-"));
+        for (const d of ["plug/skills/real", "plug/.codex/skills/real"]) {
+          mkdirSync(join(root, d), { recursive: true });
+          writeFileSync(join(root, d, "SKILL.md"), "---\nname: real\ndescription: x\n---\n");
+        }
+        const s = collectSkills({ skillsDir: join(root, "none"), pluginCacheDir: root });
+        console.log(s.filter((k) => k.name === "real").length);'
+    [ "$status" -eq 0 ]
+    [ "$output" = "1" ]
+}

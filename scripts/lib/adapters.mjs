@@ -10,11 +10,11 @@
 // efficient usage.
 
 import { readFileSync } from "node:fs";
-import { bump, classifyCommand, emptySession, splitCommands } from "./parse.mjs";
+import { bump, classifyCommand, emptySession, readFailure, splitCommands } from "./parse.mjs";
 
 // Shape every adapter returns: the Claude session shape, plus the fields only
 // other clients fill in.
-export function emptyNormalized(path) {
+function emptyNormalized(path) {
   return { ...emptySession(path), client: null, contextWindow: null };
 }
 
@@ -63,8 +63,8 @@ export function parseCodexSession(path) {
   let raw;
   try {
     raw = readFileSync(path, "utf8");
-  } catch {
-    return null;
+  } catch (err) {
+    return readFailure(err, Object.assign(emptyNormalized(path), { client: "codex" }));
   }
 
   const session = emptyNormalized(path);
@@ -83,8 +83,12 @@ export function parseCodexSession(path) {
       session.parseErrors += 1;
       continue;
     }
+    if (!event || typeof event !== "object") {
+      session.parseErrors += 1;
+      continue;
+    }
 
-    if (event.type === "session_meta") {
+    if (event.type === "session_meta" || event.type === "turn_context") {
       session.sessionId = event.payload?.id || event.payload?.session_id || session.sessionId;
       session.cwd = event.payload?.cwd || session.cwd;
       session.model = event.payload?.model || session.model;
@@ -200,12 +204,12 @@ export function parseCodexSession(path) {
 // records. It carries no token telemetry, so sessions contribute tool-usage
 // evidence only and the report must not present cost figures for them.
 
-export function parseGeminiSession(path) {
+function parseGeminiSession(path) {
   let raw;
   try {
     raw = readFileSync(path, "utf8");
-  } catch {
-    return null;
+  } catch (err) {
+    return readFailure(err, Object.assign(emptyNormalized(path), { client: "gemini" }));
   }
 
   let records;
@@ -235,7 +239,7 @@ export function parseGeminiSession(path) {
 
 // --- Registry --------------------------------------------------------------
 
-export const ADAPTERS = {
+const ADAPTERS = {
   codex: { parse: parseCodexSession, match: /rollout-.*\.jsonl$/, usage: true },
   gemini: { parse: parseGeminiSession, match: /logs\.json$/, usage: false },
 };

@@ -199,6 +199,10 @@ ping_ponytail() {
 }
 
 # === data gathering (shared by text and json modes) ===
+# Load the plugin list ONCE in the main shell: plugin_state/plugin_version run in
+# $(...) subshells, so a load inside them is lost and `claude plugin list` re-ran
+# 8-9 times.
+load_plugin_list
 ctx_state=$(plugin_state "$SLUG_CTX");   ctx_ver=$(plugin_version "$SLUG_CTX")
 mem_state=$(plugin_state "$SLUG_MEM");   mem_ver=$(plugin_version "$SLUG_MEM")
 cave_state=$(plugin_state "$SLUG_CAVE"); cave_ver=$(plugin_version "$SLUG_CAVE")

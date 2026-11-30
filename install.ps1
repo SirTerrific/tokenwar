@@ -107,7 +107,19 @@ if (Test-Path -LiteralPath $localInstaller) {
 } else {
     Write-Step 'Fetching and running install.sh'
     $remote = 'https://raw.githubusercontent.com/SirTerrific/tokenwar/main/install.sh'
-    & $bash -c "curl -fsSL '$remote' | bash -s -- $($flags -join ' ')"
+    # Download first, then run: piping curl into bash has no pipefail, so a failed
+    # download would hand bash an empty script that exits 0.
+    $tmpSh = Join-Path ([IO.Path]::GetTempPath()) "tokenwar-install-$PID.sh"
+    $tmpUnix = & $bash -c "cygpath -u '$tmpSh'"
+    try {
+        & $bash -c "curl -fsSL '$remote' -o '$tmpUnix'"
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $tmpSh) -or (Get-Item -LiteralPath $tmpSh).Length -eq 0) {
+            throw "could not download install.sh from $remote"
+        }
+        & $bash $tmpUnix @flags
+    } finally {
+        Remove-Item -LiteralPath $tmpSh -Force -ErrorAction SilentlyContinue
+    }
 }
 if ($LASTEXITCODE -ne 0) { throw "install.sh failed with exit code $LASTEXITCODE" }
 

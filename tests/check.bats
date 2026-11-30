@@ -113,3 +113,22 @@ EOF
     [[ "$output" == *"not installed: graphify"* ]]
     [ "$status" -eq 1 ]
 }
+
+@test "CLAUDE_CONFIG_DIR relocates settings.json and installed_plugins.json" {
+    alt="$(mktemp -d)"
+    mkdir -p "$alt/plugins"
+    cat > "$alt/settings.json" <<'EOF'
+{"hooks":{"PreToolUse":[{"matcher":"Bash","hooks":[{"command":"/x/rtk-rewrite.sh"}]}]}}
+EOF
+    echo '{"plugins":{}}' > "$alt/plugins/installed_plugins.json"
+    # $HOME/.claude has neither file: only the relocated dir can yield PASS/no-missing-file
+    run env CLAUDE_CONFIG_DIR="$alt" bash "$SCRIPT"
+    rm -rf "$alt"
+    [[ "$output" == *"R1 bash double-hook"*PASS* ]]
+    [[ "$output" != *"installed_plugins.json missing"* ]]
+}
+
+@test "check.sh and copilot.sh use no bash 4 features (macOS ships bash 3.2)" {
+    run grep -nE "declare -A|mapfile|readarray" "$SCRIPT" "$BATS_TEST_DIRNAME/../scripts/copilot.sh"
+    [ "$status" -eq 1 ]
+}

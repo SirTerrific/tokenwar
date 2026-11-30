@@ -17,7 +17,7 @@ const BLUE = "[36m";
 const useColor = process.stdout.isTTY && !process.env.NO_COLOR;
 const c = (code, text) => (useColor ? `${code}${text}${RESET}` : String(text));
 
-export function grade(score) {
+function grade(score) {
   if (score >= 90) return { letter: "A", color: GREEN };
   if (score >= 75) return { letter: "B", color: GREEN };
   if (score >= 60) return { letter: "C", color: YELLOW };

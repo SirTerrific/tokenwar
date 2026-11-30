@@ -198,10 +198,23 @@ watchdog_alive() { local p; p="$(cat "$WATCHDOG_PID" 2>/dev/null)" && [[ -n "$p"
 cmd_run() {
     mkdir -p "$(dirname "$LOG")"
     if watchdog_alive; then echo "watchdog already running (pid $(cat "$WATCHDOG_PID"))"; return 0; fi
+    # Two launchers (Startup shortcut + scheduled task) can both pass the check
+    # above: mkdir is the atomic gate, a dead owner's lock is taken over.
+    local lock="$WATCHDOG_PID.lock" owner
+    if ! mkdir "$lock" 2>/dev/null; then
+        owner="$(cat "$lock/pid" 2>/dev/null)"
+        [[ -z "$owner" ]] && { sleep 1; owner="$(cat "$lock/pid" 2>/dev/null)"; }   # owner between mkdir and its pid write
+        if [[ -n "$owner" ]] && kill -0 "$owner" 2>/dev/null; then
+            echo "watchdog already running (pid $owner)"; return 0
+        fi
+        rm -rf "$lock"
+        mkdir "$lock" 2>/dev/null || { echo "watchdog already running"; return 0; }
+    fi
+    echo $$ >"$lock/pid"
     echo $$ >"$WATCHDOG_PID"
     trim_log
     stamp "watchdog started (pid $$)"
-    trap 'stamp "watchdog stopped by signal"; rm -f "$WATCHDOG_PID"; exit 0' TERM INT HUP
+    trap 'stamp "watchdog stopped by signal"; rm -rf "$WATCHDOG_PID" "$lock"; exit 0' TERM INT HUP
     local rc
     while :; do
         if daemon_up; then
@@ -213,7 +226,7 @@ cmd_run() {
         fi
         [[ -n "${TW_PXPIPE_RUN_ONCE:-}" ]] && break   # tests: one pass
     done
-    rm -f "$WATCHDOG_PID"
+    rm -rf "$WATCHDOG_PID" "$lock"
 }
 
 cmd_on() {

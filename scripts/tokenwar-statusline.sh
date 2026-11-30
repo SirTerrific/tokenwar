@@ -104,20 +104,23 @@ readonly COL_RESET=$'\033[0m'
 # Drain stdin (Claude Code passes session JSON we don't need)
 read -r -t "$LOOKUP_TIMEOUT_SECS" _ 2>/dev/null || true
 
-# cache_or_run <cache_file> <ttl_secs> <timeout_secs> <cmd...>
-# Fast path: cache hit within TTL → echo cached content, no spawn.
-# Slow path: spawn cmd with timeout, atomically write cache, echo fresh.
-# Degraded: spawn failed/empty → echo stale cache if any, else "".
+# Epoch seconds without spawning `date` (bash >= 4.2); bash 3.2 falls back.
+printf -v NOW '%(%s)T' -1 2>/dev/null || NOW=$(date +%s)
+
+# cache_or_run <outvar> <cache_file> <ttl_secs> <timeout_secs> <cmd...>
+# Fast path: cache hit within TTL → content into outvar, no spawn.
+# Slow path: spawn cmd with timeout, atomically write cache, result into outvar.
+# Degraded: spawn failed/empty → stale cache if any, else "".
+# Sets the caller's variable directly: no command-substitution fork per call.
 cache_or_run() {
-    local cache_file="$1" ttl="$2" timeout_secs="$3"
-    shift 3
+    local _dest="$1" cache_file="$2" ttl="$3" timeout_secs="$4"
+    shift 4
     if [[ -f "$cache_file" ]]; then
-        local age mtime
+        local mtime
         # Portable stat: GNU is `-c %Y`, BSD/macOS is `-f %m`.
         mtime=$(stat -c %Y "$cache_file" 2>/dev/null || stat -f %m "$cache_file" 2>/dev/null || echo 0)
-        age=$(( $(date +%s) - mtime ))
-        if (( age < ttl )); then
-            cat "$cache_file"
+        if (( NOW - mtime < ttl )); then
+            IFS= read -r -d '' "$_dest" < "$cache_file"
             return 0
         fi
     fi
@@ -129,7 +132,7 @@ cache_or_run() {
     fi
     # A native Windows build (rtk, or claude behind an npm .cmd shim) emits CRLF.
     # Strip here, before the cache write, so neither the cached copy nor any
-    # downstream awk/JSON.parse ever sees a trailing \r. Pure bash — a statusline
+    # downstream parse ever sees a trailing \r. Pure bash — a statusline
     # should not spawn `tr` on every render.
     fresh="${fresh//$'\r'/}"
     if [[ -n "$fresh" ]]; then
@@ -138,30 +141,40 @@ cache_or_run() {
             printf '%s' "$fresh" > "$tmp"
             mv -f "$tmp" "$cache_file"
         fi
-        printf '%s' "$fresh"
+        printf -v "$_dest" '%s' "$fresh"
         return 0
     fi
     # Degraded: fall back to stale cache rather than empty result. Touch the file
     # (creating an empty one if none) so a failing command is retried once per TTL,
     # not on every render — each retry can cost the whole timeout.
     touch "$cache_file" 2>/dev/null || true
+    printf -v "$_dest" '%s' ''
     if [[ -f "$cache_file" ]]; then
-        cat "$cache_file"
+        IFS= read -r -d '' "$_dest" < "$cache_file"
     fi
+    return 0
+}
+
+# first_version <outvar> <text> — first line, leading non-digits dropped, first word.
+# Pure-bash form of: head -1 | sed 's/^[^0-9]*//' | awk '{print $1}'
+first_version() {
+    local _o="$1"; shift
+    local v="${1%%$'\n'*}"
+    v="${v#"${v%%[0-9]*}"}"
+    printf -v "$_o" "%s" "${v%%[[:space:]]*}"
 }
 
 # Kick a background refresh of the upgrade-check cache when it's stale, guarded
 # by a short-lived lock so concurrent renders don't spawn a storm. Detached —
 # the render never waits on it.
 maybe_refresh_updates() {
-    local now cache_age lock_age
-    now=$(date +%s)
+    local cache_age lock_age
     if [[ -f "$UPDATE_CACHE" ]]; then
-        cache_age=$(( now - $(stat -c %Y "$UPDATE_CACHE" 2>/dev/null || stat -f %m "$UPDATE_CACHE" 2>/dev/null || echo 0) ))
+        cache_age=$(( NOW - $(stat -c %Y "$UPDATE_CACHE" 2>/dev/null || stat -f %m "$UPDATE_CACHE" 2>/dev/null || echo 0) ))
         (( cache_age < UPDATE_CACHE_TTL_SECS )) && return 0
     fi
     if [[ -f "$UPDATE_REFRESH_LOCK" ]]; then
-        lock_age=$(( now - $(stat -c %Y "$UPDATE_REFRESH_LOCK" 2>/dev/null || stat -f %m "$UPDATE_REFRESH_LOCK" 2>/dev/null || echo 0) ))
+        lock_age=$(( NOW - $(stat -c %Y "$UPDATE_REFRESH_LOCK" 2>/dev/null || stat -f %m "$UPDATE_REFRESH_LOCK" 2>/dev/null || echo 0) ))
         (( lock_age < UPDATE_REFRESH_LOCK_TTL_SECS )) && return 0
     fi
     [[ -f "$UPDATE_CHECK_SCRIPT" ]] || return 0
@@ -174,26 +187,9 @@ maybe_refresh_updates() {
     disown 2>/dev/null || true
 }
 
-# Echo "ctx|mem|rtk|caveman|pxpipe|graphify", each "true"/"false" for
-# update-available, from the cache only (no network). Missing/corrupt cache →
-# all "false".
-update_states() {
-    UPD_CACHE="$(tw_node_path "$UPDATE_CACHE")" STATE_AVAIL="$UPDATE_STATE_AVAILABLE" \
-    K_CTX="$KEY_CTX" K_MEM="$KEY_MEM" K_RTK="$KEY_RTK" K_CAVE="$KEY_CAVE" K_PXPIPE="$KEY_PXPIPE" \
-    K_GRAPHIFY="$KEY_GRAPHIFY" \
-    node --input-type=module -e '
-        import { readFileSync } from "fs";
-        let tools = {};
-        try { tools = (JSON.parse(readFileSync(process.env.UPD_CACHE, "utf8")).tools) || {}; } catch {}
-        const up = (k) => (tools[k] && tools[k].state === process.env.STATE_AVAIL) ? "true" : "false";
-        console.log([up(process.env.K_CTX), up(process.env.K_MEM), up(process.env.K_RTK), up(process.env.K_CAVE), up(process.env.K_PXPIPE), up(process.env.K_GRAPHIFY)].join("|"));
-    ' 2>/dev/null || echo "false|false|false|false|false|false"
-}
-
 maybe_refresh_updates
-IFS='|' read -r ctx_upd mem_upd rtk_upd cave_upd pxpipe_upd graphify_upd <<<"$(update_states)"
 
-plugin_list_json=$(cache_or_run "$PLUGIN_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$CLAUDE_BIN" plugin list --json)
+cache_or_run plugin_list_json "$PLUGIN_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$CLAUDE_BIN" plugin list --json
 # The CLI can time out or answer with an empty list (a 1 s budget is tight on
 # Windows). Without this fallback every installed plugin reads as missing.
 if [[ -z "${plugin_list_json//[[:space:]]/}" || "${plugin_list_json//[[:space:]]/}" == "[]" ]]; then
@@ -201,66 +197,104 @@ if [[ -z "${plugin_list_json//[[:space:]]/}" || "${plugin_list_json//[[:space:]]
 fi
 plugin_list_json="${plugin_list_json:-[]}"
 
-# Read enabledPlugins from BOTH settings files and OR-merge.
-# CC's `plugin list` only reads settings.json — but CC actually merges both
-# at runtime, so a wipe of settings.json's enabledPlugins shouldn't paint
-# a still-loaded plugin red.
-enabled_plugins_json=$(tw_enabled_plugins_json)
+# Native-node paths for the three files the state node reads, in ONE cygpath
+# spawn (tw_node_path would fork + spawn cygpath per file).
+CONFIG_DIR="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
+P_UPD="$UPDATE_CACHE"
+P_SET="${CONFIG_DIR}/settings.json"
+P_SETL="${CONFIG_DIR}/settings.local.json"
+if tw_is_windows && command -v cygpath >/dev/null 2>&1; then
+    { read -r _p1 && read -r _p2 && read -r _p3 && P_UPD="$_p1" P_SET="$_p2" P_SETL="$_p3"; } \
+        < <(cygpath -m "$P_UPD" "$P_SET" "$P_SETL" 2>/dev/null) || true
+fi
 
-# plugin_lookups <slug>... — one node process for all slugs; prints one
-# "version|enabled" line per slug, e.g. "1.0.107|true". version="-" if not installed.
-plugin_lookups() {
-    PLUGIN_QUERY="$*" PLUGIN_LIST_JSON="$plugin_list_json" ENABLED_JSON="$enabled_plugins_json" node --input-type=module -e '
-        let arr = [], enabled = {};
-        try { arr = JSON.parse(process.env.PLUGIN_LIST_JSON || "[]"); } catch {}
-        try { enabled = JSON.parse(process.env.ENABLED_JSON || "{}"); } catch {}
+# One node process for everything the bar reads from JSON: update-available
+# flags (upgrade-check cache), per-plugin "version|enabled" (plugin list, with
+# enabledPlugins OR-merged from settings.json AND settings.local.json — CC's
+# `plugin list` only reads settings.json but merges both at runtime, so a wipe
+# of settings.json's enabledPlugins shouldn't paint a loaded plugin red), and
+# whether the rtk PreToolUse hook is wired in either settings file.
+# Prints: ctx|mem|rtk|cave|pxpipe|graphify updates (6), then version|enabled for
+# each queried slug (ctx, mem, caveman, ponytail), then rtk-hook-wired.
+state_line=$(
+    UPD_CACHE="$P_UPD" STATE_AVAIL="$UPDATE_STATE_AVAILABLE" \
+    K_UPD="$KEY_CTX $KEY_MEM $KEY_RTK $KEY_CAVE $KEY_PXPIPE $KEY_GRAPHIFY" \
+    SETTINGS="$P_SET" SETTINGS_LOCAL="$P_SETL" \
+    PLUGIN_QUERY="$SLUG_CTX $SLUG_MEM $SLUG_CAVE $SLUG_PONY" PLUGIN_LIST_JSON="$plugin_list_json" \
+    node --input-type=module -e '
+        import { readFileSync } from "fs";
+        const E = process.env;
+        const rd = (f) => { try { return JSON.parse(readFileSync(f, "utf8")); } catch { return null; } };
+        const tools = ((rd(E.UPD_CACHE) || {}).tools) || {};
+        const out = E.K_UPD.split(" ").map(k => (tools[k] && tools[k].state === E.STATE_AVAIL) ? "true" : "false");
+        let arr = [];
+        try { arr = JSON.parse(E.PLUGIN_LIST_JSON || "[]"); } catch {}
+        const cfgs = [rd(E.SETTINGS), rd(E.SETTINGS_LOCAL)];
+        const enabled = {};
+        for (const c of cfgs) {
+            try { Object.assign(enabled, (c && c.enabledPlugins) || {}); } catch {}
+        }
         const HASH_RE = /^[0-9a-f]{12,}$/;
-        for (const slug of process.env.PLUGIN_QUERY.split(" ")) {
+        for (const slug of E.PLUGIN_QUERY.split(" ")) {
             const e = arr.find(p => p.id === slug);
-            if (!e) { console.log("-|false"); continue; }
+            if (!e) { out.push("-", "false"); continue; }
             const v = String(e.version || "?");
             const short = HASH_RE.test(v) ? v.slice(0, '"$VERSION_HASH_TRIM_LEN"') : v;
-            console.log(short + "|" + ((e.enabled || enabled[slug] === true) ? "true" : "false"));
+            out.push(short, (e.enabled || enabled[slug]) ? "true" : "false");
         }
-    ' 2>/dev/null || printf '%s
-' "-|false" "-|false" "-|false" "-|false"
-}
+        const wiredIn = (cfg) => {
+            try {
+                const pre = (cfg && cfg.hooks && cfg.hooks.PreToolUse) || [];
+                return pre.some(h => (h.matcher || "") === "Bash"
+                    && (h.hooks || []).some(x => {
+                        const command = x.command || "";
+                        return command.includes("rtk hook") || command.includes("rtk-rewrite.sh");
+                    }));
+            } catch { return false; }
+        };
+        out.push(cfgs.some(wiredIn) ? "true" : "false");
+        console.log(out.join("|"));
+    ' 2>/dev/null || echo "false|false|false|false|false|false|-|false|-|false|-|false|-|false|false"
+)
+IFS='|' read -r ctx_upd mem_upd rtk_upd cave_upd pxpipe_upd graphify_upd \
+    ctx_ver ctx_enabled mem_ver mem_enabled cave_ver cave_enabled _pony_ver pony_enabled \
+    rtk_hook_wired <<<"$state_line"
 
+# badge <outvar> <label> <value> <active> [update] — sets outvar (no fork).
 badge() {
-    local label="$1" value="$2" active="$3" update="${4:-false}"
+    local label="$2" value="$3" active="$4" update="${5:-false}"
     local color="$COL_RED"
     [[ "$active" == "true" ]] && color="$COL_GREEN"
     local marker=""
     [[ "$update" == "true" ]] && marker=" ${COL_YELLOW}${UPDATE_MARKER}${color}"
-    printf "%s[%s %s%s]%s" "$color" "$label" "$value" "$marker" "$COL_RESET"
+    printf -v "$1" "%s[%s %s%s]%s" "$color" "$label" "$value" "$marker" "$COL_RESET"
 }
-
-{
-    IFS='|' read -r ctx_ver ctx_enabled
-    IFS='|' read -r mem_ver mem_enabled
-    IFS='|' read -r cave_ver cave_enabled
-    IFS='|' read -r _pony_ver pony_enabled
-} <<<"$(plugin_lookups "$SLUG_CTX" "$SLUG_MEM" "$SLUG_CAVE" "$SLUG_PONY")"
 
 # rtk: CLI present AND hook wired in settings.json OR settings.local.json
 rtk_saved="-"
 rtk_active="false"
-if command -v "$RTK_BIN" >/dev/null 2>&1; then
-    rtk_hook_wired=$(tw_rtk_hook_wired)
-    if [[ "$rtk_hook_wired" == "true" ]]; then
-        rtk_out=$(cache_or_run "$RTK_GAIN_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$RTK_BIN" gain)
-        rtk_saved=$(echo "$rtk_out" | awk '/Tokens saved:/ {print $3; exit}')
-        rtk_saved="${rtk_saved:--}"
-        rtk_active="true"
-    fi
+rtk_out=""
+if [[ "$rtk_hook_wired" == "true" ]] && command -v "$RTK_BIN" >/dev/null 2>&1; then
+    cache_or_run rtk_out "$RTK_GAIN_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$RTK_BIN" gain
+    rtk_saved=""
+    while IFS= read -r _line; do
+        if [[ "$_line" == *"Tokens saved:"* ]]; then
+            read -r -a _f <<<"$_line"
+            rtk_saved="${_f[2]:-}"
+            break
+        fi
+    done <<<"$rtk_out"
+    rtk_saved="${rtk_saved:--}"
+    rtk_active="true"
 fi
 
 # pxpipe: CLI presence/version. The proxy is started on demand by the user or
 # provider wrapper, so the badge reports availability rather than daemon state.
-pxpipe_ver="-"
+pxpipe_ver="-" ver_raw=""
 pxpipe_active="false"
 if command -v "$PXPIPE_BIN" >/dev/null 2>&1; then
-    pxpipe_ver=$(cache_or_run "$PXPIPE_VER_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$PXPIPE_BIN" --version | head -1 | sed 's/^[^0-9]*//' | awk '{print $1}')
+    cache_or_run ver_raw "$PXPIPE_VER_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$PXPIPE_BIN" --version
+    first_version pxpipe_ver "$ver_raw"
     pxpipe_ver="${pxpipe_ver//$'\r'/}"
     pxpipe_ver="${pxpipe_ver:--}"
     pxpipe_active="true"
@@ -271,7 +305,8 @@ fi
 graphify_ver="-"
 graphify_active="false"
 if command -v "$GRAPHIFY_BIN" >/dev/null 2>&1; then
-    graphify_ver=$(cache_or_run "$GRAPHIFY_VER_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$GRAPHIFY_BIN" --version | head -1 | sed 's/^[^0-9]*//' | awk '{print $1}')
+    cache_or_run ver_raw "$GRAPHIFY_VER_CACHE" "$CACHE_TTL_SECS" "$LOOKUP_TIMEOUT_SECS" "$GRAPHIFY_BIN" --version
+    first_version graphify_ver "$ver_raw"
     # graphify is a Python CLI: on Windows its stdout ends lines with \r\n.
     graphify_ver="${graphify_ver//$'\r'/}"
     graphify_ver="${graphify_ver:--}"
@@ -284,7 +319,9 @@ fi
 ponytail_active="false"
 ponytail_val="$PONYTAIL_OFF_VALUE"
 if [[ "$pony_enabled" == "true" && -f "$PONYTAIL_FLAG" ]]; then
-    pony_mode=$(head -n1 "$PONYTAIL_FLAG" | tr -d '[:space:]')
+    pony_mode=""
+    IFS= read -r pony_mode < "$PONYTAIL_FLAG" || true
+    pony_mode="${pony_mode//[[:space:]]/}"
     if [[ -n "$pony_mode" ]]; then
         ponytail_active="true"
         if [[ "$pony_mode" == "$PONYTAIL_FULL_MODE" ]]; then
@@ -305,16 +342,18 @@ summary=""
 if (( update_count > 0 )); then
     word="$UPDATE_WORD_PLURAL"
     (( update_count == 1 )) && word="$UPDATE_WORD_SINGULAR"
-    summary=$(printf "  %s%s %d %s · %s%s" \
-        "$COL_YELLOW" "$UPDATE_MARKER" "$update_count" "$word" "$UPDATE_CTA_CMD" "$COL_RESET")
+    printf -v summary "  %s%s %d %s · %s%s" \
+        "$COL_YELLOW" "$UPDATE_MARKER" "$update_count" "$word" "$UPDATE_CTA_CMD" "$COL_RESET"
 fi
 
+badge b_ctx  ctx               "$ctx_ver"      "$ctx_enabled"   "$ctx_upd"
+badge b_mem  mem               "$mem_ver"      "$mem_enabled"   "$mem_upd"
+badge b_rtk  rtk               "$rtk_saved"    "$rtk_active"    "$rtk_upd"
+badge b_cave caveman           "$cave_ver"     "$cave_enabled"  "$cave_upd"
+badge b_pony "$PONYTAIL_LABEL" "$ponytail_val" "$ponytail_active" "false"
+badge b_pxp  pxpipe            "$pxpipe_ver"   "$pxpipe_active" "$pxpipe_upd"
+badge b_gfy  graphify          "$graphify_ver" "$graphify_active" "$graphify_upd"
+
+# shellcheck disable=SC2154 # b_* are set by badge() via printf -v
 printf "%s %s %s %s %s %s %s%s" \
-    "$(badge ctx               "$ctx_ver"      "$ctx_enabled"   "$ctx_upd")" \
-    "$(badge mem               "$mem_ver"      "$mem_enabled"   "$mem_upd")" \
-    "$(badge rtk               "$rtk_saved"    "$rtk_active"    "$rtk_upd")" \
-    "$(badge caveman           "$cave_ver"     "$cave_enabled"  "$cave_upd")" \
-    "$(badge "$PONYTAIL_LABEL" "$ponytail_val" "$ponytail_active" "false")" \
-    "$(badge pxpipe            "$pxpipe_ver"   "$pxpipe_active" "$pxpipe_upd")" \
-    "$(badge graphify          "$graphify_ver" "$graphify_active" "$graphify_upd")" \
-    "$summary"
+    "$b_ctx" "$b_mem" "$b_rtk" "$b_cave" "$b_pony" "$b_pxp" "$b_gfy" "$summary"

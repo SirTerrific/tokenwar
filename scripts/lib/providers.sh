@@ -63,8 +63,17 @@ readonly COPILOT_NANO_AIU_PER_CREDIT=1000000000
 # node:sqlite has been available since Node 22, so it is the natural fallback.
 #
 # Engines are probed once — by RUNNING them, never by `command -v` alone.
+#
+# tw_sqlite_probe sets TW_SQLITE_ENGINE and prints nothing: call it in the MAIN
+# shell (gain.sh does, once, up front). tw_sqlite_engine prints the engine, but
+# callers run it as $(tw_sqlite_engine) — a subshell whose assignment is thrown
+# away — so without a main-shell probe every call would re-run the probe.
 TW_SQLITE_ENGINE=""
 tw_sqlite_engine() {
+    tw_sqlite_probe
+    printf '%s' "$TW_SQLITE_ENGINE"
+}
+tw_sqlite_probe() {
     if [[ -z "$TW_SQLITE_ENGINE" ]]; then
         if command -v python3 >/dev/null 2>&1 && python3 -c 'import sqlite3' >/dev/null 2>&1; then
             TW_SQLITE_ENGINE="python3"
@@ -74,7 +83,6 @@ tw_sqlite_engine() {
             TW_SQLITE_ENGINE="none"
         fi
     fi
-    printf '%s' "$TW_SQLITE_ENGINE"
 }
 
 # tw_sqlite_rows <db> <sql> — run a read-only query; echo one line per row with
@@ -358,11 +366,11 @@ kimi_telemetry_monthly() {
 # A NULL column would make the whole row NULL, and SUM would skip the row.
 readonly OPENCODE_SQL_TOKENS="COALESCE(tokens_input,0)+COALESCE(tokens_output,0)+COALESCE(tokens_reasoning,0)"
 readonly OPENCODE_SQL_TOTAL="SELECT COALESCE(SUM(${OPENCODE_SQL_TOKENS}), 0), COUNT(*)
-    FROM session WHERE (tokens_input+tokens_output) > 0"
+    FROM session WHERE ${OPENCODE_SQL_TOKENS} > 0"
 # shellcheck disable=SC2155  # tw_sql_local_month only echoes; it cannot fail
 readonly OPENCODE_SQL_MONTHLY="SELECT $(tw_sql_local_month time_created) AS m,
            SUM(${OPENCODE_SQL_TOKENS}), COUNT(*)
-    FROM session WHERE (tokens_input+tokens_output) > 0 AND time_created > 0
+    FROM session WHERE ${OPENCODE_SQL_TOKENS} > 0 AND time_created > 0
     GROUP BY m ORDER BY m"
 
 opencode_telemetry_total() {

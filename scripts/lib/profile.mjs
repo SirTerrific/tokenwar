@@ -11,11 +11,11 @@
 //    looks identical whether an SEO or a developer typed it.
 
 // Modes we can actually evidence from a coding agent's own logs.
-export const INFERRABLE_MODES = ["dev", "devops", "architect", "testing"];
+const INFERRABLE_MODES = ["dev", "devops", "architect", "testing"];
 
 // Modes whose real work happens in tools these logs never observe. Listed so
 // the report can say so explicitly instead of silently omitting them.
-export const NOT_INFERRABLE_MODES = {
+const NOT_INFERRABLE_MODES = {
   seo: "SEO work lives in Search Console, Ahrefs and content tools. A curl against a sitemap is indistinguishable from a developer checking a route.",
   po: "Product work lives in Jira, Linear and meetings. A PO who never opens a coding agent produces no logs at all.",
   designer: "Design work lives in Figma. A .css edit means a front-end developer at least as often as a designer.",
@@ -32,7 +32,7 @@ const GATES = {
 
 const CONFIDENCE_FLOOR = 0.15;
 
-export function buildFeatures(aggregate) {
+function buildFeatures(aggregate) {
   const families = aggregate.bashFamilies;
   const tools = aggregate.toolCalls;
   const heads = aggregate.bashHeads;

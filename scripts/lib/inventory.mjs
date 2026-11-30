@@ -18,7 +18,7 @@ export const CHARS_PER_TOKEN = 4;
 // both the skill count and the per-request listing cost.
 const VENDORED_COPY_RE = /\/(\.junie|\.codex|\.cursor|\.gemini|\.github|\.opencode|\.windsurf|\.aider|node_modules|test|tests|fixtures|__tests__)\//;
 
-export function estimateTokens(text) {
+function estimateTokens(text) {
   return Math.ceil((text || "").length / CHARS_PER_TOKEN);
 }
 
@@ -107,7 +107,7 @@ export function collectSkills({ skillsDir, pluginCacheDir } = {}) {
         // A plugin often vendors the same skill for several agents (.junie/,
         // .codex/, .cursor/ ...). Only the copy the client loads costs prompt
         // space, so count a plugin skill once rather than once per vendored copy.
-        if (VENDORED_COPY_RE.test(path)) continue;
+        if (VENDORED_COPY_RE.test(path.replaceAll("\\", "/"))) continue;
         let text;
         try {
           text = readFileSync(path, "utf8");
@@ -191,7 +191,9 @@ export function crossReference({ skills, mcpServers, skillsInvoked, mcpCalls }) 
     const isUsed = invoked.has(skill.name) || invoked.has(skill.dirName);
     (isUsed ? usedSkills : deadSkills).push({
       ...skill,
-      invocations: (skillsInvoked.get(skill.name) || 0) + (skillsInvoked.get(skill.dirName) || 0),
+      invocations: skill.name === skill.dirName
+        ? skillsInvoked.get(skill.name) || 0
+        : (skillsInvoked.get(skill.name) || 0) + (skillsInvoked.get(skill.dirName) || 0),
     });
   }
 

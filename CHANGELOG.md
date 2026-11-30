@@ -5,6 +5,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 ## [Unreleased]
 
 ### Fixed
+- Audit round 3: `install.ps1` no longer pipes `curl` into `bash` (a failed download aborts before PATH is touched); `pxpipe-desktop run` takes an atomic lock so two watchdogs cannot run at once; `toggle`/`install` pass the plugin's `--scope`; `bundle` shows why a tool failed instead of "not installed"; `check.sh`/`copilot.sh` no longer need bash 4 (`declare -A`, `mapfile`); `check.sh` honours `CLAUDE_CONFIG_DIR`; `copilot` picks the plugin version from `installPath`; the SQLite engine is probed once; `status.sh` lists plugins once; the statusline runs one `node` instead of four; opencode rows with a NULL token column are counted; the monthly table has a pxpipe column; CI smoke steps no longer hide crashes.
+- `scan`: a `null` JSON line is a parse error, not a crash; a skill active over many lines counts once; vendored skill copies are skipped on Windows paths; sessions with no model show the "assumed" note; Codex reads the model from `turn_context`; a transcript too large to read is counted as a parse error.
 - `scan` counts a Claude response once: Claude Code writes one JSONL line per content block, each repeating the same `message.id` and usage, so turns, tokens and cache figures were inflated about 2x. The last usage per id wins.
 - `scan` prices each session at its own model instead of billing the whole aggregate at the dominant model's rates (Haiku subagents and Codex volume no longer get Opus prices).
 - 1-hour cache writes are costed at 2x input (not 1.25x) in the prefix-block, invalidation, rewrite and recommendation estimates, matching `observedCost`.

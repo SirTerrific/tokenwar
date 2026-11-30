@@ -11,7 +11,7 @@
 // one is the default; a model that discounts reads further carries its own.
 export const CACHE_READ_MULTIPLIER = 0.1;
 export const CACHE_WRITE_5M_MULTIPLIER = 1.25;
-export const CACHE_WRITE_1H_MULTIPLIER = 2.0;
+const CACHE_WRITE_1H_MULTIPLIER = 2.0;
 
 // Per million tokens, base input/output, for the current model of each family:
 // Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 4.5 — platform.claude.com pricing and
@@ -30,7 +30,7 @@ export function cacheReadRate(price) {
   return price.input * (price.cacheRead ?? CACHE_READ_MULTIPLIER);
 }
 
-export const DEFAULT_MODEL = "claude-sonnet";
+const DEFAULT_MODEL = "claude-sonnet";
 
 export function pricingFor(model) {
   if (model && PRICING[model]) return { id: model, ...PRICING[model] };
@@ -42,7 +42,7 @@ export function pricingFor(model) {
   }
   // Unknown model (e.g. a Codex gpt-* id): borrow the default Claude price so
   // the maths still runs, but flag it. Callers must say the $ figures are assumed.
-  return { id: DEFAULT_MODEL, ...PRICING[DEFAULT_MODEL], assumedFor: model || null };
+  return { id: DEFAULT_MODEL, ...PRICING[DEFAULT_MODEL], assumedFor: model || "unknown" };
 }
 
 export function dollars(tokens, perMillion) {

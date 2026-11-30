@@ -385,3 +385,21 @@ EOF
         });
     '
 }
+
+@test "monthly table has a pxpipe column built from event timestamps" {
+    mock_rtk   # no monthly rows: the only monthly figures come from pxpipe
+    printf '#!/usr/bin/env bash\nexit 1\n' > "$MOCK_BIN/pxpipe"
+    chmod +x "$MOCK_BIN/pxpipe"
+    mkdir -p "$HOME/.pxpipe"
+    cat > "$HOME/.pxpipe/events.jsonl" <<'EOF'
+{"ts":"2026-05-15T12:00:00.000Z","saved_tokens":2000000,"applied":true}
+{"ts":"2026-05-16T12:00:00.000Z","saved_tokens":500000,"applied":true}
+{"ts":"2026-05-17T12:00:00.000Z","saved_tokens":900000,"applied":false}
+{"saved_tokens":700000}
+EOF
+    run bash "$SCRIPT"
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"month"*"pxpipe"*"saved"* ]]
+    # 2.0M + 0.5M in May (not-applied and ts-less events excluded) → 2.5M × $4/M
+    [[ "$output" == *"2026-05"*"2.5M"*'$10.00'* ]]
+}

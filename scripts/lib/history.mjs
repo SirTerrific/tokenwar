@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-export const SCHEMA_VERSION = 1;
+const SCHEMA_VERSION = 1;
 const TOOLS = new Set(["rtk", "context-mode", "graphify", "caveman", "ponytail", "claude-mem", "pxpipe"]);
 const METRICS = ["sessions", "turns", "freshInputTokens", "cacheWriteTokens", "cacheReadTokens", "outputTokens", "inputTokensPerTurn", "cacheHitRatio"];
 const number = (value) => Number.isFinite(value) && value >= 0 ? value : null;

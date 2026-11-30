@@ -251,3 +251,19 @@ seed_all_sources() {
     run bash "$SCRIPT" check
     [ "$status" -eq 1 ]
 }
+
+@test "wire reads the plugin version Claude loads (installPath), not the newest by mtime" {
+    mock_copilot
+    seed_all_sources
+    local base="$CLAUDE_CONFIG_DIR/plugins/cache/ponytail/ponytail"
+    seed_plugin_skill "ponytail/ponytail" "4.2.0" "ponytail"
+    seed_plugin_skill "ponytail/ponytail" "4.1.0" "ponytail"
+    # An older cached version that is newer on disk than the one installed.
+    touch -t 202001010000 "$base/4.2.0" "$base/4.9.0"
+    mkdir -p "$CLAUDE_CONFIG_DIR/plugins"
+    printf '{"version":2,"plugins":{"ponytail@ponytail":[{"installPath":"%s","version":"4.2.0"}]}}' "$base/4.2.0" \
+        > "$CLAUDE_CONFIG_DIR/plugins/installed_plugins.json"
+    run bash "$SCRIPT" wire --yes
+    [ "$status" -eq 0 ]
+    grep -q "^copilot skill add .*/4.2.0/skills/ponytail/SKILL.md$" "$CALL_LOG"
+}

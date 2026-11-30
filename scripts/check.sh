@@ -10,6 +10,7 @@
 #
 # Exit 0 if all PASS, 1 if any WARN or FAIL.
 
+# shellcheck disable=SC2154 # res_*/evi_*/lab_* are set via printf -v in the rule loop
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -18,8 +19,10 @@ readonly SCRIPT_DIR
 # shellcheck source=lib/providers.sh
 source "${SCRIPT_DIR}/lib/providers.sh"
 
-readonly INSTALLED_PLUGINS="${HOME}/.claude/plugins/installed_plugins.json"
-readonly SETTINGS_FILE="${HOME}/.claude/settings.json"
+# Honor CLAUDE_CONFIG_DIR (default ~/.claude), like status.sh and lib/plugins.sh.
+readonly CLAUDE_CONFIG="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
+readonly INSTALLED_PLUGINS="${CLAUDE_CONFIG}/plugins/installed_plugins.json"
+readonly SETTINGS_FILE="${CLAUDE_CONFIG}/settings.json"
 readonly CLAUDE_MEM_DATA="${HOME}/.claude-mem"
 
 readonly RES_PASS="PASS"
@@ -180,9 +183,8 @@ check_r4() {
 }
 
 # === gather results (shared) ===
-declare -A results
-declare -A evidences
-declare -A labels
+# Plain per-rule variables (res_R1, evi_R1, lab_R1): associative arrays need
+# bash >= 4, and stock macOS ships 3.2.
 for rule_id in R1 R2 R3 R4 R5; do
     case "$rule_id" in
         R1) raw=$(check_r1); label="R1 bash double-hook" ;;
@@ -193,15 +195,15 @@ for rule_id in R1 R2 R3 R4 R5; do
     esac
     result="${raw%%|*}"
     evidence="${raw#*|}"
-    results[$rule_id]="$result"
-    evidences[$rule_id]="$evidence"
-    labels[$rule_id]="$label"
+    printf -v "res_${rule_id}" '%s' "$result"
+    printf -v "evi_${rule_id}" '%s' "$evidence"
+    printf -v "lab_${rule_id}" '%s' "$label"
 done
 
 # verdict
 verdict="COMPLEMENTARY"
 exit_code=0
-for r in "${results[@]}"; do
+for r in "$res_R1" "$res_R2" "$res_R3" "$res_R4" "$res_R5"; do
     case "$r" in
         "$RES_FAIL") verdict="CONFLICT";       exit_code=1 ;;
         "$RES_WARN") [[ "$verdict" != "CONFLICT" ]] && verdict="DEGRADED"; exit_code=1 ;;
@@ -210,11 +212,11 @@ done
 
 if $json_mode; then
     # Build JSON via node — serialize inline blocks (results already computed)
-    R1_RESULT="${results[R1]}" R1_EVIDENCE="${evidences[R1]}" R1_LABEL="${labels[R1]}" \
-    R2_RESULT="${results[R2]}" R2_EVIDENCE="${evidences[R2]}" R2_LABEL="${labels[R2]}" \
-    R3_RESULT="${results[R3]}" R3_EVIDENCE="${evidences[R3]}" R3_LABEL="${labels[R3]}" \
-    R4_RESULT="${results[R4]}" R4_EVIDENCE="${evidences[R4]}" R4_LABEL="${labels[R4]}" \
-    R5_RESULT="${results[R5]}" R5_EVIDENCE="${evidences[R5]}" R5_LABEL="${labels[R5]}" \
+    R1_RESULT="$res_R1" R1_EVIDENCE="$evi_R1" R1_LABEL="$lab_R1" \
+    R2_RESULT="$res_R2" R2_EVIDENCE="$evi_R2" R2_LABEL="$lab_R2" \
+    R3_RESULT="$res_R3" R3_EVIDENCE="$evi_R3" R3_LABEL="$lab_R3" \
+    R4_RESULT="$res_R4" R4_EVIDENCE="$evi_R4" R4_LABEL="$lab_R4" \
+    R5_RESULT="$res_R5" R5_EVIDENCE="$evi_R5" R5_LABEL="$lab_R5" \
     VERDICT="$verdict" EXIT_CODE="$exit_code" \
     node --input-type=module -e '
         const rules = {
@@ -239,7 +241,8 @@ echo "# /tokenwar check"
 echo ""
 
 for rule_id in R1 R2 R3 R4 R5; do
-    emit "${labels[$rule_id]}" "${results[$rule_id]}" "${evidences[$rule_id]}"
+    l=lab_$rule_id; r=res_$rule_id; e=evi_$rule_id
+    emit "${!l}" "${!r}" "${!e}"
 done
 
 echo ""

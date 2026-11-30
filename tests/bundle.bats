@@ -32,7 +32,24 @@ teardown() { rm -f "$FAKE"; }
 [[ "$2" == caveman ]] && exit 1
 exit 0
 EOT
-    run bash "$SCRIPT" devops --yes
+    TW_CLAUDE_BIN=/nonexistent/claude run bash "$SCRIPT" devops --yes
     [ "$status" -eq 1 ]
     [[ "$output" == *"skipped   caveman (not installed)"* ]]
+}
+
+@test "a plugin that is installed but fails to toggle shows the real reason, not 'not installed'" {
+    cat > "$FAKE" <<'EOT2'
+#!/usr/bin/env bash
+if [[ "$2" == caveman ]]; then echo "scope mismatch: marketplace offline" >&2; exit 1; fi
+exit 0
+EOT2
+    MOCK="$(mktemp)"
+    printf '#!/usr/bin/env bash\necho %s\n' "'[{\"id\":\"caveman@caveman\",\"scope\":\"user\"}]'" > "$MOCK"
+    chmod +x "$MOCK"
+    TW_CLAUDE_BIN="$MOCK" run bash "$SCRIPT" devops --yes
+    rm -f "$MOCK"
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"failed    caveman"* ]]
+    [[ "$output" == *"scope mismatch: marketplace offline"* ]]
+    [[ "$output" != *"caveman (not installed)"* ]]
 }

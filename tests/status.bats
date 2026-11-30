@@ -323,3 +323,17 @@ EOF
     [[ "$output" == *"graphify"* ]]
     [[ "$output" == *"pxpipe"*"0.10.0"*"OK"* ]]
 }
+
+@test "status.sh runs claude plugin list once, not once per plugin lookup" {
+    cat > "$MOCK_BIN/claude" <<EOF
+#!/usr/bin/env bash
+if [[ "\$1" == "plugin" && "\$2" == "list" ]]; then
+    echo "plugin list" >> "$HOME/claude-calls.log"
+    echo '[{"id":"context-mode@context-mode","version":"1.0.107","enabled":true},{"id":"claude-mem@thedotmack","version":"13.6.1","enabled":true}]'
+fi
+EOF
+    chmod +x "$MOCK_BIN/claude"
+    mock_rtk_alive
+    run bash "$SCRIPT"
+    [ "$(grep -c "plugin list" "$HOME/claude-calls.log")" -eq 1 ]
+}

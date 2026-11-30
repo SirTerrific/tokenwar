@@ -104,12 +104,26 @@ context-mode and pxpipe are reported n/a with the reason.
 EOF
 }
 
-# Newest versioned directory under the Claude plugin cache for <marketplace/plugin>.
-# Plugins version by semver (ponytail: 4.9.0) or by git SHA (caveman), so sort by
-# mtime rather than by name — a SHA has no order.
+# Active versioned directory under the Claude plugin cache for <marketplace/plugin>.
+# installed_plugins.json names the version Claude actually loads (installPath);
+# older cached versions can be newer by mtime. Without that record (or when its
+# path is gone) fall back to the newest dir by mtime — plugins version by semver
+# (ponytail: 4.9.0) or by git SHA (caveman), and a SHA has no order.
 newest_plugin_dir() {
     local root="${CLAUDE_PLUGIN_CACHE}/$1"
     [[ -d "$root" ]] || { printf ''; return; }
+    local installed="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}/plugins/installed_plugins.json" ip=""
+    if [[ -f "$installed" ]]; then
+        ip=$(FILE="$(tw_node_path "$installed")" SLUG="${1#*/}@${1%%/*}" node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            try {
+                const e = JSON.parse(readFileSync(process.env.FILE, "utf8")).plugins[process.env.SLUG];
+                process.stdout.write(String(e[0].installPath || "").replace(/\\/g, "/"));
+            } catch {}
+        ' 2>/dev/null)
+        ip="${ip%/}"
+        if [[ -n "$ip" && -d "$ip" ]]; then printf '%s' "$ip"; return; fi
+    fi
     local newest=""
     local d
     for d in "$root"/*/; do
@@ -219,7 +233,8 @@ wire_claude_mem() {
         warn "claude-mem: no '${CLAUDE_MEM_MCP_SOURCE_KEY}' server in $manifest"; return 1
     fi
     local server_args=()
-    mapfile -t server_args < <(MANIFEST="$(tw_node_path "$manifest")" KEY="$CLAUDE_MEM_MCP_SOURCE_KEY" node --input-type=module -e '
+    local _arg
+    while IFS= read -r _arg; do server_args+=("$_arg"); done < <(MANIFEST="$(tw_node_path "$manifest")" KEY="$CLAUDE_MEM_MCP_SOURCE_KEY" node --input-type=module -e '
         import { readFileSync } from "node:fs";
         const s = JSON.parse(readFileSync(process.env.MANIFEST, "utf8")).mcpServers[process.env.KEY];
         for (const a of (s?.args || [])) console.log(a);
@@ -229,7 +244,7 @@ wire_claude_mem() {
     "$COPILOT_BIN" mcp add "$CLAUDE_MEM_MCP_SERVER_NAME" \
         --env "CLAUDE_MEM_API_TIMEOUT_MS=${CLAUDE_MEM_API_TIMEOUT_MS}" \
         --timeout "$COPILOT_MCP_TIMEOUT_MS" \
-        -- "$command_bin" "${server_args[@]}" >/dev/null 2>&1 \
+        -- "$command_bin" ${server_args[@]+"${server_args[@]}"} >/dev/null 2>&1 \
         || { warn "copilot mcp add ${CLAUDE_MEM_MCP_SERVER_NAME} failed"; return 1; }
 }
 

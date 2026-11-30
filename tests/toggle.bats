@@ -106,3 +106,20 @@ EOF
     [ "$status" -eq 0 ]
     [[ "$output" == *"disabled context-mode"* ]]
 }
+
+@test "enable/disable pass the plugin's installed --scope" {
+    cat > "$MOCK_BIN/claude" <<EOF
+#!/usr/bin/env bash
+echo "\$@" >> "$CLAUDE_CALL_LOG"
+if [[ "\$1 \$2 \$3" == "plugin list --json" ]]; then
+    echo '[{"id":"claude-mem@thedotmack","scope":"local"}]'
+fi
+exit 0
+EOF
+    chmod +x "$MOCK_BIN/claude"
+    run bash "$SCRIPT" disable claude-mem
+    [ "$status" -eq 0 ]
+    grep -qF "plugin disable claude-mem@thedotmack --scope local" "$CLAUDE_CALL_LOG"
+    run bash "$SCRIPT" enable claude-mem
+    grep -qF "plugin enable claude-mem@thedotmack --scope local" "$CLAUDE_CALL_LOG"
+}

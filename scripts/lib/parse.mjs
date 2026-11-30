@@ -13,11 +13,11 @@ import { homedir } from "node:os";
 // Codex nests sessions under sessions/YYYY/MM/DD, and Claude Code keeps
 // subagent transcripts a level deeper again, so the walk has to reach further
 // than a flat log directory would need.
-export const MAX_DEPTH = 8;
+const MAX_DEPTH = 8;
 
 // Bash argv[0] families. Used for profile inference; a command is attributed to
 // the first family that matches, so order matters where a binary could fit two.
-export const COMMAND_FAMILIES = {
+const COMMAND_FAMILIES = {
   devops: /^(ssh|scp|rsync|systemctl|journalctl|docker|docker-compose|kubectl|helm|terraform|ansible|ansible-playbook|gcloud|aws|az|caddy|nginx|apache2ctl|supervisorctl|crontab|ufw|iptables|certbot|service|df|du|free|top|htop|uptime|lsof|netstat|ss)$/,
   test: /^(pytest|jest|vitest|bats|phpunit|tox|nose|nose2|mocha|ava|karma|cypress|playwright|shellcheck)$/,
   build: /^(npm|pnpm|yarn|bun|node|python|python3|pip|pip3|poetry|cargo|go|php|composer|mvn|gradle|tsc|make|just|rake|dotnet)$/,
@@ -275,13 +275,22 @@ function laneForCall(name, family) {
   return null;
 }
 
+// A file too big for one string (V8 caps near 512 MB) is not "empty": hand back
+// the session with parseErrors set so coverage shows it as partial. Any other
+// read failure stays null. shortcut: no streaming, fine until such files matter.
+export function readFailure(err, session) {
+  if (err?.code !== "ERR_STRING_TOO_LONG" && err?.code !== "ERR_FS_FILE_TOO_LARGE") return null;
+  session.parseErrors += 1;
+  return session;
+}
+
 // Parse one session file. Returns null when the file holds no usable turns.
 export function parseSessionFile(path, { includeSidechain = false } = {}) {
   let raw;
   try {
     raw = readFileSync(path, "utf8");
-  } catch {
-    return null;
+  } catch (err) {
+    return readFailure(err, emptySession(path));
   }
 
   const session = emptySession(path);
@@ -294,6 +303,11 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
   const seenCallIds = new Set();
   // message.id -> last usage seen for it; totals are summed after the loop.
   const usageByMessage = new Map();
+  // Claude Code stamps attributionSkill on every line while a skill is active:
+  // count the first line of each run, not every line.
+  let lastAttribution = null;
+  // Skill tool_use calls; merged by max with attribution runs (same invocation, seen twice).
+  const skillToolUses = new Map();
 
   for (const line of raw.split("\n")) {
     if (!line) continue;
@@ -306,6 +320,10 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
       session.parseErrors += 1;
       continue;
     }
+    if (!event || typeof event !== "object") {
+      session.parseErrors += 1;
+      continue;
+    }
 
     if (!session.sessionId && event.sessionId) session.sessionId = event.sessionId;
     if (!session.cwd && event.cwd) session.cwd = event.cwd;
@@ -315,7 +333,8 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
     const message = event.message;
 
     // Skill invocation ground truth, when the client records it.
-    if (event.attributionSkill) bump(session.skillsInvoked, event.attributionSkill);
+    if (event.attributionSkill && event.attributionSkill !== lastAttribution) bump(session.skillsInvoked, event.attributionSkill);
+    lastAttribution = event.attributionSkill || null;
     if (event.type === "summary" || event.isCompactSummary) session.compactions += 1;
 
     const usage = message?.usage;
@@ -349,7 +368,7 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
         const name = block.name;
         bump(session.toolCalls, name);
         if (typeof name === "string" && name.startsWith("mcp__")) bump(session.mcpCalls, name);
-        if (name === "Skill" && block.input?.skill) bump(session.skillsInvoked, block.input.skill);
+        if (name === "Skill" && block.input?.skill) bump(skillToolUses, block.input.skill);
 
         let family = null;
         if (name === "Bash" && block.input?.command) {
@@ -415,6 +434,8 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
     }
     if (read > 0) session.cacheReadTurns += 1;
   }
+
+  for (const [skill, n] of skillToolUses) session.skillsInvoked.set(skill, Math.max(n, session.skillsInvoked.get(skill) || 0));
 
   return session.turns > 0 || session.bashCount > 0 ? session : null;
 }
@@ -501,7 +522,7 @@ export function aggregateSessions(sessions) {
   return total;
 }
 
-export function percentile(values, p) {
+function percentile(values, p) {
   if (!values.length) return 0;
   const sorted = [...values].sort((left, right) => left - right);
   const index = Math.min(sorted.length - 1, Math.max(0, Math.ceil((p / 100) * sorted.length) - 1));

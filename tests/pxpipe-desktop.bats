@@ -184,6 +184,31 @@ env_of() {
     [[ "$output" == *"watchdog already running (pid $pid)"* ]]
 }
 
+@test "run: two simultaneous watchdogs leave exactly one" {
+    touch "$HOME/up"
+    export TW_PXPIPE_WATCH_SECS=1
+    bash "$SCRIPT" run >/dev/null 2>&1 & local a=$!
+    bash "$SCRIPT" run >/dev/null 2>&1 & local b=$!
+    sleep 3
+    local alive=0
+    kill -0 "$a" 2>/dev/null && alive=$((alive + 1))
+    kill -0 "$b" 2>/dev/null && alive=$((alive + 1))
+    [ "$(grep -c 'watchdog started' "$HOME/.pxpipe/desktop.log")" -eq 1 ]
+    kill "$a" "$b" 2>/dev/null || true
+    wait 2>/dev/null || true
+    [ "$alive" -eq 1 ]
+}
+
+@test "run: takes over a lock whose owner is dead" {
+    touch "$HOME/up"
+    mkdir -p "$HOME/.pxpipe/watchdog.pid.lock"
+    echo 999999 > "$HOME/.pxpipe/watchdog.pid.lock/pid"
+    TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
+    [ "$status" -eq 0 ]
+    grep -q 'watchdog started' "$HOME/.pxpipe/desktop.log"
+    [ ! -d "$HOME/.pxpipe/watchdog.pid.lock" ]
+}
+
 @test "run: trims a log past 1 MB to its tail" {
     touch "$HOME/up"
     mkdir -p "$HOME/.pxpipe"

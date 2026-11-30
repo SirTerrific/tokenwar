@@ -13,7 +13,10 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly CLAUDE_BIN="claude"
+# shellcheck source=lib/plugins.sh
+source "${SCRIPT_DIR}/lib/plugins.sh"
 
 # Plugin tools: friendly name → marketplace slug (must match status.sh).
 readonly SLUG_CONTEXT_MODE="context-mode@context-mode"
@@ -109,8 +112,11 @@ if ! command -v "$CLAUDE_BIN" >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! "$CLAUDE_BIN" plugin "$action" "$slug" >/dev/null 2>&1; then
+scope="$(plugin_scope "$slug")"
+scope_args=(); [[ -n "$scope" ]] && scope_args=(--scope "$scope")
+if ! toggle_out="$("$CLAUDE_BIN" plugin "$action" "$slug" "${scope_args[@]}" 2>&1)"; then
     echo "claude plugin ${action} ${slug} failed" >&2
+    [[ -n "$toggle_out" ]] && echo "$toggle_out" >&2
     exit 1
 fi
 
