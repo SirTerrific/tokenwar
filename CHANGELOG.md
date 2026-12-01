@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.3.0] - 2026-12-01
+
 ### Fixed
 - `pxpipe-desktop run`: the single-instance lock is now an exclusive file create instead of `mkdir`, which is not atomic under Docker Desktop/WSL2 (two watchdogs could both start). The two-watchdog test also kills its children on failure, so a failed test no longer hangs bats.
 - `scan`: skill runs are detected on `assistant` lines only (user/attachment lines between replies no longer end a run, which counted ~14x too many invocations); `toggle.sh` no longer fails on bash 3.2 when the plugin scope is unknown; removed unused `tw_rtk_hook_wired`.
