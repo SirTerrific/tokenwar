@@ -114,7 +114,7 @@ fi
 
 scope="$(plugin_scope "$slug")"
 scope_args=(); [[ -n "$scope" ]] && scope_args=(--scope "$scope")
-if ! toggle_out="$("$CLAUDE_BIN" plugin "$action" "$slug" "${scope_args[@]}" 2>&1)"; then
+if ! toggle_out="$("$CLAUDE_BIN" plugin "$action" "$slug" ${scope_args[@]+"${scope_args[@]}"} 2>&1)"; then
     echo "claude plugin ${action} ${slug} failed" >&2
     [[ -n "$toggle_out" ]] && echo "$toggle_out" >&2
     exit 1

@@ -187,26 +187,29 @@ env_of() {
 @test "run: two simultaneous watchdogs leave exactly one" {
     touch "$HOME/up"
     export TW_PXPIPE_WATCH_SECS=1
-    bash "$SCRIPT" run >/dev/null 2>&1 & local a=$!
-    bash "$SCRIPT" run >/dev/null 2>&1 & local b=$!
+    local a b
+    # Kill both even when an assertion fails: a leaked watchdog keeps bats from exiting.
+    trap 'kill "$a" "$b" 2>/dev/null; wait 2>/dev/null; true' EXIT
+    bash "$SCRIPT" run >/dev/null 2>&1 & a=$!
+    bash "$SCRIPT" run >/dev/null 2>&1 & b=$!
     sleep 3
     local alive=0
     kill -0 "$a" 2>/dev/null && alive=$((alive + 1))
     kill -0 "$b" 2>/dev/null && alive=$((alive + 1))
-    [ "$(grep -c 'watchdog started' "$HOME/.pxpipe/desktop.log")" -eq 1 ]
-    kill "$a" "$b" 2>/dev/null || true
-    wait 2>/dev/null || true
+    kill "$a" "$b" 2>/dev/null
+    wait 2>/dev/null
     [ "$alive" -eq 1 ]
+    [ "$(grep -c "watchdog started" "$HOME/.pxpipe/desktop.log")" -eq 1 ]
 }
 
 @test "run: takes over a lock whose owner is dead" {
     touch "$HOME/up"
-    mkdir -p "$HOME/.pxpipe/watchdog.pid.lock"
-    echo 999999 > "$HOME/.pxpipe/watchdog.pid.lock/pid"
+    mkdir -p "$HOME/.pxpipe"
+    echo 999999 > "$HOME/.pxpipe/watchdog.pid.lock"
     TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
     [ "$status" -eq 0 ]
     grep -q 'watchdog started' "$HOME/.pxpipe/desktop.log"
-    [ ! -d "$HOME/.pxpipe/watchdog.pid.lock" ]
+    [ ! -e "$HOME/.pxpipe/watchdog.pid.lock" ]
 }
 
 @test "run: trims a log past 1 MB to its tail" {

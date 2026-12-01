@@ -103,25 +103,3 @@ tw_enabled_plugins_json() {
     ' 2>/dev/null || echo "{}"
 }
 
-# tw_rtk_hook_wired — "true" when a PreToolUse Bash hook running rtk is
-# registered in either settings file, else "false".
-tw_rtk_hook_wired() {
-    local config_dir="${CLAUDE_CONFIG_DIR:-${HOME}/.claude}"
-    SETTINGS="$(tw_node_path "${config_dir}/settings.json")" \
-    SETTINGS_LOCAL="$(tw_node_path "${config_dir}/settings.local.json")" \
-    node --input-type=module -e '
-        import { readFileSync } from "node:fs";
-        const wiredIn = (path) => {
-            try {
-                const cfg = JSON.parse(readFileSync(path, "utf8"));
-                const pre = (cfg.hooks && cfg.hooks.PreToolUse) || [];
-                return pre.some(h => (h.matcher || "") === "Bash"
-                    && (h.hooks || []).some(x => {
-                        const command = x.command || "";
-                        return command.includes("rtk hook") || command.includes("rtk-rewrite.sh");
-                    }));
-            } catch { return false; }
-        };
-        console.log(wiredIn(process.env.SETTINGS) || wiredIn(process.env.SETTINGS_LOCAL) ? "true" : "false");
-    ' 2>/dev/null || echo "false"
-}

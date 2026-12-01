@@ -333,8 +333,12 @@ export function parseSessionFile(path, { includeSidechain = false } = {}) {
     const message = event.message;
 
     // Skill invocation ground truth, when the client records it.
-    if (event.attributionSkill && event.attributionSkill !== lastAttribution) bump(session.skillsInvoked, event.attributionSkill);
-    lastAttribution = event.attributionSkill || null;
+    // Only assistant lines carry attributionSkill: the user/attachment lines
+    // between two replies of one run must not end the run.
+    if (event.type === "assistant") {
+      if (event.attributionSkill && event.attributionSkill !== lastAttribution) bump(session.skillsInvoked, event.attributionSkill);
+      lastAttribution = event.attributionSkill || null;
+    }
     if (event.type === "summary" || event.isCompactSummary) session.compactions += 1;
 
     const usage = message?.usage;

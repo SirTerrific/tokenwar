@@ -448,9 +448,11 @@ JSONL
 
 @test "a skill active across many lines counts as one invocation" {
     cat > "${FIXTURE_ROOT}/logs/skill.jsonl" <<'JSONL'
-{"sessionId":"s2","type":"user","attributionSkill":"askcodex","message":{"role":"user","content":"go"}}
+{"sessionId":"s2","type":"user","message":{"role":"user","content":"go"}}
 {"sessionId":"s2","type":"assistant","attributionSkill":"askcodex","message":{"id":"m1","role":"assistant","model":"claude-sonnet-5","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"tool_use","id":"k1","name":"Skill","input":{"skill":"askcodex"}}]}}
-{"sessionId":"s2","type":"user","attributionSkill":"askcodex","message":{"role":"user","content":"more"}}
+{"sessionId":"s2","type":"user","message":{"role":"user","content":"more"}}
+{"sessionId":"s2","type":"assistant","attributionSkill":"askcodex","message":{"id":"m3","role":"assistant","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"text","text":"still"}]}}
+{"sessionId":"s2","type":"user","message":{"role":"user","content":"again"}}
 {"sessionId":"s2","type":"assistant","message":{"id":"m2","role":"assistant","usage":{"input_tokens":10,"output_tokens":5},"content":[{"type":"text","text":"done"}]}}
 JSONL
     run bash "$SCAN" --client claude --days 3650 --json
