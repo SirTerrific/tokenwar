@@ -38,6 +38,17 @@ tokenwar check
 tokenwar gain
 ```
 
+**Prerequisites for `--all`** (the installer reports what is missing and exits non-zero
+if a requested tool could not be installed):
+
+- `bash`, `curl`, `git` and Node.js 22+ (`node:sqlite`, OpenWiki).
+- A **user-writable npm prefix**. With a distro Node the global prefix is root-owned and
+  `npm install -g` fails with EACCES: run `npm config set prefix ~/.npm-global` and add
+  `~/.npm-global/bin` to `PATH` first.
+- `pipx` or `uv` for Graphify (recent distros refuse system-wide `pip`).
+- The Claude Code CLI (`claude`) for the four plugins; without it they are skipped and
+  `tokenwar status` shows them as not installed.
+
 A bare install is intentionally non-invasive: it installs TokenWar and its shell
 integration, but none of the managed tools. See [installation modes](docs/installation.md).
 

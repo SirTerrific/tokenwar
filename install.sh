@@ -181,6 +181,30 @@ say()    { printf '%s %s\n' "$(green '==>')" "$*"; }
 warn()   { printf '%s %s\n' "$(yellow '!!')" "$*" >&2; }
 die()    { printf '%s %s\n' "$(red 'ERR')" "$*" >&2; exit 1; }
 
+# A requested tool that did not install. Same output as warn, but remembered so
+# the end of the run can say so and exit non-zero: a green "installed" with a
+# failed tool inside fooled agents that only look at the exit code.
+INSTALL_FAILURES=""
+fail() { warn "$@"; INSTALL_FAILURES="${INSTALL_FAILURES}  - $1"$'\n'; }
+# Requested step that was skipped on purpose (missing prerequisite). Exit stays 0.
+INSTALL_SKIPPED=""
+skip() { warn "$@"; INSTALL_SKIPPED="${INSTALL_SKIPPED}  - $1"$'\n'; }
+
+# npm install -g, keeping npm's output. A distro Node has a root-owned global
+# prefix, so the usual failure for a normal user is EACCES: say how to fix it
+# instead of blaming the Node version. Sets NPM_HINT on failure.
+NPM_HINT=""
+npm_global_install() {
+    local out
+    NPM_HINT=""
+    if out="$("$NPM_BIN" install -g "$1" 2>&1)"; then return 0; fi
+    case "$out" in
+        *EACCES*|*"permission denied"*)
+            NPM_HINT="npm cannot write to its global prefix ($("$NPM_BIN" config get prefix 2>/dev/null)). Use a user prefix: npm config set prefix ~/.npm-global, add ~/.npm-global/bin to PATH, then re-run." ;;
+    esac
+    return 1
+}
+
 WITH_PLUGINS=false
 WITH_RTK=false
 WITH_PXPIPE=false
@@ -413,7 +437,7 @@ enable_plugin() {
 # disabled — so we snapshot the enabled set first and re-enable any that drop.
 install_plugins() {
     if ! command -v "$CLAUDE_BIN" >/dev/null 2>&1; then
-        warn "claude CLI not found — skipping --with-plugins. Install Claude Code, then re-run with --with-plugins (or use /tokenwar activate)."
+        skip "claude CLI not found — skipping --with-plugins. Install Claude Code, then re-run with --with-plugins (or use /tokenwar activate)."
         return 0
     fi
     say "Installing the stack's 4 Claude Code plugins (--with-plugins)"
@@ -502,13 +526,13 @@ install_pxpipe() {
         return 0
     fi
     if ! command -v "$NPM_BIN" >/dev/null 2>&1; then
-        warn "npm not found — cannot install pxpipe. See https://github.com/teamchong/pxpipe"
+        fail "npm not found — cannot install pxpipe. Install Node.js 22+ (https://nodejs.org), then re-run. See https://github.com/teamchong/pxpipe"
         return 0
     fi
 
     say "Installing pxpipe via npm ($PXPIPE_NPM_SPEC)"
-    "$NPM_BIN" install -g "$PXPIPE_NPM_SPEC" >/dev/null 2>&1 || {
-        warn "pxpipe install failed — see https://github.com/teamchong/pxpipe"
+    npm_global_install "$PXPIPE_NPM_SPEC" || {
+        fail "pxpipe install failed — ${NPM_HINT:-see https://github.com/teamchong/pxpipe}"
         return 0
     }
 
@@ -571,17 +595,17 @@ install_graphify() {
     elif command -v "$UV_BIN" >/dev/null 2>&1; then
         say "Installing graphify via uv tool ($GRAPHIFY_PYPI_PACKAGE)"
         "$UV_BIN" tool install "$GRAPHIFY_PYPI_PACKAGE" >/dev/null 2>&1 \
-            || warn "uv tool install $GRAPHIFY_PYPI_PACKAGE failed — see https://github.com/Graphify-Labs/graphify"
+            || fail "uv tool install $GRAPHIFY_PYPI_PACKAGE failed — see https://github.com/Graphify-Labs/graphify"
     elif command -v "$PIPX_BIN" >/dev/null 2>&1; then
         say "Installing graphify via pipx ($GRAPHIFY_PYPI_PACKAGE)"
         "$PIPX_BIN" install "$GRAPHIFY_PYPI_PACKAGE" >/dev/null 2>&1 \
-            || warn "pipx install $GRAPHIFY_PYPI_PACKAGE failed — see https://github.com/Graphify-Labs/graphify"
+            || fail "pipx install $GRAPHIFY_PYPI_PACKAGE failed — see https://github.com/Graphify-Labs/graphify"
     elif command -v "$PIP_BIN" >/dev/null 2>&1; then
         warn "no uv/pipx found — falling back to pip. Upstream recommends an isolated env (uv tool / pipx)."
         "$PIP_BIN" install "$GRAPHIFY_PYPI_PACKAGE" >/dev/null 2>&1 \
-            || warn "pip install $GRAPHIFY_PYPI_PACKAGE failed — see https://github.com/Graphify-Labs/graphify"
+            || fail "pip install $GRAPHIFY_PYPI_PACKAGE failed (recent distros refuse system-wide pip: install pipx or uv and re-run) — see https://github.com/Graphify-Labs/graphify"
     else
-        warn "no uv/pipx/pip found — cannot install graphify. See https://github.com/Graphify-Labs/graphify"
+        fail "no uv/pipx/pip found — cannot install graphify. Install pipx (apt install pipx, brew install pipx) or uv, then re-run. See https://github.com/Graphify-Labs/graphify"
         return 0
     fi
 
@@ -607,13 +631,13 @@ install_openwiki() {
         return 0
     fi
     if ! command -v "$NPM_BIN" >/dev/null 2>&1; then
-        warn "npm not found — cannot install OpenWiki. Node.js 22+ is required; see https://github.com/langchain-ai/openwiki"
+        fail "npm not found — cannot install OpenWiki. Node.js 22+ is required; see https://github.com/langchain-ai/openwiki"
         return 0
     fi
 
     say "Installing shared project memory via npm ($OPENWIKI_NPM_SPEC)"
-    "$NPM_BIN" install -g "$OPENWIKI_NPM_SPEC" >/dev/null 2>&1 || {
-        warn "OpenWiki install failed. Node.js 22+ is required; see https://github.com/langchain-ai/openwiki"
+    npm_global_install "$OPENWIKI_NPM_SPEC" || {
+        fail "OpenWiki install failed — ${NPM_HINT:-run \`npm install -g $OPENWIKI_NPM_SPEC\` to see why (OpenWiki needs Node.js 22+); see https://github.com/langchain-ai/openwiki}"
         return 0
     }
     case ":$PATH:" in *":$USER_LOCAL_BIN:"*) : ;; *) PATH="$USER_LOCAL_BIN:$PATH" ;; esac
@@ -627,7 +651,7 @@ install_openwiki() {
 # with `tokenwar copilot wire` — no second copy to drift.
 wire_copilot_stack() {
     if ! command -v "$COPILOT_BIN" >/dev/null 2>&1; then
-        warn "GitHub Copilot CLI not found — skipping --with-copilot (npm install -g @github/copilot, then re-run \`tokenwar copilot wire\`)."
+        skip "GitHub Copilot CLI not found — skipping --with-copilot (npm install -g @github/copilot, then re-run \`tokenwar copilot wire\`)."
         return 0
     fi
     local wire_script="${INSTALL_DIR}/${COPILOT_WIRE_SCRIPT_REL}"
@@ -709,3 +733,13 @@ $next_steps
 To uninstall:
   bash $INSTALL_DIR/uninstall.sh
 EOF
+
+if [[ -n "$INSTALL_SKIPPED" ]]; then
+    warn "Skipped (prerequisite missing; re-run once it is installed):"
+    printf '%s' "$INSTALL_SKIPPED" >&2
+fi
+if [[ -n "$INSTALL_FAILURES" ]]; then
+    warn "tokenwar itself is installed, but these requested tools are NOT:"
+    printf '%s' "$INSTALL_FAILURES" >&2
+    exit 1
+fi

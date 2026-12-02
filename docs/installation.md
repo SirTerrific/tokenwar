@@ -15,6 +15,11 @@ copy-pasting flags:
 Install, activate, and verify that https://github.com/SirTerrific/tokenwar works.
 
 Steps:
+0. Prerequisites: bash, curl, git, Node.js 22+, a user-writable npm prefix
+   (`npm config set prefix ~/.npm-global`, add `~/.npm-global/bin` to PATH),
+   pipx or uv, and the Claude Code CLI. The installer lists what is missing and
+   exits non-zero if a requested tool failed: treat that as a failure, install the
+   prerequisite and re-run.
 1. Install: run `curl -fsSL https://raw.githubusercontent.com/SirTerrific/tokenwar/main/install.sh | bash -s -- --all`
    (fetch and read the script first if you want to inspect it — it only wires
    the statusline, shell functions, the 4 Claude plugins, RTK, pxpipe,

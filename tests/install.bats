@@ -272,6 +272,60 @@ EOF
     [[ ! -L "$HOME/.local/bin/pxpipe" || "$(readlink "$HOME/.local/bin/pxpipe")" != "$HOME/.local/bin/pxpipe" ]]
 }
 
+@test "install exits non-zero and explains the user prefix when npm hits EACCES" {
+    mock_claude_empty
+    rm -f "$MOCK_BIN/pxpipe"
+    cat > "$MOCK_BIN/npm" <<EOF
+#!/usr/bin/env bash
+if [[ "\$1 \$2 \$3" == "config get prefix" ]]; then echo /usr; exit 0; fi
+echo "npm error code EACCES" >&2
+exit 243
+EOF
+    chmod +x "$MOCK_BIN/npm"
+    printf '#!/bin/sh
+exec "%s" "$@"
+' "$(command -v node)" > "$MOCK_BIN/node" && chmod +x "$MOCK_BIN/node"
+    PATH="$MOCK_BIN:/usr/bin:/bin"
+    run bash "$SCRIPT" --with-pxpipe
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"pxpipe install failed"* ]]
+    [[ "$output" == *"npm config set prefix ~/.npm-global"* ]]
+    [[ "$output" == *"these requested tools are NOT"* ]]
+    # tokenwar itself still got wired
+    grep -q "tokenwar" "$HOME/.bashrc"
+}
+
+@test "a failed OpenWiki install does not blame the Node version when npm hit EACCES" {
+    mock_claude_empty
+    rm -f "$MOCK_BIN/openwiki"
+    cat > "$MOCK_BIN/npm" <<EOF
+#!/usr/bin/env bash
+if [[ "\$1 \$2 \$3" == "config get prefix" ]]; then echo /usr; exit 0; fi
+echo "EACCES: permission denied" >&2
+exit 243
+EOF
+    chmod +x "$MOCK_BIN/npm"
+    printf '#!/bin/sh
+exec "%s" "$@"
+' "$(command -v node)" > "$MOCK_BIN/node" && chmod +x "$MOCK_BIN/node"
+    PATH="$MOCK_BIN:/usr/bin:/bin"
+    run bash "$SCRIPT" --with-openwiki
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"OpenWiki install failed"* ]]
+    [[ "$output" == *"global prefix"* ]]
+    [[ "$output" != *"Node.js 22+ is required; see"* ]]
+}
+
+@test "a skipped prerequisite (no claude CLI) is listed but keeps exit 0" {
+    printf '#!/bin/sh
+exec "%s" "$@"
+' "$(command -v node)" > "$MOCK_BIN/node" && chmod +x "$MOCK_BIN/node"
+    PATH="$MOCK_BIN:/usr/bin:/bin"
+    run bash "$SCRIPT" --with-plugins
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"Skipped (prerequisite missing"* ]]
+}
+
 @test "--with-pxpipe links pxpipe into ~/.local/bin when npm prefix differs" {
     # Regression for the same-file guard: when npm's prefix is NOT ~/.local
     # (the common case — Homebrew, a custom npm prefix…), pxpipe lands in npm's
