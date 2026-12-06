@@ -208,8 +208,13 @@ cmd_run() {
         if [[ -n "$owner" ]] && kill -0 "$owner" 2>/dev/null; then
             echo "watchdog already running (pid $owner)"; return 0
         fi
-        rm -f "$lock"
-        (set -C; echo $$ >"$lock") 2>/dev/null || { echo "watchdog already running"; return 0; }
+        # -r: versions before 0.3.0 locked with mkdir, so a stale lock can be a directory.
+        rm -rf "$lock"
+        if ! (set -C; echo $$ >"$lock") 2>/dev/null; then
+            # Never exit silently: a launcher that just closes hides why no proxy runs.
+            stamp "watchdog not started: cannot take lock $lock"
+            echo "watchdog not started: cannot take lock $lock" >&2; return 1
+        fi
     fi
     echo $$ >"$WATCHDOG_PID"
     trim_log

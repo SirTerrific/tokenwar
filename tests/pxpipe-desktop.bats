@@ -202,6 +202,16 @@ env_of() {
     [ "$(grep -c "watchdog started" "$HOME/.pxpipe/desktop.log")" -eq 1 ]
 }
 
+@test "run: takes over a stale directory lock left by a pre-0.3.0 watchdog" {
+    touch "$HOME/up"
+    mkdir -p "$HOME/.pxpipe/watchdog.pid.lock"
+    echo 999999 > "$HOME/.pxpipe/watchdog.pid"
+    TW_PXPIPE_RUN_ONCE=1 TW_PXPIPE_WATCH_SECS=0 run bash "$SCRIPT" run
+    [ "$status" -eq 0 ]
+    grep -q 'watchdog started' "$HOME/.pxpipe/desktop.log"
+    [ ! -e "$HOME/.pxpipe/watchdog.pid.lock" ]
+}
+
 @test "run: takes over a lock whose owner is dead" {
     touch "$HOME/up"
     mkdir -p "$HOME/.pxpipe"

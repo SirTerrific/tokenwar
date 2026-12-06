@@ -5,6 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 ## [Unreleased]
 
 ### Fixed
+- `pxpipe-desktop run`: a stale lock left as a **directory** by a pre-0.3.0 watchdog (which locked with `mkdir`) blocked every new watchdog: `rm -f` could not remove it, and `run` then printed "watchdog already running" and exited 0, so the hidden launcher closed at once and no proxy started. The stale lock is now removed with `rm -rf`, and a lock that still cannot be taken is logged and exits 1.
 - `install.sh`: a requested tool that fails to install (pxpipe, OpenWiki, graphify) is now listed at the end and makes the installer exit 1, instead of ending on a green "installed"; skipped prerequisites (no `claude` CLI) are listed too, exit stays 0. An `npm install -g` failing with EACCES (root-owned prefix on a distro Node) now says to set a user prefix instead of blaming the Node version; the graphify error points to pipx/uv. README and the agent prompt list the prerequisites.
 
 ## [v0.3.0] - 2026-12-01
