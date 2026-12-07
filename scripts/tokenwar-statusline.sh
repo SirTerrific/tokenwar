@@ -68,9 +68,9 @@ readonly PONYTAIL_OFF_VALUE="off"
 
 # Portable timeout: GNU coreutils ships `timeout`, BSD/macOS doesn't.
 if command -v timeout >/dev/null 2>&1; then
-    _TIMEOUT_CMD=timeout
+    _TIMEOUT_CMD="timeout"
 elif command -v gtimeout >/dev/null 2>&1; then
-    _TIMEOUT_CMD=gtimeout
+    _TIMEOUT_CMD="gtimeout"
 else
     _TIMEOUT_CMD=""
 fi

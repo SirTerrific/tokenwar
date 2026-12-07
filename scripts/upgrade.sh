@@ -207,12 +207,12 @@ upgrade_tokenwar() {
 upgrade_graphify() {
     local upgraded=false
     if command -v "$UV_BIN" >/dev/null 2>&1 \
-        && "$UV_BIN" tool list 2>/dev/null | grep -q "^${GRAPHIFY_PYPI_PACKAGE} "; then
+        && grep -q "^${GRAPHIFY_PYPI_PACKAGE} " <<<"$("$UV_BIN" tool list 2>/dev/null)"; then
         say "Updating graphify via uv tool ($GRAPHIFY_PYPI_PACKAGE)"
         "$UV_BIN" tool upgrade "$GRAPHIFY_PYPI_PACKAGE" || return 1
         upgraded=true
     elif command -v "$PIPX_BIN" >/dev/null 2>&1 \
-        && "$PIPX_BIN" list --short 2>/dev/null | grep -q "^${GRAPHIFY_PYPI_PACKAGE} "; then
+        && grep -q "^${GRAPHIFY_PYPI_PACKAGE} " <<<"$("$PIPX_BIN" list --short 2>/dev/null)"; then
         say "Updating graphify via pipx ($GRAPHIFY_PYPI_PACKAGE)"
         "$PIPX_BIN" upgrade "$GRAPHIFY_PYPI_PACKAGE" || return 1
         upgraded=true

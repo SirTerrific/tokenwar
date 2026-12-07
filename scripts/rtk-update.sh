@@ -102,7 +102,7 @@ if [[ "$actual" != "$sha" ]]; then
 fi
 
 # Path traversal guard (the same CWE-22 check rtk's own installer runs).
-if unzip -Z1 "$work/rtk.zip" | grep -qE '^/|^[A-Za-z]:|(^|/)\.\.(/|$)'; then
+if grep -qE '^/|^[A-Za-z]:|(^|/)\.\.(/|$)' <<<"$(unzip -Z1 "$work/rtk.zip")"; then
     warn "archive contains unsafe paths — refusing to extract"; exit 1
 fi
 unzip -q -o "$work/rtk.zip" -d "$work/x" || { warn "could not extract $asset_name"; exit 1; }

@@ -48,7 +48,7 @@ daemon_up() {
     local rc=$?
     [[ $rc -ne 7 && $rc -ne 28 ]]
 }
-pxpipe_up() { curl -s -o /dev/null -m 2 -w '%{http_code}' http://127.0.0.1:47821/ 2>/dev/null | grep -q '^200$'; }
+pxpipe_up() { [[ "$(curl -s -o /dev/null -m 2 -w '%{http_code}' http://127.0.0.1:47821/ 2>/dev/null)" == 200 ]]; }
 
 # The command that runs `run` with no console window: mintty hidden on Windows.
 launch_hidden() {

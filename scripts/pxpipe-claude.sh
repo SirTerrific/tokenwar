@@ -22,7 +22,7 @@ readonly PXPIPE_START_WAIT_SECS="${TW_PXPIPE_WAIT_SECS:-15}"
 
 warn() { printf '[tokenwar] %s\n' "$*" >&2; }
 
-proxy_up() { curl -s -o /dev/null -m 2 -w '%{http_code}' "$PXPIPE_URL" 2>/dev/null | grep -q '^200$'; }
+proxy_up() { [[ "$(curl -s -o /dev/null -m 2 -w '%{http_code}' "$PXPIPE_URL" 2>/dev/null)" == 200 ]]; }
 
 # Commands that never call the model: no reason to start a proxy for them.
 case "${1:-}" in

@@ -97,7 +97,7 @@ rtk_state() {
         echo "$STATUS_MISSING"; return
     fi
     # The "[warn] No hook installed" line in `rtk gain` output signals the hook is missing.
-    if "$RTK_BIN" gain 2>/dev/null | grep -q "No hook installed"; then
+    if grep -q "No hook installed" <<<"$("$RTK_BIN" gain 2>/dev/null)"; then
         echo "$STATUS_DISABLED"; return
     fi
     echo "$STATUS_OK"
@@ -185,7 +185,7 @@ ping_pxpipe() {
 ping_caveman() {
     # caveman is a hook + skill, no CLI ping. Verify on-disk artifacts.
     local cache_root="${HOME}/.claude/plugins/cache/caveman/caveman"
-    [[ -d "$cache_root" ]] && find "$cache_root" -mindepth 2 -maxdepth 4 -type d -name skills 2>/dev/null | grep -q .
+    [[ -d "$cache_root" ]] && [[ -n "$(find "$cache_root" -mindepth 2 -maxdepth 4 -type d -name skills 2>/dev/null)" ]]
 }
 ping_graphify() {
     # graphify is a CLI + skill, no daemon. `--version` is the cheapest call that
