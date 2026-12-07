@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/logo.png" alt="TokenWar logo" width="160"></p>
 <p align="center"><img src="docs/tokenwar-stack.png" alt="TokenWar token-saving stack" width="100%"></p>
 
-[![CI](https://github.com/SirTerrific/tokenwar/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/tokenwar/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific)
+[![CI](https://github.com/SirTerrific/tokenwar/actions/workflows/ci.yml/badge.svg)](https://github.com/SirTerrific/tokenwar/actions/workflows/ci.yml) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Soutenir-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/sirterrific) [![License](https://img.shields.io/github/license/SirTerrific/tokenwar)](LICENSE) [![Last commit](https://img.shields.io/github/last-commit/SirTerrific/tokenwar)](https://github.com/SirTerrific/tokenwar/commits)
 
 **Seven complementary token-saving tools plus a shared project-memory layer.**
 TokenWar reduces shell output, heavy context, repeated memory, provider payloads,
