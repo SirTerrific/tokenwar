@@ -64,7 +64,7 @@ env_of() {
     run bash "$SCRIPT" on
     [ "$status" -eq 0 ]
     grep -qx launched "$CALLS"
-    [ "$(env_of)" = '{"FOO":"1","HTTPS_PROXY":"http://127.0.0.1:47822","NO_PROXY":"localhost,127.0.0.1,::1","NODE_EXTRA_CA_CERTS":"C:/fake/warp-ca.pem"}' ]
+    [ "$(env_of)" = '{"FOO":"1","HTTPS_PROXY":"http://127.0.0.1:47822","NO_PROXY":"localhost,127.0.0.1,::1","NODE_EXTRA_CA_CERTS":"C:/fake/warp-ca.pem","CLAUDE_CODE_TETHER_LIVE":"0"}' ]
     grep -q '"statusLine"' "$SETTINGS"
     [ -f "$SETTINGS.tokenwar-pxpipe.bak" ]
 }
@@ -120,6 +120,24 @@ env_of() {
     [ "$status" -eq 0 ]
     [ "$(env_of)" = '{"FOO":"1","NO_PROXY":"corp.local","NODE_EXTRA_CA_CERTS":"C:/corp-ca.pem"}' ]
     [ ! -e "$SETTINGS.tokenwar-pxpipe.prev" ]
+}
+
+@test "on keeps a CLAUDE_CODE_TETHER_LIVE the user set; off puts it back" {
+    echo '{"env":{"CLAUDE_CODE_TETHER_LIVE":"1"}}' > "$SETTINGS"
+    run bash "$SCRIPT" on
+    [ "$status" -eq 0 ]
+    [[ "$(env_of)" == *'"CLAUDE_CODE_TETHER_LIVE":"1"'* ]]
+    run bash "$SCRIPT" off
+    [ "$(env_of)" = '{"CLAUDE_CODE_TETHER_LIVE":"1"}' ]
+}
+
+@test "re-running on over an older wiring adds CLAUDE_CODE_TETHER_LIVE; off removes it" {
+    echo '{"env":{"HTTPS_PROXY":"http://127.0.0.1:47822","NO_PROXY":"x","NODE_EXTRA_CA_CERTS":"C:/old.pem"}}' > "$SETTINGS"
+    run bash "$SCRIPT" on
+    [ "$status" -eq 0 ]
+    [[ "$(env_of)" == *'"CLAUDE_CODE_TETHER_LIVE":"0"'* ]]
+    run bash "$SCRIPT" off
+    [ "$(env_of)" = '{}' ]
 }
 
 @test "on fails and says so when settings.json is not valid JSON" {

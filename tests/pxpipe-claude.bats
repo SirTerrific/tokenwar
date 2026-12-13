@@ -9,7 +9,7 @@ setup() {
     export PATH="$MOCK_BIN:/usr/bin:/bin"
     export CALLS="$HOME/calls.log"
     export TW_PXPIPE_WAIT_SECS=2
-    unset TOKENWAR_PXPIPE
+    unset TOKENWAR_PXPIPE TW_PXPIPE_WARPED
     printf '#!/usr/bin/env bash\necho "claude $*" >> "%s"\n' "$CALLS" > "$MOCK_BIN/claude"
     chmod +x "$MOCK_BIN/claude"
 }
@@ -84,5 +84,30 @@ EOF
     mock_pxpipe; mock_curl
     run bash "$SCRIPT" update
     grep -qx "claude update" "$CALLS"
+    [ "$(grep -c '^pxpipe' "$CALLS")" -eq 0 ]
+}
+
+@test "auth commands skip the proxy" {
+    mock_pxpipe; mock_curl
+    run bash "$SCRIPT" auth login
+    grep -qx "claude auth login" "$CALLS"
+    [ "$(grep -c '^pxpipe' "$CALLS")" -eq 0 ]
+}
+
+@test "marks the warped child so the wrapper is not re-entered" {
+    cat > "$MOCK_BIN/pxpipe" <<EOF
+#!/usr/bin/env bash
+echo "pxpipe \$* warped=\${TW_PXPIPE_WARPED:-}" >> "$CALLS"
+EOF
+    chmod +x "$MOCK_BIN/pxpipe"; mock_curl; touch "$HOME/proxy-up"
+    run bash "$SCRIPT" hello
+    grep -qx "pxpipe warp -- claude hello warped=1" "$CALLS"
+}
+
+@test "re-entry inside warp runs claude directly, no second warp" {
+    mock_pxpipe; mock_curl; touch "$HOME/proxy-up"
+    TW_PXPIPE_WARPED=1 run bash "$SCRIPT" hello
+    [ "$status" -eq 0 ]
+    grep -qx "claude hello" "$CALLS"
     [ "$(grep -c '^pxpipe' "$CALLS")" -eq 0 ]
 }

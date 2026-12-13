@@ -64,7 +64,7 @@ launch_hidden() {
 }
 mintty_path() { cygpath -w /usr/bin/mintty.exe; }
 
-# Set or clear our three keys in settings.json's env block. Only touches keys
+# Set or clear our four keys in settings.json's env block. Only touches keys
 # we own: HTTPS_PROXY is removed only while it still points at our proxy. Values
 # the user had before "on" are kept in a sidecar file and put back by "off".
 # Returns non-zero (file untouched) when settings.json is not valid JSON.
@@ -75,7 +75,7 @@ settings_env() {
     [[ "$mode" == on && ! -f "${SETTINGS}.tokenwar-pxpipe.bak" ]] && cp "$SETTINGS" "${SETTINGS}.tokenwar-pxpipe.bak"
     MODE="$mode" FILE="$(tw_node_path "$SETTINGS")" PREV="$(tw_node_path "${SETTINGS}.tokenwar-pxpipe.prev")" \
     URL="$PROXY_URL" CA="$ca" NOPROXY="$NO_PROXY_HOSTS" node -e '
-        const fs = require("fs"), e = process.env, KEYS = ["HTTPS_PROXY", "NO_PROXY", "NODE_EXTRA_CA_CERTS"];
+        const fs = require("fs"), e = process.env, KEYS = ["HTTPS_PROXY", "NO_PROXY", "NODE_EXTRA_CA_CERTS", "CLAUDE_CODE_TETHER_LIVE"];
         let s;
         try { s = JSON.parse(fs.readFileSync(e.FILE, "utf8") || "{}"); }
         catch (err) { console.error("settings.json is not valid JSON: " + err.message); process.exit(1); }
@@ -88,6 +88,9 @@ settings_env() {
                 fs.writeFileSync(e.PREV, JSON.stringify(prev));
             }
             env.HTTPS_PROXY = e.URL; env.NO_PROXY = e.NOPROXY; env.NODE_EXTRA_CA_CERTS = e.CA;
+            // Message Thread continues send pxpipe only the new delta, so history
+            // cannot be imaged. pxpipe warp turns them off the same way (??=).
+            env.CLAUDE_CODE_TETHER_LIVE ??= "0";
         } else if (env.HTTPS_PROXY === e.URL) {
             for (const k of KEYS) delete env[k];
             if (fs.existsSync(e.PREV)) {
@@ -270,7 +273,7 @@ cmd_on() {
         warn "no autostart off Windows — run \`tokenwar pxpipe desktop run\` under your own supervisor"
     fi
 
-    say "Wired $SETTINGS (HTTPS_PROXY=$PROXY_URL, NODE_EXTRA_CA_CERTS=$ca)"
+    say "Wired $SETTINGS (HTTPS_PROXY=$PROXY_URL, NODE_EXTRA_CA_CERTS=$ca, CLAUDE_CODE_TETHER_LIVE=0)"
     say "Quit the Claude desktop app from the tray and reopen it. Undo with: tokenwar pxpipe desktop off"
 }
 
