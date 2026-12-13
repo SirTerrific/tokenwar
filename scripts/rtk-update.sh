@@ -101,11 +101,31 @@ if [[ "$actual" != "$sha" ]]; then
     warn "sha256 mismatch for $asset_name (expected $sha, got $actual) — not installing"; exit 1
 fi
 
+# unzip is not always shipped with Git for Windows (GitHub's runner image
+# dropped it); Windows' own bsdtar (System32\tar.exe, Windows 10 1803+) reads
+# zip archives too. It is a native binary: hand it Windows paths.
+win_tar="${SYSTEMROOT:-C:\\Windows}\\System32\\tar.exe"
+win_tar="$(cygpath -u "$win_tar" 2>/dev/null || printf '%s' "$win_tar")"
+zip_list() {
+    if command -v "${TW_RTK_UNZIP:-unzip}" >/dev/null 2>&1; then "${TW_RTK_UNZIP:-unzip}" -Z1 "$1"
+    elif [[ -x "$win_tar" ]]; then "$win_tar" -tf "$(tw_node_path "$1")"
+    else return 1; fi
+}
+zip_extract() {
+    mkdir -p "$2" || return 1
+    if command -v "${TW_RTK_UNZIP:-unzip}" >/dev/null 2>&1; then "${TW_RTK_UNZIP:-unzip}" -q -o "$1" -d "$2"
+    elif [[ -x "$win_tar" ]]; then "$win_tar" -xf "$(tw_node_path "$1")" -C "$(tw_node_path "$2")"
+    else return 1; fi
+}
+command -v "${TW_RTK_UNZIP:-unzip}" >/dev/null 2>&1 || [[ -x "$win_tar" ]] \
+    || { warn "neither unzip nor $win_tar found — cannot extract $asset_name"; exit 1; }
+
 # Path traversal guard (the same CWE-22 check rtk's own installer runs).
-if grep -qE '^/|^[A-Za-z]:|(^|/)\.\.(/|$)' <<<"$(unzip -Z1 "$work/rtk.zip")"; then
+entries="$(zip_list "$work/rtk.zip")" || { warn "could not read $asset_name"; exit 1; }
+if grep -qE '^/|^[A-Za-z]:|(^|/)\.\.(/|$)' <<<"$entries"; then
     warn "archive contains unsafe paths — refusing to extract"; exit 1
 fi
-unzip -q -o "$work/rtk.zip" -d "$work/x" || { warn "could not extract $asset_name"; exit 1; }
+zip_extract "$work/rtk.zip" "$work/x" || { warn "could not extract $asset_name"; exit 1; }
 new_exe="$(find "$work/x" -type f -name 'rtk.exe' | head -1)"
 [[ -n "$new_exe" ]] || { warn "rtk.exe not found in $asset_name"; exit 1; }
 

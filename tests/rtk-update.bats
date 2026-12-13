@@ -62,6 +62,14 @@ make_release() {
     [[ "$output" == *"RTK 0.51.0 installed"* ]]
 }
 
+@test "Windows: extracts with System32 tar.exe when unzip is missing" {
+    is_windows || skip "Windows release path"
+    make_release 0.51.0
+    TW_RTK_UNZIP=no-such-unzip run bash "$SCRIPT"
+    [ "$status" -eq 0 ]
+    [ "$("$HOME/.local/bin/rtk.exe" --version)" = "rtk 0.51.0" ]
+}
+
 @test "Windows: replaces an older rtk.exe in ~/.local/bin" {
     is_windows || skip "Windows release path"
     mkdir -p "$HOME/.local/bin"
