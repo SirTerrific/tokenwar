@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f342e9742a7b04ab856adb0f1fa8406e41346164d7d3ef2f229feece232fac8e",
+  "pageVersion": "sha256:2c184ebb760ab0e2b2c103b0171d2ff008075d1b48d64db8cc699d46a4ec9b95",
   "claims": [
     {
       "id": "claim_2c4dbae0f4b34eb2bbf98cc58e98055b",
@@ -31,7 +31,7 @@
           "version": "repo-lines-v1:sha256:26d6c8c5620cb548776f93e46d3b34ae71506155850a86ee6a92bd4359904c73:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRkYzQ3MDkwNTE5YTIwYTc0ZGEyNDE0ODMyYzAyMjNiYjRmYzRlNDNhYmNkZGY4MDRmMjVjMzViNGJlMTdmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNTNmZGY0M2ZhMzUyMjQ3ODM5OGJlMDdkMjZiODAyZDRmNDdlMmQzNDIzNWJhYzI4MDZkNjc0N2I5ZTZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYyMTVjMjE0YjdjMjFhODNiYzk0ZTcyNDgyM2M4ZTk4NTM1Y2YxZTQyOTIyMzJjMTRjNTEyYzllNjBhZmUzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE5ODRmMjg1ODg3OGMzNDAyMmNjNTQ0NDQ2NWM0ZjU2NzNhMTRkZWE0YTU3YTU2ZGJlN2Y5MDYzYTY4NDBjOCJ9"
         },
         {
-          "resource": "repo://scripts/lib/providers.sh#L82-L84",
+          "resource": "repo://scripts/lib/providers.sh#L90-L92",
           "version": "repo-lines-v1:sha256:7f6a570d042a9d0be6333b554230018c0b9a1b7a313f71b9ade0f786e34b3221:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmZTVmMzYwMDI5YjMzMjk4YmY5MTgwYzMyNGNlN2IyODViN2Y1NWVkY2FjZWExNmNmMjI2NGQxMTY1M2VmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgyMTVmZTM4MjFlYmQzYzNhMGYxMmExZTliMGZjNDhhODYyMDcxZWRkNDJlY2Q2M2FmOTUwMGQ4YjFhNDE4OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI5NTFlODJkZDNkNGZmZGFiZmQ4YjVjZjRkYTdiMWQwNmJjYmIzMjRhYmQ0ZjM1MzdjNzJiN2M5MDc3NDk0YSJ9"
         }
       ]
@@ -41,7 +41,7 @@
       "statement": "Copilot AI credits are read from total_nano_aiu at 1e9 nano-AIU per credit, and Copilot's dollar column is an API-equivalent valuation, not an invoice.",
       "evidence": [
         {
-          "resource": "repo://scripts/lib/providers.sh#L194-L209",
+          "resource": "repo://scripts/lib/providers.sh#L202-L217",
           "version": "repo-lines-v1:sha256:9e9c52098a5c09d01c58b2f614d23c208b599c3e045d7498bdd94caf4dc2a8c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMDVlZWI1YjdiNzEyZjg4YjczNDc4ZDZmZjNhYjM0YWMxYzY3ZGNmNGI3NzQzZjFkNmZkY2Y2ZDU2MDhkMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzYjg1NDBmZmQwMTkyOTMzZjA1ZTkxMjFiNmM2NjI5ZDI4NDZmOGQ2ZWRlZDg2ZTJhNGQ4MmMwOTg2ZDNlNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4Yzk3OTk4MzZhYjRlNTIzMjFjZGQzMzkyZjViY2ZiOTk4MTAyNjhjYTRjY2EzMTk2NmM4ZWUxZTEyYWE4MzcifQ"
         },
         {
@@ -55,7 +55,7 @@
       "statement": "install.sh wraps codex, gemini, kimi, opencode and copilot in shell functions that run tokenwar-launch.sh before the real CLI, routes claude through pxpipe-claude.sh, and writes the functions against TOKENWAR_DIR (written out in full when custom).",
       "evidence": [
         {
-          "resource": "repo://install.sh#L296-L337",
+          "resource": "repo://install.sh#L320-L361",
           "version": "repo-lines-v1:sha256:0f134c1826226d6c4790ead09a8881f804543b2a65f41d4a94e0be8edc3512cf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkNDgxODdhOWU1NDExNDE4MjY2ZmEyZTQzNGE4Y2E4NzhlNWIwZGEzMWEyNTFkN2ZhMDBkNTFjMTIxMmJhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlODNmYjhiMjA2NTAzN2RiNjg0ZmQ3OGZhZjg4NTNmNTE4NjVkOTc3ZTQzMGI2ZGRkNzJhMDQ5YzQ0NWRlNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTU0ODJkYjFkZWQ0YmFlNmU0M2M2OGM3YjM2MzM3M2Q3ZmVlMjljZmI1NTZiNDI3MDcxZTc2MDRkYWRkNzgifQ"
         },
         {
@@ -93,8 +93,8 @@
       "statement": "copilot.sh check is read-only, wire applies missing wiring after confirmation, wire --yes skips the prompt, and install.sh --with-copilot delegates to it.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L602-L610",
-          "version": "repo-lines-v1:sha256:3a74744c6ba33a8260712e51091e70f66b542139a873c94a87001913349b7eab:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY5MDRjZjMyYWI5NGRlMDVjNzU0MjVhNjE1MzU2YjUxMTMwN2NmM2E0ZWNkYjk5ZTk2OGUwNzZkOTE4MDg3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgzNjBhYjJjNGU5NTYyOWUxNTdiMTI2MjViNmJjNmI1YmEwMTc4NWQ3YzA5OTViMmNiY2M1ZTYyZWJjMDY2OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzVmYzQ4ZGU2Yzk3ZTk2M2VkZTVkYzU3ZDZlNmVkMzI0MzMzMzU1YmM2NTk3YzY2ZTQwZjk5MzMyZWUwOGUzYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2VjMDRjZmVjYTgwZmMxMmNjZTI2N2E0YTM5Y2Y0NGNiZDQyMGZiNGU2ODE2MDg2MTU3ODg2NGE3NjNjOGEwOSJ9"
+          "resource": "repo://install.sh#L655-L665",
+          "version": "repo-lines-v1:sha256:6c4daa2daa613670eb95281de2cbd480e14ae145fa11eb14b22fb23d76b56d5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMTY4MDljMDc1ZGIzMDllMDliYmM5YWI3ZWZlZTY5ZWZiNWY0MTliZDRkODkzMGQwMzgwNjYwMmRkMDJmZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1Njg3YjY0NmE1MTRiNGM2YzIzNzdlNDQyMDgxYzA2YTEzMmZlMDA3NWU4Y2M2MzQ2MDEyMTFlOWE4ZDA1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjYjRiN2Q5YzQyMzhiODFjNTA1YThiODAxODk5NmY3NGZiMDE1MTVjMDJkYTZiMTZiMTkxODMzZDU5ZjdlNGQifQ"
         },
         {
           "resource": "repo://scripts/copilot.sh#L23-L27",
@@ -117,18 +117,18 @@
       "statement": "copilot.sh reports a skill as wired only when the installed SKILL.md is identical to the plugin copy (cmp -s), so a plugin update makes it not-wired until rewired.",
       "evidence": [
         {
-          "resource": "repo://scripts/copilot.sh",
-          "version": "repo-file-v1:sha256:8e02f15467276bc73bce9417b0e6c28bbafb533d115435faec99d5e277d20492"
+          "resource": "repo://scripts/copilot.sh#L140-L146",
+          "version": "repo-lines-v1:sha256:5e2d88a584578c1d7584925a15484af86fe8199b69d8a032fc3a6d96c11ea593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE5YTc1ZWRiZDU5MzJmMjE3MThhMTQ1ZDVkMmJiNDQxYjM0ZGJkZjI1ZDliNzg4YTE3YmY2ZWM1MGZjYzU1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VlMWM5N2IwNmU2OWJjZDU5MWIxNmRmYmY2YjZmNTRiZjZkMDQ5YjUwNGE0ZDc5MGYwMWQ4NWFlNGNjMGVlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjljOGMyNmZkOGI4NjAyNTk0NjMzM2E5NTc2YWM3YjNlZjJlOGExYWRhOTdmZDc5MGY4YjE0OTViNzFlNWJlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg2YmY0OGM1MjI5OWRhNzU3ZjllMDZiZTMzZmZmMzZjNWYwMzY3OTU3MDQ4YTRhZGYzMjgxZjFmMjY4Y2I1NiJ9"
         },
         {
-          "resource": "repo://tests/copilot.bats",
-          "version": "repo-file-v1:sha256:1ac91a1312ad96556a4c4a288573ccb69578074ea92775566ec8b37e16ac6092"
+          "resource": "repo://tests/copilot.bats#L245-L260",
+          "version": "repo-lines-v1:sha256:121a2073ea6f070f2da1863edc00e5d47bca1808e560034fe9a6aa72080aaf58:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZDk0NzUzMjJjZmUxNDNhYWU3NGY2NWRlODY3YzNjNmQ1YzQwZTE2OWYyMGVlOWVhMjZkNjRhNTU0ZTY5NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxYTZlNTYzMjJmNjdhNjhkMzYyZTIzMzA0YmI4ODAzZmNhNDI2NTUxNzNkNzc2NmEwODQ2Mjk1ODI2YTk3NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMDQyMjM5NWJkYWVkNzVmMzlmYmQyNTFiZGYzOTQzM2I2YzIxZGZiNmE5OGYwMjY3ZGE4YmJjMDAwZDBiNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMTQwZTQ3MWMwMTUyMmVjY2ZmN2U1YTVlYTlkZTQ3ZmMyZGUxNDVmZTBiN2MwMjc2ZWNkNDM5MjkxODVlNDQifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T21:45:17.042Z"
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }

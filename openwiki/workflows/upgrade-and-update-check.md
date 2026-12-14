@@ -12,10 +12,12 @@ sources:
     resource: repo://scripts/rtk-update.sh
   - id: openwiki-source-e79504490bc0e4483076e0f8
     resource: repo://scripts/upgrade.sh
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+  - id: openwiki-source-fa11633e38cde66c15508bcc
+    resource: repo://tests/rtk-update.bats
+generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 ---
 
 # Upgrade and update check
@@ -111,10 +113,15 @@ Exit 0 when updated, already current, or skipped on purpose; 1 on failure.
   `rtk-<arch>-pc-windows-msvc.zip` from the latest GitHub release and checks the
   sha256 digest GitHub publishes for the asset. A release with no digest, or a
   mismatch, is refused. The archive is also scanned for unsafe paths before
-  extraction.
+  extraction. It is listed and extracted with `unzip` when available; otherwise
+  with Windows' own `System32\tar.exe` (bsdtar, Windows 10 1803+), because Git
+  for Windows does not always ship `unzip` (GitHub's Windows runner image
+  dropped it). With neither, the script fails with a clear message.
 - The old `rtk.exe` is renamed to `.old` before the new one is copied, because a
   running exe cannot be overwritten on Windows; on a copy failure it is restored.
 
-Overrides for tests: `TW_RTK_INSTALL_URL`, `TW_RTK_RELEASE_URL`.
+Overrides for tests: `TW_RTK_INSTALL_URL`, `TW_RTK_RELEASE_URL`, and
+`TW_RTK_UNZIP` (the unzip command name; pointing it at a missing binary forces
+the `tar.exe` path).
 
 See also: [install and uninstall](install-and-uninstall.md).

@@ -5,7 +5,7 @@ description: How tokenwar runs on Windows through Git Bash — OS detection, pat
 tags: [windows, git-bash, msys2, osdetect, install, powershell]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 sources:
   - id: openwiki-source-5745bdc3f982182a15424be8
     resource: repo://docs/windows.md
@@ -17,13 +17,17 @@ sources:
     resource: repo://scripts/lib/osdetect.sh
   - id: openwiki-source-d1cc8f4e3d97c7f80cc54992
     resource: repo://scripts/pxpipe-desktop.sh
+  - id: openwiki-source-e723d58fa32bab22d135b3e5
+    resource: repo://scripts/rtk-update.sh
   - id: openwiki-source-5ebaf224a069bbffdbe49021
     resource: repo://tests/providers.bats
   - id: openwiki-source-c6ad78c4f811fe2c4e420c25
     resource: repo://tests/pxpipe-desktop.bats
+  - id: openwiki-source-fa11633e38cde66c15508bcc
+    resource: repo://tests/rtk-update.bats
   - id: openwiki-source-d14d4a301c3889866a5cef90
     resource: repo://tests/windows.bats
-generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
+generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
 ---
 
 # Windows support
@@ -108,6 +112,10 @@ a path to report.
   `x86_64-pc-windows-msvc` zip. It checks the archive against the release's
   sha256 digest before replacing `rtk.exe` in `~/.local/bin`. A release without
   a digest, or with a mismatched one, is refused.
+  It extracts the zip with `unzip` when present; Git for Windows does not
+  always ship it (GitHub's Windows runner image dropped it), so it falls back
+  to Windows' own `System32\tar.exe` (bsdtar, Windows 10 1803+), which reads
+  zip archives. The path-traversal check runs on either listing.
 - **pxpipe**: the terminal and the Claude desktop app are routed differently.
   See [pxpipe integration](../integrations/pxpipe.md).
 - **Telemetry**: Codex, opencode and Copilot store their token usage in SQLite.

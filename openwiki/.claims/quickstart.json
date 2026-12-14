@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7c0a76375b40e11b3022b469d4ea69b1a62f03640f619293fff3cf5d1355db5d",
+  "pageVersion": "sha256:0577f1842df597e9bc25ea08906117c9dd2d7f9e0dbf8373f7a8202d7c373e55",
   "claims": [
     {
       "id": "claim_712cb592e3ad44d3b71a10b6e38e8e11",
@@ -27,8 +27,8 @@
       "statement": "The quick start installs with install.sh --all, reloads the shell, then runs tokenwar status, check and gain; on Windows it uses install.ps1 -All with Git for Windows as the engine.",
       "evidence": [
         {
-          "resource": "repo://README.md#L29-L60",
-          "version": "repo-lines-v1:sha256:da58f143fac8eb833faf720bc8b56fbacdbe4ca83edac97ada309af715efbc32:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1M2ZiMjQ5MTZhYTk5ZDZkNTdiMTI2NzM1ZDVjZDNlNGJkOWVlNmQwNGU3YTFhYzViYTE5MjNhNGQxMTJhMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNmIwYWQxNWVmYjdiMDJjZWU4NWYzMjViYTk0MzRhZDY0MGM3NDBlMzliOTIzNjk1MGQ5ZGNlODQ4ZjhiYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMjBiM2E1ZTliMGU0YTM2MzBmNTQyZjAwN2Y2NGFiNGE1OTNlMjg2OWExYTg5NmUyMTRhNWQ5Y2Y4Y2ZlMzEifQ"
+          "resource": "repo://README.md#L29-L66",
+          "version": "repo-lines-v1:sha256:de3afe3b97f76dfb2f7ddc1ece55a5d2f4fe7a0349403ab21ae65f36117cbae1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1M2ZiMjQ5MTZhYTk5ZDZkNTdiMTI2NzM1ZDVjZDNlNGJkOWVlNmQwNGU3YTFhYzViYTE5MjNhNGQxMTJhMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYjE5OWZhZTM4MzFiNTdiOWE2MTZkMjk2YjViOGUyZTVhODg0ZjVkZTc3MTRkNDZiMjE1ZWQ4ODBkOWI0ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNmIwYWQxNWVmYjdiMDJjZWU4NWYzMjViYTk0MzRhZDY0MGM3NDBlMzliOTIzNjk1MGQ5ZGNlODQ4ZjhiYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMmRiM2IwZTc1N2UzMTVjYzMzODcyYTY0MjRhNzFkNmNlOWQ4OGU3ZThjZDkzODA1OTk2MzM5ZGNiM2VjM2MifQ"
         }
       ]
     },
@@ -37,7 +37,7 @@
       "statement": "A bare install only wires the statusline and shell functions and installs none of the managed tools.",
       "evidence": [
         {
-          "resource": "repo://docs/installation.md#L56-L66",
+          "resource": "repo://docs/installation.md#L61-L71",
           "version": "repo-lines-v1:sha256:35e4e79a65bc8cb6cb6d28fe3db66827d3bd5bad43a6435bb24845b91d80dd8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMjhkMjY2NWU1N2FkZjU0ODg0ZTU4NmFiZTU3MzFkMjRmZWEzMGRhNzNiODYwY2NlNzg2ODQ2ZDVlMzQ0NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOTRjZGQyY2JkZmM5YWUyNjg3OThjNjA2YzdkOGFkZDhjNDI4YTkzZGMwNTJlYmZiZDE5MTdhMGEyZjBjMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNzM1ZGRmMzI0NTRiZTViNWUzMzMwYmJkZDgzZTgxMDdiZTU5MDBhYWI0ZWMwNzkyYzE2OTczOTU0YjhhZDMifQ"
         }
       ]
@@ -61,10 +61,24 @@
           "version": "repo-lines-v1:sha256:061659ab5c5edf9e0b83f15d18be5b7a1074fd9fc774c0baddff6159ddb9170f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTI4ODUxZTdmMDk2NTgyZTc4YTcwOTQ0MWEwYzUzZTJlYWIwMDhiNDE1ZTBmZDJjOGRjNmNiNDcyN2Q3ODIxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRjNDMzYmM3ODNmMmUzYWJjYmI0NzI3NWUwZGFmN2U0ZTcyY2ZhNzk4ZjgwZDAyMjJhMzlkMzc1NTg1NTlkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGU0YTczYWEyZTU3YzUxOWQyMjBhN2UwZmI3ODc4YjJhZDExNDA5OTIwNDU2MDE3ZWQyYTgwOGJjNzFkZWNkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDUxM2RhNTRjYmZmNjc2NTZkMmE2ZWVhMTAzYTg2MTEyYWYyN2FlYzZlYWM0NmYzMmVjNTRmNjIwYjJmNTAzNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_cdac6c1b3e404034b796dd2967e0a727",
+      "statement": "--all requires bash, curl, git, Node.js 22+, a user-writable npm prefix, pipx or uv for Graphify and the claude CLI for the plugins; the installer lists requested tools that failed and exits non-zero.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L41-L50",
+          "version": "repo-lines-v1:sha256:2470191c8e012a6cd2d3edf79f7d6a420450956d71cfe535db4b4c851cf8e18f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3OGU3NDY0ODY4MjE3NzA3ZDYwNWJkNWRhOTAxZWY4ODJhYjRjNzMxNTQwYTU5NmU3Nzc3ZGUyYzUxNmYwZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZmZjYmI3N2Y5MWVjZjA4ODk5YTc1YzBkNzkyYWZmNzZjNmViOWEwM2I4OGM2ZjA5YmE0YWYzYTY1ZTViYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NDgwMzgzYmM5YjdmOTkzODI3NTIzYmIzNTA5ZGZjODQwOGJjYmEyNjFjMjE0NGUzZGJhMGZhY2RjYzY3ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmOTJiMjFmNDYxYWY1YjU2NTQzZWU3Yzk4Njk1ZTNmYjZiOWY5YjdmMWU5MTBiYjA3M2U3NjFkNzQyZGQ5ODQifQ"
+        },
+        {
+          "resource": "repo://install.sh#L737-L745",
+          "version": "repo-lines-v1:sha256:48b6093080dcee9c573cf9a525af030e8c8f35c574d42cdc2956d17f460a465d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAwOTQ5ODM2N2JkY2Q1NTc2ZDQ2YTQ3OWE5MzI5NDNjNWQyMzNjNjQ1NjFjMzQ0MTI2NGI3ODVkY2Q1MWJkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThmYjY0YThiMmRiY2ZiODlkMzMxMGI0N2Q0YTQzN2E0ZmU4MTBlZDBlZGRlNjY4NDJjOTE0MDVhMzFhNmI3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.7.0",
-    "at": "2026-10-05T04:01:37.525Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:58c8aa674e36b122b86ec710ccccdaf00a0036c062c0cc12eb0e16124e9506d8",
+  "pageVersion": "sha256:d66bb36ddad5700ed2b6250d593c08e521f10b08c9ef3584bb8d2c06433e59cc",
   "claims": [
     {
       "id": "claim_901eb9ab4be5440fab127d7382313e94",
@@ -27,12 +27,12 @@
       "statement": "install.sh --with-openwiki installs openwiki@latest and never initializes a repository, because initialization writes generated docs and invokes an LLM.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L578-L597",
-          "version": "repo-lines-v1:sha256:9ebdaad409c510b1cfed4c1aedc69b0882803bcadab1f8c4a43ee114cee19615:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNjQ4ZWQ1MzVhMzBiM2Y5ZWJhMTYzZjMyNjM1ZGYzMzMzOTIwMTJkOWJmZTY3YjM0NGIxM2U1OTFiNDNhY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMGUwNjU3MTEzZDYyYTk4OGNhYzNiZDEzMzI4NDdkYWUzY2M4ZjQ2OGI0M2JiMWJmMDM2NTBkZWRjYjZhY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NWJkYWQ5ZThiNTIzNjZiYzEyNWU0MTRkZDE5MDEwYzU0OGIyZWI0YzVkOGNlMWI3YjkyOTI5ZDI4NDE3MGMifQ"
-        },
-        {
           "resource": "repo://install.sh#L103-L104",
           "version": "repo-lines-v1:sha256:ccbc7621adb805f0b928404affba27396c46a3904016b0856b3ee915c7f698a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODlmMDU4ZjMyNmE0MDY3NjUyOGQzYWJmNjBlNTdmNWI5MzIxOTA5ZTg1NGRiYmY2NDk5Nzc1M2Y0NTVjZGNiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU3ZTgzZmY0YmY2OWM3YTBiYThkZjgwNmY2MTJjYWM3NjdjYzY0NjMxZDQwOTc3YmExNGIxMTA0ZjYxMGEyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhjOTFmODRkNjg2NTFlZTRiYzY2NjA1NDdkODg5MmJhOWE0MWZhNmIxM2Y4YjhhODIwMTNmNzk4ZWIyZTgyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGZkZDExYzYwMzliNmI2NGM4ZGY2ZGU1MzVjY2JhMmM5ZGJhOGUzYTIyNzJhMWQwMzJiZWE4NWMyOTFiMjhmNSJ9"
+        },
+        {
+          "resource": "repo://install.sh#L626-L646",
+          "version": "repo-lines-v1:sha256:891677e82c15dda4c1e56b6fcf5d5cdb4dd6d19356aaa4e13387a731ae27c956:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNjQ4ZWQ1MzVhMzBiM2Y5ZWJhMTYzZjMyNjM1ZGYzMzMzOTIwMTJkOWJmZTY3YjM0NGIxM2U1OTFiNDNhY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0OGZmYTdlNDU4NDE0NzhmZDg1YTdmMjNiYmFlOTA0MWQwMjVkMmQ1MjY0NDhkMjRiNDgwNDA3NmRmODExNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZmM0OGRlNmM5N2U5NjNlZGU1ZGM1N2Q2ZTZlZDMyNDMzMzM1NWJjNjU5N2M2NmU0MGY5OTMzMmVlMDhlM2MifQ"
         }
       ]
     },
@@ -119,6 +119,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T21:45:17.042Z"
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }

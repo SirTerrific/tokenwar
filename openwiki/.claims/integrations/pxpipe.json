@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9bff3e10cacc67cc1b1276e6ac2ef8358002f49473765daa0653167baa38f511",
+  "pageVersion": "sha256:6c7dce31d191b03edf0f17815a06c60e8d4c51e7ca8a1afc8383151ae5361257",
   "claims": [
     {
       "id": "claim_06a3c33011f04d8bb706ec197e2e5015",
-      "statement": "pxpipe-claude.sh execs plain claude for commands that never call the model (version, help, update, doctor, config, mcp, plugin, install, setup-token, migrate-installer).",
+      "statement": "pxpipe-claude.sh execs plain claude for commands that never call the model (version, help, update, doctor, config, mcp, plugin, install, setup-token, migrate-installer, auth).",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-claude.sh#L26-L30",
-          "version": "repo-lines-v1:sha256:29e53f2f6ef566950efe366e8390520499c121346a47140d33c1c1bdc5ba0540:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGIxMjY0YWI0MDYzMWQ5MjdlMjlmYmNkODQ5YTRmOGI0ODcyYjJiNDc2ZDk5MTE0YmZkYzBkN2E5NzM1NmYyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI2OGY3ODRiN2M3ODZjNzcwZjA2ZTE5OThmYTc1Y2M5YzJiMzZmZDFmYjZhYzYyYzUyMWVjNDNjOTkzMmJiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVmMGM2MGQ2Mjc2ZTcxMzBhOWVmYmY2YjMwZDIwYWUwZDc3ZmQzYTc5NGIzZmVmYzViY2ZmYzZhNjRjMDBmNCJ9"
+          "resource": "repo://scripts/pxpipe-claude.sh#L35-L39",
+          "version": "repo-lines-v1:sha256:0bf9ee000c2329ecbecaba72eec60b28526833d21de0192a2215d26001f953ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FlODA4MGVhZDBhMDI2M2Q2MTQ3Mzc5MzhiMzMyNmVkODllNmVlM2JjZTdiZWIzODU2OGY1NDJlYzVlN2I1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzRhMmJlY2ZmOGFmYjM0ZGIyNjBkYWJjOTY5MTVmZmVjZmRlODQ4OTI5NTQxYzYxOTNkZTZkMTY0YzIxZThkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRiYjdlN2ExOTViZmU3NDBlN2IyNTliMjIzZTkwMTlkZGZlMjg2OGNhZWE3ZDkyMmI5Njc2MTEyZjgyYjhhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ5NWJlOGQ5ODYxMWM4NGM1ODU2NDJkN2M3ZTQ5ZTE0ODEyYjM4MzdmYTViZjI3OTY1OThmYTYzMDkyNmYwYSJ9"
+        },
+        {
+          "resource": "repo://tests/pxpipe-claude.bats#L83-L96",
+          "version": "repo-lines-v1:sha256:5e4c2f144e6fbc5f0a0320ae196a9e00efce8a508bb0846fd417826dc3d8385f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNDExYTgwMTQ4Mzc2ZDkyODQ3NjY1NzM5Y2E1N2YzZGQ1MjMxYTRiZDkzMDU4ZGI5MWVkZDI3YzJlMDVhZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmOTgzNzAyNmE1MGE3ZDRlODg3Y2Y4Mzk0NjMxOTQzNzkyOWE5ZmNiNzM1MDZiZjhjNDQxOTUxNjYyZTUxYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NzI1OGRmNDQyODI0ODM2NjAzNTQ1YjVlMDJhODk5M2ZlMmIxMGY1MTk3NzZiOTk4YWI3ZWJlYjVmNjA4MjMifQ"
         }
       ]
     },
@@ -17,7 +21,7 @@
       "statement": "pxpipe-claude.sh runs plain claude when TOKENWAR_PXPIPE=off or pxpipe is not installed.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-claude.sh#L33-L34",
+          "resource": "repo://scripts/pxpipe-claude.sh#L41-L42",
           "version": "repo-lines-v1:sha256:27bc60782328cbd124005e9c2d59362a93d872c846e5d64a03e15c271e5b31db:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAxODY0YjUxOGE5NjM0YzkzN2RiZDExM2Q2ZDQ2ZmNiZDI5NjdhYWU5ODM5MzgxMDJhNmUyMjQwMTkyOTc3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM1MTMyZDJkYWRhZDlkY2MxOWFkMjE0OWJkOTliODYyYTJmZGU4YTBiNGFiMDU5N2VhYTdmN2RjZTg1OTgyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODM5MGUxOGUwMTg3NDM5YWJlMDM5YzQxZjgxM2UwMDQ2OWZjOGM2MDkwYWI5YzNmNWZhNGVjOGI0MGNiZjczNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RhZmVmMDNlNzg0YzMyYWE4ZTkwZmVlMDM1MThiZWZmNGQ4YmZiZDllOTBmOTQ5YzM1MWEyMGQ3ZDNkZTg4YSJ9"
         }
       ]
@@ -27,12 +31,12 @@
       "statement": "When the pxpipe proxy on 127.0.0.1:47821 is down, pxpipe-claude.sh starts it detached logging to ~/.pxpipe/proxy.log, waits up to TW_PXPIPE_WAIT_SECS (default 15), and falls back to plain claude if it never comes up.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-claude.sh#L19-L25",
-          "version": "repo-lines-v1:sha256:8f635dc2457cd769cce186f9ce9b53cf263ef0f3f4f67cda7e1cafb3b03cb424:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmE2YjYyYjViOTI3NzI4YzZmNWFhZTA2ZjFlZWRlMGUxZjdlOWE0YTgwY2E1NzcwYjBlNjJkNmE0NjA1NWRhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5ZWQ4YTQ4YjUzNDdkN2FiZTlkMDY2NzU3OTEzNGFmMzA1ZDJhMTQ4OWFiOWYyYjFjYjE5MDg3MTA4ZWIyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E1OTM5NmRjMThkYzFjNzBiMjVhYjIzNDcwNjM4MDllNjUzMjc5NDc0YzZlZGY4YTUyOTMwNGM4MzRjOTE0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM3OTYyMGNiNTg0NDUxZjcxZjQzYjhjZWVmOGM5ZWEwZmUzZTJkMmRkMzJmZjVmNWViZjBmODY1MjE1MGY4MSJ9"
+          "resource": "repo://scripts/pxpipe-claude.sh#L23-L31",
+          "version": "repo-lines-v1:sha256:bdfa5927d4fd37cfe3f16fac8dc0823f0fee0550ed76413fb9feb24f46ccd8d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjYzMGYzM2MzYjdiMDEwOTJhMjYyMTI4OGRhZDY5NjNjNjgwMGYzYTI5MGJiNTU1OTdmMmZjMzJlODZkOTBkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM0ZGVkMWE4NTMyNGJlZmI1MzhhODY3NDk0ZDM5NmFjM2IxOTcyNDAyNmNkZjgxYTlhOTE2MThkMDBlZWU4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmQwZWE2YzExYjRhZGJjYTRhN2YzZTA3MzBlZTRmNGI0ODBjMmFiNGQ4ZDU3ZTQ4ZjlmZThjZThlOTEzMTRkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRiYjdlN2ExOTViZmU3NDBlN2IyNTliMjIzZTkwMTlkZGZlMjg2OGNhZWE3ZDkyMmI5Njc2MTEyZjgyYjhhOSJ9"
         },
         {
-          "resource": "repo://scripts/pxpipe-claude.sh#L37-L48",
-          "version": "repo-lines-v1:sha256:8249881cdc4045b6d0b5b7a1426ad5d8a126b66ebf3d08167e59c83ae629a41e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTAwZjM4Y2Q1ZGEzYzA3MDU0Njc4NDlhNzljYjZiMTM5OWY2ZTgwMzVkOGQzMzgzMTYyZjUwMmU1OWJiYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNDgxYzY2Njg0YTc0NTI2NDZhZTQ5ZDc5NGZiMGI4OTExNDg4MzkyMjE1ZGNkNDVmZmNiZjcyYzhkNGFiZDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMmU1OGYxZWE1Yjk3OWI5ODNmNWYwMDE0ZThhNGM3NmM1ODVlY2E5OGM4OTVlMTYwMTA1MTVlMDU4YjU1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNGIyNjE1NTkxMjE1ZTQ4ZTM1MzM1YWQ1NTA4ZTg2MzdiYmU2NGI5OWU0MmExZjc3MTExNTAzODUzMjIzZGMifQ"
+          "resource": "repo://scripts/pxpipe-claude.sh#L45-L58",
+          "version": "repo-lines-v1:sha256:0e2e9760fd214fb15c9be9e5a25e0eaf00703b751db80c44ac4272029dd5f62e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTAwZjM4Y2Q1ZGEzYzA3MDU0Njc4NDlhNzljYjZiMTM5OWY2ZTgwMzVkOGQzMzgzMTYyZjUwMmU1OWJiYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMmU1OGYxZWE1Yjk3OWI5ODNmNWYwMDE0ZThhNGM3NmM1ODVlY2E5OGM4OTVlMTYwMTA1MTVlMDU4YjU1OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNzc1MGJjZGYyYjk0NWJjNTRjMGVmODY3NmFiMTU4YTJiMTA3MjQ1MmU5MTA0MjdjMWQxNWZjNDZiYjA4OWIifQ"
         }
       ]
     },
@@ -41,7 +45,7 @@
       "statement": "pxpipe-claude.sh finally execs pxpipe warp -- claude with the original arguments.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-claude.sh#L52-L52",
+          "resource": "repo://scripts/pxpipe-claude.sh#L61-L61",
           "version": "repo-lines-v1:sha256:220b36ee7e93f3f646b6e53ba49fb44c02f70ab80f41fe4200e75dc1dc13e684:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIwYjM2ZWU3ZTkzZjNmNjQ2YjZlNTNiYTQ5ZmI0NGMwMmY3MGFiODBmNDFmZTQyMDBlNzVkYzFkYzEzZTY4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIwYjM2ZWU3ZTkzZjNmNjQ2YjZlNTNiYTQ5ZmI0NGMwMmY3MGFiODBmNDFmZTQyMDBlNzVkYzFkYzEzZTY4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE0YjI2MTU1OTEyMTVlNDhlMzUzMzVhZDU1MDhlODYzN2JiZTY0Yjk5ZTQyYTFmNzcxMTE1MDM4NTMyMjNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -90,15 +94,15 @@
     },
     {
       "id": "claim_4a945e44c4ec492589adc7c8728ec89d",
-      "statement": "tokenwar pxpipe desktop on starts the proxy, and only if it came up adds a Startup-folder shortcut and writes HTTPS_PROXY, NO_PROXY and NODE_EXTRA_CA_CERTS into settings.json, backing it up to settings.json.tokenwar-pxpipe.bak and saving the user's previous values for those keys once to settings.json.tokenwar-pxpipe.prev; if settings.json is not valid JSON the write fails and the file is left untouched.",
+      "statement": "tokenwar pxpipe desktop on starts the proxy, and only if it came up adds a Startup-folder shortcut and writes HTTPS_PROXY, NO_PROXY and NODE_EXTRA_CA_CERTS into settings.json, backing it up to settings.json.tokenwar-pxpipe.bak and saving the user's previous values for its keys once to settings.json.tokenwar-pxpipe.prev; if settings.json is not valid JSON the write fails and the file is left untouched.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh#L64-L104",
-          "version": "repo-lines-v1:sha256:198a758458dac18460aeff1343d5946f108b8a77eb95f69e12f6a234e9f3839b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTQ5NzM1YWE0NWIzZDMyOWE0ZWEwZDM3ZDRjNzI3ODBhMWU0NTNmMzUwZDMwMGNiZjQ1MDYyNzcyOTBjZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMDJlZDBjOTU4YWE4NGViNjY2MzEyMTMzMDViYzE3MTllMzBmNGFhNGEyZWZiNDI4OTE1ZGUzZjVlYzQyNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZDk5YzdhYzMzZjc5NTIyMDVlZGU4ZDFmYmU2NmY0ZjI0OTMyNTJjNDhjY2I1MGIzOGNlMmJlZmM0ZTEwZWQifQ"
+          "resource": "repo://scripts/pxpipe-desktop.sh#L60-L105",
+          "version": "repo-lines-v1:sha256:f7f8cd74d77b7035d07097a493acf7b6a3924fdaa928f9578a64feced81f24ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTUwZTY1MjMwZjMwMjljZWEyNWNlNDJkYWZhNGMzM2E3YzRlMzQ4ZmZmZjFkMzdlMDAxYzNhZDE1ZWFlY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZWI2ZWQ2ZmI2YWUxYTZjY2Q1YWE0N2RkNDE0ODQ5ODA1ZTM1ZGY1Nzg1NThmOWMzN2FjOWU4MGIwODIyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MzViMzU0ZTNlMzQxNmQ2MTFlYWE2NzY5OWQ2OWNhMzYwYTZmZWVkM2NjNDZlYjg3NDkzNDdjMjFhZTQ3NzQifQ"
         },
         {
           "resource": "repo://tests/pxpipe-desktop.bats",
-          "version": "repo-file-v1:sha256:ce39fae43abbfd3c106375fb7fd064e7e9a4cb0b3af623ef5f67b8536c0ccfff"
+          "version": "repo-file-v1:sha256:c36121ab70dcadb2534dda0dca315987619448cb447bb75d2dd60be9158550ff"
         }
       ]
     },
@@ -111,7 +115,7 @@
           "version": "repo-lines-v1:sha256:c409843e469416d7cb3c448a3b2a4c48fedf04c330521ff619acb3d47351b2df:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjOGFkZmUzMWRhZGMyZDczNWY5YjcxMzEzZTcwZTIzN2FhYmQyMmNkY2NhNmQ5Y2JjZDljZWZhMjAwZjUzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTc2MTc4NzdiNTc1OGRkZGE1MTE2ZDhhNmE1MDVlMGE2OTg3ZTczYzNhOWQwOWRmMjJhYmRmODUyZTEzMTY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMThiNDg2ZjgzMWM5MWUxZTAzY2RjMjljZGI0YzZiZTZiMDA5ZDlhMzM1M2E2ZjE5ZmM0NzI3ZDJiOWE5YzA1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjNjZTljZjU1ZGI2OTU5MTM5ODdmNjA2ZDc3NGExOTAzYTkzZmI0ZjgyZjI3MWMwMGMxZjQ5YjBjYmE1MTg3YyJ9"
         },
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh#L110-L134",
+          "resource": "repo://scripts/pxpipe-desktop.sh#L113-L137",
           "version": "repo-lines-v1:sha256:80deb5f171c23d1e3c142a3bd446dc1fa7be402fe279f6d91494ec0cf2357112:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZWMxY2EzMTAzNjcxMDJiMjJlYzhhM2M4NmM4MzEwYTE4YTZhMWZhMWQzZTkxMGE4MDhmNWNhMmM1OTg0YjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ODVlOWFjODNiY2QzNzgwZTI0MTdiOTUwMTMzNDZkNzI5ZTAwZWJlNTFlY2M1NGVmYTAwMDYyNGRjMzk2MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZTEyOGI0MjVhMGMzOGNiZGQ4YzNmNTZiYjM1ZDMyY2Q0M2UyOGFhMjc4ODZiMmI0ZjM0NTY0OTY3NTQzMDAifQ"
         }
       ]
@@ -121,16 +125,16 @@
       "statement": "tokenwar pxpipe desktop off removes only the keys it owns, leaves a foreign HTTPS_PROXY alone, restores the saved previous values, and removes the Startup shortcut; uninstall.sh runs it before deleting the install directory.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh#L64-L104",
-          "version": "repo-lines-v1:sha256:198a758458dac18460aeff1343d5946f108b8a77eb95f69e12f6a234e9f3839b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTQ5NzM1YWE0NWIzZDMyOWE0ZWEwZDM3ZDRjNzI3ODBhMWU0NTNmMzUwZDMwMGNiZjQ1MDYyNzcyOTBjZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMDJlZDBjOTU4YWE4NGViNjY2MzEyMTMzMDViYzE3MTllMzBmNGFhNGEyZWZiNDI4OTE1ZGUzZjVlYzQyNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZDk5YzdhYzMzZjc5NTIyMDVlZGU4ZDFmYmU2NmY0ZjI0OTMyNTJjNDhjY2I1MGIzOGNlMmJlZmM0ZTEwZWQifQ"
+          "resource": "repo://scripts/pxpipe-desktop.sh#L60-L105",
+          "version": "repo-lines-v1:sha256:f7f8cd74d77b7035d07097a493acf7b6a3924fdaa928f9578a64feced81f24ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTUwZTY1MjMwZjMwMjljZWEyNWNlNDJkYWZhNGMzM2E3YzRlMzQ4ZmZmZjFkMzdlMDAxYzNhZDE1ZWFlY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiZWI2ZWQ2ZmI2YWUxYTZjY2Q1YWE0N2RkNDE0ODQ5ODA1ZTM1ZGY1Nzg1NThmOWMzN2FjOWU4MGIwODIyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5MzViMzU0ZTNlMzQxNmQ2MTFlYWE2NzY5OWQ2OWNhMzYwYTZmZWVkM2NjNDZlYjg3NDkzNDdjMjFhZTQ3NzQifQ"
         },
         {
           "resource": "repo://tests/pxpipe-desktop.bats",
-          "version": "repo-file-v1:sha256:ce39fae43abbfd3c106375fb7fd064e7e9a4cb0b3af623ef5f67b8536c0ccfff"
+          "version": "repo-file-v1:sha256:c36121ab70dcadb2534dda0dca315987619448cb447bb75d2dd60be9158550ff"
         },
         {
-          "resource": "repo://uninstall.sh",
-          "version": "repo-file-v1:sha256:f9231f6fd53b48b198dcecb664c7eb788f01e2e456e5883ebeccd258452b6af7"
+          "resource": "repo://uninstall.sh#L125-L127",
+          "version": "repo-lines-v1:sha256:b02b936685e02941acc5ef0811501d3de79b9b73fd238462dee45a4efca3037e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFkYzZiMWU5M2NhZTgwY2Q4MjYzNmIwZmM4OTVjYjE5YzI3NWJkNWZjNWY1MjE4YjRhODY4M2VlNjExMmIyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDM5YWQ0NWY1NTc0ZmQ3ODAxOTIzZjVlYWNiOTBmNjQ0MzZhZmQ1MTVmNmYxYmI0NWQ2NWNjNjk3MjVmOWE1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTM2MmNmYzFkZjhkNTkxZGI5MzEwNTJhZTBmN2VmM2Y3ZTNmMjU4ODFiYjQwNTI1ODQ1MDA3NzIwYjFiMzgwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY0YzllOTA1NmQ0OWY0ODZmYjcyNTBkNTQxYmM4Yjg0YzI4ZWI4ZjA3YWNlMWFiY2I2OGQwNmUxZDEwM2FlNiJ9"
         }
       ]
     },
@@ -139,11 +143,11 @@
       "statement": "tokenwar pxpipe desktop status reports settings wiring, desktop proxy, pxpipe proxy and autostart, and flags settings wired to a proxy that is down.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh#L272-L286",
+          "resource": "repo://scripts/pxpipe-desktop.sh#L295-L309",
           "version": "repo-lines-v1:sha256:f5d37f107b04a6d04c49b2c6ba78d6d14a4c428d91b7baa4a75247368ab362a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViYmFjMTQxMjVhOGUwNWRiMjFhODkxN2IwZTFlMGZlMzRhNzMwZTVmOGQ1NzNmZTk5MzE2MmNmZjliNTNiZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4YmUxZjA0NjMyOWYxMDczYzA0NzU1MzgzZjMzMjdkNzhlYWU5MWE5NDQzNDVhZDI4ZDI5Yjg1YmM5YmU3MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYmViN2Q3ZTZlZDNiZTdmYmNkYThiZGQ0YjIwNWNmMWFiNjJmYTFiN2FjNDI1M2I0ZGJjM2ExYzZhNmZlZjkifQ"
         },
         {
-          "resource": "repo://tests/pxpipe-desktop.bats#L143-L151",
+          "resource": "repo://tests/pxpipe-desktop.bats#L161-L169",
           "version": "repo-lines-v1:sha256:765b8bb4dae8d3ebf1ad83ce97a25a5142e955d37a8929f82755baf5a3509587:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY4N2NlMTZmMWIxZTEyYTRlN2Q3Y2E0MmQ5ZmI3MWU4ZmNkMWI4MjM3ODZmOTcwYzAzN2JiNzRmOWJmYWM1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ5MWFmZjgzYWNjODUwNGQ4YzE2YzY1ZjA2NzA4ZmRjZjkwZTRkNDMxZGU4NWFiYjU3ZmIzZWEzZGNjZDMzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU0NTZjZjEzODU5NDQ3ZGM3MTljYWJjMzk2OTgxOTk3MGYyZWU5ZmM3OWFlZDkyNDY2NDRmNGMzNDBmOWM5MCJ9"
         }
       ]
@@ -163,32 +167,82 @@
       "statement": "tokenwar pxpipe desktop on also creates a per-user scheduled task tokenwar-pxpipe-watchdog (no admin, every 5 minutes) that restarts the watchdog; off removes it and status reports it.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh",
-          "version": "repo-file-v1:sha256:ea287079851447a50d9eeea3c02aaf35e3d1d9f590a8166ad52b24c5233b1948"
+          "resource": "repo://scripts/pxpipe-desktop.sh#L139-L150",
+          "version": "repo-lines-v1:sha256:b5386671b1f75662563bacd43f0e05714c9abb32ab032abed18f27db6f2bf03a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2RkODUwMjI2NWRjNzIzOGQxM2NjZTEwZDcxN2MwNjhmZjNiNGE0NDRiYmI1ZmRiMTMyYTBlZjA5ZmJmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkODhmYTJlOGQ1ZWZhYTY3MzY1Y2MyODJkZGVlMWZlOGYyZGZmNGM2MGJiMzE3MDNhODI5Y2IxMmFjYTliZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NmQ4YWI4OGI4MDZjNTQ5YWMxMjllZTA1M2I4NTYzYWQ3YTQzZDY4OTIxOTFkM2I3NWY4MWRhOGFmNGVjNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5Mzg2ZjVlYmNjMjIwNTNhOGIyNjkzOTcwMmM1NzJhOGU1ZWNkYWQ5MmM1ZjEzYjVlOTczNjhiNmFmNWQ3N2IifQ"
+        },
+        {
+          "resource": "repo://scripts/pxpipe-desktop.sh#L265-L305",
+          "version": "repo-lines-v1:sha256:7c4387612287d56463144d2dd94a1cc8a803594886219b388a975e01ad6b52c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlMTAwMGNkNjExOTM4ZjVjNTkzNDBhODRjYmUwZGRkODA2OTJkMDE2ZGQwOTc2NWQ0MDlhNmNkNDNhYjkwYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YjJjZjNlMDY1YjM4ZGI0ZmQ5ZjJiYTM2ZmE5MDk2YjA3YTQ4Zjc0M2ZhMDE1YzA1MmUyNGNkMDZiMGMyMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2Mjk4ZmJlYjBjZjE0MDI4ZTdiNjRjNDRkYTA1ZTg3YjE2OTA5ZjdlYTAyMGIzYzc5ZWNlOWM2NDBhYWUyNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YzBjOTg0ZGQzNDAzMzE3NDhmOGJiNGE1ZTQzMGE4NWI4ODcxMzJiY2JlNjdlNjNhZWY2YWU5YmNmNmYxYzQifQ"
         },
         {
           "resource": "repo://tests/pxpipe-desktop.bats",
-          "version": "repo-file-v1:sha256:ce39fae43abbfd3c106375fb7fd064e7e9a4cb0b3af623ef5f67b8536c0ccfff"
+          "version": "repo-file-v1:sha256:c36121ab70dcadb2534dda0dca315987619448cb447bb75d2dd60be9158550ff"
         }
       ]
     },
     {
       "id": "claim_cc648e9de06b42b1be96bfde487d0c09",
-      "statement": "pxpipe-desktop.sh run is a watchdog that never stops on its own: it waits while another proxy holds the port, takes over if it dies, allows one watchdog at a time (~/.pxpipe/watchdog.pid) and logs every proxy exit.",
+      "statement": "pxpipe-desktop.sh run is a watchdog that never stops on its own: it waits while another proxy holds the port, takes over if it dies, allows one watchdog at a time (~/.pxpipe/watchdog.pid, gated by an exclusive create of watchdog.pid.lock) and logs every proxy exit.",
       "evidence": [
         {
           "resource": "repo://scripts/pxpipe-desktop.mjs",
           "version": "repo-file-v1:sha256:7cf15e6919f891a702658beb16bb0f49aaf8920b4924f637272ad48f9f2e6100"
         },
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh",
-          "version": "repo-file-v1:sha256:ea287079851447a50d9eeea3c02aaf35e3d1d9f590a8166ad52b24c5233b1948"
+          "resource": "repo://scripts/pxpipe-desktop.sh#L198-L240",
+          "version": "repo-lines-v1:sha256:364d429337db8e1f027fbbb06e4f60375b3b63d5b09fff0123a069e3e971b2e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViZThhZTE0OGJhNWIyOTljODA4NDFjODVmOTAzMGMzMjIxYzI3NWZmZjIyMTFjNzhmMDJlZTZiYzIzZGY4YTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3YTllOWYwZDQ3MTI5NWU5Y2U5MjYwMjM5ZTYxMTk2MDE5NzRmOTZiNTMwZWEwZjIxN2UyNzhmMjVhZmNiNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNDYzZGU1OGNjNmE2YTdhMTc4NjdiOWM2YTYxMWQzNGE4NTU3YzNmYjRkY2QzODM0ZjlkNjRhYzE0OGQ4NDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1YTM5YWQwNmI0MzM1Mzk4YTllOWE0MzY3NGM1YzhlODRlMTcxMzhiZGI0ZjhmZGExZDhiYWVlOWRhMjE2ODUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_349fd023e98343c3a84f3fa70f30649a",
+      "statement": "pxpipe-claude.sh exports TW_PXPIPE_WARPED=1 before pxpipe warp, and a child that inherits it execs the real claude directly, which stops the warp-in-warp loop caused by warp's bash -ic fallback on Windows.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pxpipe-claude.sh#L13-L17",
+          "version": "repo-lines-v1:sha256:113a66afaf749585a175904f2503c2276f21c2d82463337b90152a51bb6f0cbe:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDliNzc1MTI3MDY0Nzc4ZTU0ZmIzZjA3ZmRjMjRhOGY5ODIxZmY0YzczYTQ2ZmExM2ExYTQ2MDk5OTY4NDE1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTllNTBmY2FkZjE4ZGIzNWVjNjYyY2Y4OWQ4NWE3MWQyYjAyNzkwNWM5ODE3YTA1MThjYmZlZDg5MzJhZGM3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzY0YWEzYTdmOTllZjk0OTg0OTFkNGY5MzRiOTdjYTJkMWIwZjc0OThiZDVkYTViOTNiMDgyZDM3MDA1MWQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWI1ZjY5MjM0M2MwMTUwODkwMzcwYjI1OTAzMzhmZjA3NzRjZDRhNmJlMmUwMWM5NmJmMGI0OGYxOTM0ZmM5MCJ9"
+        },
+        {
+          "resource": "repo://scripts/pxpipe-claude.sh#L33-L33",
+          "version": "repo-lines-v1:sha256:e215bfded24b3201ad9c37a2ad10c5a4b5e81a10641e1112170c39dc34c4c8fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIxNWJmZGVkMjRiMzIwMWFkOWMzN2EyYWQxMGM1YTRiNWU4MWExMDY0MWUxMTEyMTcwYzM5ZGMzNGM0YzhmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTIxNWJmZGVkMjRiMzIwMWFkOWMzN2EyYWQxMGM1YTRiNWU4MWExMDY0MWUxMTEyMTcwYzM5ZGMzNGM0YzhmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDI2NDYwZTM2ZDE1ZTc1MTBmYzM5ZWVjZGNjZjkxOGExYTdiNjc2NDA4YmFkYjI4ZTQ3ZjBjODBkODQzMDlmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM3OTYyMGNiNTg0NDUxZjcxZjQzYjhjZWVmOGM5ZWEwZmUzZTJkMmRkMzJmZjVmNWViZjBmODY1MjE1MGY4MSJ9"
+        },
+        {
+          "resource": "repo://scripts/pxpipe-claude.sh#L60-L61",
+          "version": "repo-lines-v1:sha256:ea8c65453ee5cd892ac62f3a45aa09f9fe950f20e926a42e48b01d7672864584:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE1YmE2ZWY3OTg1M2IyMjZlMTYzZjdiMzNlY2VkZTQxNGYyYzU3ZGVlZmU2YTBjYzdiN2RhMzQ0NjUyZjJiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIwYjM2ZWU3ZTkzZjNmNjQ2YjZlNTNiYTQ5ZmI0NGMwMmY3MGFiODBmNDFmZTQyMDBlNzVkYzFkYzEzZTY4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTE0YjI2MTU1OTEyMTVlNDhlMzUzMzVhZDU1MDhlODYzN2JiZTY0Yjk5ZTQyYTFmNzcxMTE1MDM4NTMyMjNkYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/pxpipe-claude.bats#L97-L113",
+          "version": "repo-lines-v1:sha256:fcc2500e245bad6c224e71bda94c0f0cf9aad8f61e9e54a5b31c11c65ae6fc38:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NDAyYWZkZGI5ZWI4ZjFjOTE4MDIzNjRmOTVkZjczYzYxMTJjZmJmOWIzNTQ1YzZjMzE4N2VhYzRjYzE1NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmOTgzNzAyNmE1MGE3ZDRlODg3Y2Y4Mzk0NjMxOTQzNzkyOWE5ZmNiNzM1MDZiZjhjNDQxOTUxNjYyZTUxYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4037770f51194ac49cddcc77638063ea",
+      "statement": "pxpipe-desktop on also sets CLAUDE_CODE_TETHER_LIVE=0 in settings.json unless the user already set it, and off removes it or restores the user's value.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pxpipe-desktop.sh#L78-L95",
+          "version": "repo-lines-v1:sha256:ce8d13ce905668c9f4ba33199625a7f56f948dd34887adc9b954151c33382c1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzViOTRmNDY4OGRjZDhlODNlNDViODQxNzZmMWI2MTQyNTUwMWI3NGJmMDFjYzU1OTcxZDEwOGEwMTc0ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjMwNjMzNDE3MGE3ZTVjMjBjMDJiMDQxZmEwNzlmYTliNjc2Y2NlZTg5OTY3NmU5ODdiYWNiYjNlZjRiYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiODVjMTE0NjQxMTM1ZTA3YzVhYmUyZDE2NDJjNmEwMmE5ZGU5YmFiYzVjYjkwYjdkYTEwNDEzMDkzZjYzMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Mjg4YTJiMzAyNTk3ZGJmYmU3N2Q5NDE0MTg4MWQ1YjdlNWFmM2ExZDdhMTAxYmQ5NWU2NmZjNjcxYzMyMGUifQ"
+        },
+        {
+          "resource": "repo://tests/pxpipe-desktop.bats#L125-L140",
+          "version": "repo-lines-v1:sha256:e808c13f803e1ff8a2c2c2e16bd1c6a19689a812a1289e929bdef34ddde65ab3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZjUzMTE2MmVkZTRiYzkxYTlmZmQ1NjkwMzZmZGQzYWU2OGI4Yjg2MzJmNWNiMTE1ZjY1ZTM2NWYyODk1ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NDkxMjc3ZmJkMWNlOWVjZGFlM2I0MjRmNzI5MGIxN2YwZDFhNjc2M2M1ZDUzY2E0YzJjNjllMTIwM2FlYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3ZDc5ODBjM2ExZDg4Y2NkZWRiMzc1MzVjZmZkMWU1NjA5MDUzMDk0MjlhYmJjM2M4YjMwN2NmZTE2MjJkNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3OWU5MTdmMWEwMDQ1NGUzN2UxZGFjYWIyNjkzNTVlMmNiMDRmZTNjZTM0Y2VjMjJlMGUwYmY0Y2YyNTc4OTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4843b9b66de648f7872508c8849edce5",
+      "statement": "A stale watchdog lock left as a directory by a pre-0.3.0 build is removed with rm -rf, and a lock that still cannot be taken is logged and makes run exit 1.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/pxpipe-desktop.sh#L208-L222",
+          "version": "repo-lines-v1:sha256:7a5a67ae7ad75beb7715a57e73cd030cd562693e3bfa5566b107e4d1e38a5b09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkM2FlNTEyNGQxNWY4MTU4ZjkyYjQyOWYzMWUwNGIzN2ZjMGNiZTg1YThiOTA5YzFiMGY2ZmE0OWFkZTY5MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwODFjNDEwZTc2YTY2Y2ZkNjMyNDI5MTI5YjAyOGRiOTQwYzg1ZjVmOGU4NWYyMDhkOTU2ZTIzMWI0YzBmOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiMzg3MDBhMjYyZTM1YWE0OWI4NTAzYjhkYzMwODQ3N2MxYmRhMTNhZDU0NjFhY2EyOWNkNjNjOGUzMTFkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNmI0NDI3MWY3MTQ1YzQ5ZjRmNjUxOGI0NzMyYTI2YjFmMzhiNmJhYmNlNDVkZDY2NzMxYTFlMDVmOGEyYzcifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T21:45:17.042Z"
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }

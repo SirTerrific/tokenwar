@@ -5,7 +5,7 @@ description: How `tokenwar scan` parses coding-agent session logs, takes an inve
 tags: [scan, audit, parse, report, recommendations]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 sources:
   - id: openwiki-source-bb5866897242801738c71436
     resource: repo://docs/scan.md

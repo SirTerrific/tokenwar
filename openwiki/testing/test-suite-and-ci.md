@@ -23,7 +23,7 @@ sources:
 generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 ---
 
 # Test suite and CI

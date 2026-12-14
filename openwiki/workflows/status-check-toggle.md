@@ -22,10 +22,12 @@ sources:
     resource: repo://scripts/tokenwar-statusline.sh
   - id: openwiki-source-1b30304570f2c48e398108f5
     resource: repo://tests/bundle.bats
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+  - id: openwiki-source-af630c670aa73d84a9c7c0ac
+    resource: repo://tests/restore-settings.bats
+generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 ---
 
 # Status, check, toggle and maintenance commands
@@ -93,10 +95,13 @@ installed is reported as skipped and makes the exit status 1. `toggle.sh` exits 
 ## restore-settings
 
 `scripts/restore-settings.sh` merges `~/.claude/settings.local.json` into
-`~/.claude/settings.json` (local keys win) after copying the current file to
-`settings.json.tokenwar-bak`. It exists because Claude Code has been seen
-wiping settings on a session start. With no local file it exits 1; with no
-`settings.json` it copies the local file in.
+`~/.claude/settings.json` one level deep after copying the current file to
+`settings.json.tokenwar-bak-<timestamp>`: object values such as `hooks` or
+`env` keep the entries of both files, and on a conflict the local value wins.
+It exists because Claude Code has been seen wiping settings on a session
+start. With no local file it prints a note and exits 0 (it runs before
+`claude` with `&&`, so a non-zero exit would stop Claude from starting); with
+no `settings.json` it copies the local file in.
 
 ## prune
 

@@ -8,14 +8,16 @@ sources:
     resource: repo://install.ps1
   - id: openwiki-source-03ffc32a0ca502ab67c54b25
     resource: repo://install.sh
+  - id: openwiki-source-cd66c9379c5d094a08541b0b
+    resource: repo://tests/install.bats
   - id: openwiki-source-2617925503e63e76fb4bef5a
     resource: repo://uninstall.ps1
   - id: openwiki-source-4ccef873414d626ff66115e6
     resource: repo://uninstall.sh
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 ---
 
 # Install and uninstall
@@ -62,6 +64,15 @@ Order of work:
 
 The final message depends on which flags were given, and always recommends
 OpenWiki when it is not installed.
+
+A requested tool that fails to install (pxpipe, OpenWiki, graphify, ...) is
+recorded by `fail()` and listed at the end under "these requested tools are
+NOT" installed, and the installer then exits 1 — an agent that only checks the
+exit code is not fooled by a green "installed". A step skipped on purpose
+because a prerequisite is missing (no `claude` CLI) is recorded by `skip()` and
+listed too, but the exit code stays 0. When `npm install -g` fails with EACCES
+(a distro Node with a root-owned global prefix), the message says to set a user
+npm prefix instead of blaming the Node version.
 
 ## Idempotency
 

@@ -4,8 +4,8 @@ title: Architecture overview
 description: How TokenWar is put together. It manages a stack of complementary token-saving tools, exposes them as a Claude Code skill (`/tokenwar`) and a shell dispatcher (`tokenwar <sub>`), and sends each subcommand to one bash script.
 tags: [architecture, dispatcher, skill, plugins]
 verified:
-  - by: openwiki/0.7.0
-    at: 2026-10-05T04:01:37.525Z
+  - by: openwiki/0.9.0
+    at: 2026-12-14T02:07:17.654Z
 sources:
   - id: openwiki-source-210f372b904621a86172ec77
     resource: repo://scripts/lib/plugins.sh

@@ -5,7 +5,7 @@ description: How `tokenwar gain` measures per-tool savings from each tool's own 
 tags: [gain, telemetry, pricing, economics, providers]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-28T21:45:17.042Z
+    at: 2026-12-14T02:07:17.654Z
 sources:
   - id: openwiki-source-d58dc385f90d98331b19009a
     resource: repo://scripts/gain.sh

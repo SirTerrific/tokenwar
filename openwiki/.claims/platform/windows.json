@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7134388f01ef23afe2f9989052fd5e004aa39a94a53a053ce1c708e3f01ab643",
+  "pageVersion": "sha256:6ee30c0576c72e9bae0f93e38af13112121b2342f6e4d3b9e2947b6b5cc8887a",
   "claims": [
     {
       "id": "claim_391c8012600846ac9e9243a9357d3077",
@@ -37,8 +37,8 @@
       "statement": "install.ps1 locates Git Bash (TOKENWAR_BASH first, never System32\\bash.exe), delegates to install.sh, adds bin to the user PATH and best-effort writes a $PROFILE function; -SkipProfile skips both.",
       "evidence": [
         {
-          "resource": "repo://install.ps1#L40-L200",
-          "version": "repo-lines-v1:sha256:0f4126f2ab77897969ac5b1c39d438436ae69481e6a76002b747eb435b82ef22:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZmYxMTY5OWY2MDFhODY5YjE4NWFmZjVlNTRhMjI1ZDVhMjA0ZTRlYTMwZjU3Y2VmOGVlNWVjNTFmZjc3NDA1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ODY4YjgyZDA0ZTgzZGI2ZWRiZmExN2RlMjVjM2RmZThlYWMxMzIwMGI4MWJkOGYyYmUxNWFkZjI2NmRhYTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTg4MWFmZjI3YWVmYjkxMTQwMWRkNGI2YTJmZDljYzM3NzRlYmY2ZmZmMDM1MmJhZjUzZGExYjJhZWUwZmQxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1ODg1OGI5MDkwNzkyZDZkOGViMzM0NzdkYmM1YzI5NGI4NGMzODI4YTliMmEyZTI4NDViODg2ZWI4MGM0ZDNjIn0"
+          "resource": "repo://install.ps1#L40-L222",
+          "version": "repo-lines-v1:sha256:5c178574494177ed594abe55c9ca0b51a8bd85de36c54041f6f59db210aba1a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMTE5Zjc3NDIxYTBjNmMzNDgzNTBjMzgyOWFlN2Q5NDUzNGFkNDYxZjhkNmFmM2U1ZTYyMjJiZDIwNzI5NzA4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiOWUyNzAwMmI3M2ZiNjJjY2Q5YmI2OGZmN2U2MWFjOTk2NjhiZTYyMWY4NTBlMDM3Zjk3OWM2Y2FlNDFkNzM3IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZmUyYzAwNmJkODA3NTE1ZjQ0MDMwMmMxNDlkZGVmYzU1ZDdmZTI5MDgzNzk2YzM1NjE3N2EzNDRhNDFmNTJlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -61,18 +61,18 @@
       "statement": "On Windows install.sh copies the pxpipe shim instead of symlinking because MSYS turns ln -s into a silent copy without Developer Mode or winsymlinks:nativestrict.",
       "evidence": [
         {
-          "resource": "repo://install.sh#L520-L530",
+          "resource": "repo://install.sh#L568-L578",
           "version": "repo-lines-v1:sha256:6d7b5f68e74226ffe1ed22d92075f5b2007be90082e6a6ebfcba6bf4ce1a1e83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmU5MmM1ZGZlN2NlZDVlYzRmMmY0ODhjMDA3ZGE3NjQyODJkNTBiMzY3ZTNmZDc0ZDc4MTJmMTZlZDg2MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzMGRhYjE3NWE3N2JkOTQ4MmIyYWZjYzkwM2U0YWI2OWIzNGFhOWZhZmVhMjNlMGYxMTFjYThkNDYyOWQ4MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZWFiNGY5NjMyNTVlZjk1M2I5MTcxZjk0NDBjODZmMDdlOGE0ZjZlYjYyYzliYzRkYWZmMjE4YjZiYjRkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YWVhYjU3OTcyMWQ3ZDlkOGZiNjkyMmMyNjY0MmMzYjc5ZDg1NThiMDQ3ZTNiOGUwNmQxYzQyZTM4MTRjZGUifQ"
         }
       ]
     },
     {
       "id": "claim_7cfe3b26d9ee48c787d98a9b55c7ff76",
-      "statement": "tests/windows.bats holds 35 tests for the Windows helpers.",
+      "statement": "tests/windows.bats holds 41 tests for the Windows helpers.",
       "evidence": [
         {
           "resource": "repo://tests/windows.bats",
-          "version": "repo-file-v1:sha256:26047bcb5d94e005fc72f1bf5395bc244cf5040a7d32049f1d1c0c59582092c9"
+          "version": "repo-file-v1:sha256:06c1282c5f9b039c1d4b108705185dfa5897db226c5046cca9c1e6d21c8650ae"
         }
       ]
     },
@@ -81,12 +81,12 @@
       "statement": "Desktop proxy autostart on Windows needs no admin: a Startup-folder shortcut plus a per-user scheduled task tokenwar-pxpipe-watchdog created with schtasks /Create /XML every 5 minutes.",
       "evidence": [
         {
-          "resource": "repo://scripts/pxpipe-desktop.sh",
-          "version": "repo-file-v1:sha256:ea287079851447a50d9eeea3c02aaf35e3d1d9f590a8166ad52b24c5233b1948"
+          "resource": "repo://scripts/pxpipe-desktop.sh#L139-L185",
+          "version": "repo-lines-v1:sha256:791ff38bf95985df7b5e45e30ef84b9e5c3d443dee4df293de7e8cc307e03849:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0Y2RkODUwMjI2NWRjNzIzOGQxM2NjZTEwZDcxN2MwNjhmZjNiNGE0NDRiYmI1ZmRiMTMyYTBlZjA5ZmJmZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0NmQ4YWI4OGI4MDZjNTQ5YWMxMjllZTA1M2I4NTYzYWQ3YTQzZDY4OTIxOTFkM2I3NWY4MWRhOGFmNGVjNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxNGQwYzMzZTg1OGVhMjAzNDk2MmE3ZWZkNDNiODc3OGZjMjI4ODU2ODQzNzFkY2MyOGY2OGFiOTlmYjIwMzYifQ"
         },
         {
           "resource": "repo://tests/pxpipe-desktop.bats",
-          "version": "repo-file-v1:sha256:ce39fae43abbfd3c106375fb7fd064e7e9a4cb0b3af623ef5f67b8536c0ccfff"
+          "version": "repo-file-v1:sha256:c36121ab70dcadb2534dda0dca315987619448cb447bb75d2dd60be9158550ff"
         }
       ]
     },
@@ -95,14 +95,28 @@
       "statement": "Tests that depend on a local time zone use a POSIX TZ rule such as EST5EDT,M3.2.0,M11.1.0 because Windows ignores IANA names in TZ for SQLite localtime.",
       "evidence": [
         {
-          "resource": "repo://tests/providers.bats",
-          "version": "repo-file-v1:sha256:ce27f82ebbb8ec5bb96644d56c840d6da87a60155b6e69a78f3eeab27ce9ce2a"
+          "resource": "repo://tests/providers.bats#L310-L320",
+          "version": "repo-lines-v1:sha256:6f76674de248d54376be9a10c97ef204882ef750f69c13ab49267f5ba23e2bbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZDlmOTBlOWZjZDRmOTkzMzNkMzAwMjM2Zjk3ODc2MmE1MTRkNmZkNzZjOTI5NmZmZWExMzUwYTU2ODhlMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwY2JlOTY5NDE2OGMyZjFhYzU2N2E3ZTNhOGRiY2E4OTI2OTI4NGVlNzY3ZDhiZTQyZWU2YjgyYjczYzJiMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDJkZDJmYTg5Y2RmYTY4MDJjODVhODEzNTM1NWE1ZjQ4Yzk0Zjg5YWU3NzViNmZlYTIyYTkwNDVhMGMxZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzcyMDUwNmUyOThiNWMyOGZmODBmNWYyZmU0YmI4ZDJlNWEyZjQwOTJmZmJjMDUwZDlmNDAzZWY3Njk0OTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9718e47e50d448318daa23711717d961",
+      "statement": "On Windows, rtk-update.sh extracts the release zip with unzip when available and otherwise with System32\\tar.exe, running the path-traversal check on either listing.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/rtk-update.sh#L104-L127",
+          "version": "repo-lines-v1:sha256:a56bcabdf451f7cea5da8d91c9710be444ea25b6ecc862656b1295968f9a2601:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3Yzg2NzJhYjZkZmJjYzE3YWQ2MzE1OWEwMThmMWNlNjZkNWI4NDRmMmNlOGY5ZWIzMjIzNzVmZWQ0MGMyMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhMjdjZTZjNzk2MzBhMjY5N2I1OTkyZWI5YThhYzdmMzIyZjNiOWE1NjdjMWRiZjcwZTI5ZDI4MGFjNjMxYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhM2M3OWY4ZGUyOGMwY2E5NjVkYTZkZTRjZTBmOWM4OTg3MGQwMWNmMjA5OGNjOGJmMDNhNjA1ODE3ZGFhMDEifQ"
+        },
+        {
+          "resource": "repo://tests/rtk-update.bats#L65-L71",
+          "version": "repo-lines-v1:sha256:db62be3df59cd0bd666a0cf25f833070bf6b4ca4670caf2e6065a45aa199307a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwMmFkMzc5MDlkY2RhMGUzMTY4ZjNhNzJmOTg2NGQzOGQ1MGY1NzUxYjEwYzBhODkwNWVmMjg0NDNiMDY2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI2MDJiOWNhMmM4ZTdhZTBhZDQxNThmZGY4MmI2YmM4MzIyN2JkNGQyZTVhN2M4ZDMwMzI5ZTAzNDIwOWIyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5OGI3MmEzM2U0YTU1Y2EwNWI5Nzc0ZTAwMTI0NjdlMmM4ZTc1Zjc3MTQ2ZmY5OWViMGM5MjY1ZGQxNTdiNiJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T21:45:17.042Z"
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }

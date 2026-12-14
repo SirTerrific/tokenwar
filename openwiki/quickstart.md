@@ -4,18 +4,20 @@ title: Quickstart
 description: What TokenWar is, how to install and run it, the tokenwar command map, and which wiki page answers which question.
 tags: [quickstart, overview, commands, openwiki]
 verified:
-  - by: openwiki/0.7.0
-    at: 2026-10-05T04:01:37.525Z
+  - by: openwiki/0.9.0
+    at: 2026-12-14T02:07:17.654Z
 sources:
   - id: openwiki-source-14586213345f63fc2ffbcb43
     resource: repo://docs/installation.md
+  - id: openwiki-source-03ffc32a0ca502ab67c54b25
+    resource: repo://install.sh
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
   - id: openwiki-source-ca85d4fa7810b2ec45a46d1a
     resource: repo://scripts/tokenwar.sh
   - id: openwiki-source-47db2af5ddfc1909ac6b883e
     resource: repo://SKILL.md
-generated: { by: "claude-code", at: "2026-10-05T04:01:37.525Z" }
+generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
 ---
 
 # Quickstart
@@ -44,6 +46,12 @@ Never run `openwiki --init` implicitly, since it writes docs and invokes an LLM.
 curl -fsSL https://raw.githubusercontent.com/SirTerrific/tokenwar/main/install.sh | bash -s -- --all
 source ~/.bashrc
 ```
+
+Prerequisites for `--all`: `bash`, `curl`, `git` and Node.js 22+; a
+user-writable npm prefix (with a distro Node, `npm config set prefix
+~/.npm-global` first, or `npm install -g` fails with EACCES); `pipx` or `uv` for
+Graphify; and the `claude` CLI for the four plugins (without it they are skipped).
+The installer lists any requested tool that failed and then exits 1.
 
 On Windows, from a clone in PowerShell: `.\install.ps1 -All`. Git for Windows is
 required because its bash is the engine. A bare install (no flags) only wires

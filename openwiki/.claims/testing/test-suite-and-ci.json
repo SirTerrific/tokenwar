@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1856d36ec92dc195f218c79f81f3e60634eb99d1dfd8a669d4e79ad52e5f9b2e",
+  "pageVersion": "sha256:3ebf6f2ea9d56bf5725c59063b1ccc1dba94dba30465405b94f0f7bbe00612be",
   "claims": [
     {
       "id": "claim_3de95f66a13446eaaec6c3795e1bbb57",
@@ -37,8 +37,8 @@
       "statement": "CI has a test job on ubuntu-latest and a test-windows job on windows-latest with Git Bash, UTF-8 locale and MSYS winsymlinks:nativestrict; the Windows job runs bats a second time with MSYS_NO_PATHCONV=1 and checks for CRLF.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L84-L160",
-          "version": "repo-lines-v1:sha256:872dd583188ee36c95ed65c58b81e6d1b4f65f49ab13fef100471ad2e405a1a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzYTI3OGFkNmVhMDAzNmM1ZjlmYTNlZDgxM2RjYjkxYWJkMGZjY2M2OWJjNzkyNDdkYjM4MjFmYzExODJkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZWVjM2U4MTZjMjVkYjdmYmRiOTMyODA3NmY3NjI1OTk4YmNmYjZiYjRjYzIzYTYzNTFjZDI5OTBhYzQyZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NDM3ZjI5NjhlZWE3NjU4Mzg4Y2Y2OWE5YTIxNTI2N2MyZmJmYWNjYzA0MThjYmIzNWIyMTE2YTg0NDI3ZTMifQ"
+          "resource": "repo://.github/workflows/ci.yml#L88-L145",
+          "version": "repo-lines-v1:sha256:59c00b159040d1f20b67d0e848f5da3cd54cd3a3583bba4891136471d765be2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OGI5Yjc1Y2RiZmY5Y2E5YzQ2NzA4MjY2NGY0MTA4MzI4YTM0NmMwZmM4NDk3YjlmZGEyM2JhZWNmNWZkMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MWEzMjQ4NjAxNTc1YjgzNGE5YzliNzg1OGNjNzIzNWFhNzRjZjAzOWQ0OTNjYjczN2UyOGM1MWY4MTk5MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1Y2ViMWZjMzQ1NGQ3ZGQyMGYxNTNhYTA1YmRiMmMxMzg2YmEyMWZmMmRkMWRlNWY5MGVmNmM0YzExODgxYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZjhkY2NlMDdjOTNhNTk0YTY5NGEwZjBiMzI3N2I4NjM2ZWViZTgzN2JkMjI0ZmViOTU3ZjhmYWVhZWJmZGIifQ"
         }
       ]
     },
@@ -47,8 +47,8 @@
       "statement": "CI runs on push to any branch, pull requests to main, and workflow_dispatch, and includes a JSON contract smoke asserting every managed tool and provider appears in status --json and gain --json.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/ci.yml#L1-L83",
-          "version": "repo-lines-v1:sha256:26c48fd93b4503e0e521472e3de2c8e677db1d8b61bbcc2fb6481f50df5a60d6:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWExNmE0OGZlNmY1NDdjMzQzN2Q1N2M5NTc4ODM1NjRhZmU2OTU2MzU5NjE1MzIxZjA0YjEyNjgzYWI5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1Y2ViMWZjMzQ1NGQ3ZGQyMGYxNTNhYTA1YmRiMmMxMzg2YmEyMWZmMmRkMWRlNWY5MGVmNmM0YzExODgxYjgifQ"
+          "resource": "repo://.github/workflows/ci.yml#L1-L87",
+          "version": "repo-lines-v1:sha256:9cc49fe34fa28530a418fb59ab3ce5c9324afafcba6cdffb2b5e758ff2cd97dd:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyN2YxMTRiZGY0ZGMxNWU0MDg0OTkzOTQxNzNjMTlmNmYyNTE5NjI2ZDViZTNhNmVkYjE0MDQ5NzNjZDEyY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3NTlhM2EwYmNjMGJlNmNkY2Y3ZmRmZTMxNmU1MDUzYjdjYTc0OWFhM2FlYjgzNzQ2YjNhOWExZTQyZTE2MzIifQ"
         }
       ]
     },
@@ -68,11 +68,11 @@
       "evidence": [
         {
           "resource": "repo://scripts/bundle.sh",
-          "version": "repo-file-v1:sha256:e14ee7d6340cc7ddd058bbafbda9ea69d5adfe8bf20c585e28b7721eefcbf98c"
+          "version": "repo-file-v1:sha256:a07a0c948ae53a66f918a9e904175a56dbd5753e4236ae6292aebb0999ffc380"
         },
         {
-          "resource": "repo://tests/bundle.bats",
-          "version": "repo-file-v1:sha256:1863a32f10af7a763e5beacbe5aa758c95a7794a8e3b31a7d41a8e9f4d938a4b"
+          "resource": "repo://tests/bundle.bats#L1-L26",
+          "version": "repo-lines-v1:sha256:361e3343ae7ed7846d2ec6c090da51f597105c9e726cdbbbdd6cd93be93443d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjMDIzY2JjOTExY2Y3NzQxMWI3OWIzOTQ0NDM4ZjJlMTExNDViMjY2MWI5NDcyNDgxZDliN2FhOGJkZGRkZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZjgzZGJmOGQ3MmYzYjhmZDUyOTAxN2UxYmZjYWJmOWQ4MjE1MGQwNTQ5MWEzYzhlYTg5MzUwY2Q0MjUwN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MDM2MDQ4NTUzOTIxYWFlMGExYjAzODg0MGQ1NmEyMmNlZTg5NWQ2OTY3NDE0YjJmZDI4NzNiNDgyMWRlZjEifQ"
         }
       ]
     },
@@ -81,14 +81,14 @@
       "statement": "Tests that depend on a local time zone use a POSIX TZ rule such as EST5EDT,M3.2.0,M11.1.0 instead of an IANA name, because Windows SQLite localtime ignores IANA names.",
       "evidence": [
         {
-          "resource": "repo://tests/providers.bats",
-          "version": "repo-file-v1:sha256:ce27f82ebbb8ec5bb96644d56c840d6da87a60155b6e69a78f3eeab27ce9ce2a"
+          "resource": "repo://tests/providers.bats#L310-L320",
+          "version": "repo-lines-v1:sha256:6f76674de248d54376be9a10c97ef204882ef750f69c13ab49267f5ba23e2bbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZDlmOTBlOWZjZDRmOTkzMzNkMzAwMjM2Zjk3ODc2MmE1MTRkNmZkNzZjOTI5NmZmZWExMzUwYTU2ODhlMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwY2JlOTY5NDE2OGMyZjFhYzU2N2E3ZTNhOGRiY2E4OTI2OTI4NGVlNzY3ZDhiZTQyZWU2YjgyYjczYzJiMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDJkZDJmYTg5Y2RmYTY4MDJjODVhODEzNTM1NWE1ZjQ4Yzk0Zjg5YWU3NzViNmZlYTIyYTkwNDVhMGMxZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NzcyMDUwNmUyOThiNWMyOGZmODBmNWYyZmU0YmI4ZDJlNWEyZjQwOTJmZmJjMDUwZDlmNDAzZWY3Njk0OTgifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-28T21:45:17.042Z"
+    "at": "2026-12-14T02:07:17.654Z"
   }
 }
