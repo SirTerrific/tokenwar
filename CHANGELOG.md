@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.3.2] - 2026-12-14
+
+### Fixed
+- claude-mem's Chroma vector search runs `chroma-mcp` through `uvx --python <CLAUDE_MEM_PYTHON_VERSION>` (default 3.13). When uv's interpreter for that version is broken (seen on Windows: a uv-managed 3.13 behind a dead junction), every prewarm exits 2 and observations stop syncing. New `scripts/claude-mem-python.sh` checks that the configured version starts under uv; if not, it writes the first working one of 3.12 and 3.11 to `~/.claude-mem/settings.json` (other keys kept). A working version is never changed, and an environment override is left alone. Runs from `tokenwar upgrade` (even when everything is up to date) and from `install.sh --with-plugins`. Restart the worker afterwards: `npx claude-mem restart`.
+
 ## [v0.3.1] - 2026-12-13
 
 ### Fixed
