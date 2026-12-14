@@ -4,6 +4,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.3.1] - 2026-12-13
+
 ### Fixed
 - `rtk-update.sh` (Windows): when `unzip` is missing (Git for Windows does not always ship it; GitHub's Windows runner image dropped it), the release zip is now listed and extracted with Windows' own `System32\tar.exe` (bsdtar, Windows 10 1803+) instead of failing with "could not extract". The path-traversal check runs on either listing.
 - `pxpipe-desktop on` now also sets `CLAUDE_CODE_TETHER_LIVE=0` in `settings.json` (unless the user already set it), the way `pxpipe warp` does. Without it, Claude Desktop sent Message Thread continues: pxpipe saw only the new delta, could not image the history, and the dashboard left those rows out of savings. `off` removes the key, or puts back the user's own value. Re-run `tokenwar pxpipe desktop on` and restart Claude Desktop.
