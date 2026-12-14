@@ -6,18 +6,22 @@ tags: [upgrade, updates, registry, rtk, cache, openwiki]
 sources:
   - id: openwiki-source-f8ae26e7f20dd71dcdc9b79d
     resource: repo://scripts/check-updates.sh
+  - id: openwiki-source-31f678fe65287a755b99731f
+    resource: repo://scripts/claude-mem-python.sh
   - id: openwiki-source-25ec849fb675ff56e872b106
     resource: repo://scripts/lib/osdetect.sh
   - id: openwiki-source-e723d58fa32bab22d135b3e5
     resource: repo://scripts/rtk-update.sh
   - id: openwiki-source-e79504490bc0e4483076e0f8
     resource: repo://scripts/upgrade.sh
+  - id: openwiki-source-649179675d026f612fda540f
+    resource: repo://tests/claude-mem-python.bats
   - id: openwiki-source-fa11633e38cde66c15508bcc
     resource: repo://tests/rtk-update.bats
-generated: { by: "claude-code", at: "2026-12-14T02:07:17.654Z" }
+generated: { by: "claude-code", at: "2026-12-14T18:21:33.639Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T02:07:17.654Z
+    at: 2026-12-14T18:21:33.639Z
 ---
 
 # Upgrade and update check
@@ -76,6 +80,9 @@ failed, 2 for an unknown argument.
 
 Flow:
 
+0. Run `claude-mem-python.sh` (see below), ignoring its exit code. It runs
+   before the "all up-to-date" exit, because a broken uv Python breaks
+   claude-mem's Chroma search whether or not anything needs an update.
 1. Unless `--all`, re-run `check-updates.sh --force --quiet` so the decision
    reflects the registries now. If no cache can be read, all tools are tried.
 2. Print the tools that will change and ask `Upgrade now? [y/N]` on
@@ -98,6 +105,23 @@ The marketplace fast-forward closes a loop: `check-updates.sh` reads
 `origin/<branch>`, but `claude plugin update` installs the clone's local HEAD,
 so a SHA-versioned plugin would otherwise report an update forever. A clone that
 cannot fast-forward (local edits) is left alone with a warning.
+
+## claude-mem-python.sh
+
+claude-mem starts its Chroma vector search with
+`uvx --python $CLAUDE_MEM_PYTHON_VERSION` (default 3.13). On Windows a
+uv-managed 3.13 can be broken (bad junction); then chroma-mcp exits and
+observations stop syncing. The script:
+
+- skips (exit 0) when claude-mem is not installed, `uv` is missing, or
+  `CLAUDE_MEM_PYTHON_VERSION` is set in the environment (env wins over the file);
+- probes the configured version, then 3.12, then 3.11, under `uv`;
+- writes the first working one to `~/.claude-mem/settings.json`, keeping every
+  other key, and says to run `npx claude-mem restart`;
+- exits 1 when none starts.
+
+`install.sh --with-plugins` and `upgrade.sh` both call it and only warn on
+failure. Tests: `tests/claude-mem-python.bats`.
 
 ## rtk-update.sh
 
