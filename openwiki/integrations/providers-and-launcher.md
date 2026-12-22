@@ -16,7 +16,7 @@ sources:
     resource: repo://scripts/tokenwar-launch.sh
   - id: openwiki-source-087e77a87dbe66de1154301a
     resource: repo://tests/copilot.bats
-generated: { by: "claude-code", at: "2026-10-27T17:51:57.686Z" }
+generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
 verified:
   - by: openwiki/0.9.0
     at: 2026-12-14T02:07:17.654Z
@@ -41,13 +41,11 @@ Tokenwar's tools are published for Claude Code. The other coding agents get two 
 
 Store locations honour `CODEX_HOME`, `KIMI_CODE_HOME`, `OPENCODE_DATA_HOME` and `COPILOT_HOME`; on Windows the defaults also consider `%APPDATA%` and `%LOCALAPPDATA%`. The three SQLite stores are read through `tw_sqlite_rows`, which runs the same SQL under `python3` or `node:sqlite`, so they stay readable on a stock Windows machine without Python.
 
-<!-- openwiki: broken internal link [/openwiki/concepts/savings-accounting.md] link "/openwiki/concepts/savings-accounting.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Copilot's AI credits come from `total_nano_aiu` (1 credit = 1e9 nano-AIU). Copilot is not billed per token, so its dollar column is an API-equivalent valuation at a GPT-5-class input rate, never an invoice. The per-provider input prices are in [Savings accounting](/openwiki/concepts/savings-accounting.md); every non-Claude rate is marked VERIFY in the source.
+Copilot's AI credits come from `total_nano_aiu` (1 credit = 1e9 nano-AIU). Copilot is not billed per token, so its dollar column is an API-equivalent valuation at a GPT-5-class input rate, never an invoice. The per-provider input prices are in [Savings accounting](../concepts/savings-accounting.md); every non-Claude rate is marked VERIFY in the source.
 
 ## Launch banner
 
-<!-- openwiki: broken internal link [/openwiki/integrations/pxpipe.md] link "/openwiki/integrations/pxpipe.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-`install.sh` writes a shell-integration block into the user's rc file. For each CLI in `WRAPPED_PROVIDER_CLIS` (codex, gemini, kimi, opencode, copilot) it defines a function that first runs `scripts/tokenwar-launch.sh <cli>` and then the real CLI. The block resolves the install directory from `TOKENWAR_DIR` (default `~/.claude/skills/tokenwar`); a custom directory is written out in full so the functions still point at the checkout that was actually cloned. The same block defines `tokenwar()` and routes `claude()` through `pxpipe-claude.sh` (see [pxpipe](/openwiki/integrations/pxpipe.md)).
+`install.sh` writes a shell-integration block into the user's rc file. For each CLI in `WRAPPED_PROVIDER_CLIS` (codex, gemini, kimi, opencode, copilot) it defines a function that first runs `scripts/tokenwar-launch.sh <cli>` and then the real CLI. The block resolves the install directory from `TOKENWAR_DIR` (default `~/.claude/skills/tokenwar`); a custom directory is written out in full so the functions still point at the checkout that was actually cloned. The same block defines `tokenwar()` and routes `claude()` through `pxpipe-claude.sh` (see [pxpipe](pxpipe.md)).
 
 None of these CLIs exposes a persistent status bar, so `tokenwar-launch.sh` prints the stack once at launch — the same renderer as the Claude statusline — plus a one-line hint to run `tokenwar status` and `tokenwar gain`. It stays silent for subcommands that must not get a banner (`exec`, `completion`, `mcp`, `--version`, `--help`, ...), when stdout is not a terminal, and for non-interactive runs such as `-p` or `--output-format`, so scripted output is never polluted. It always exits 0, so a banner failure never blocks the CLI.
 

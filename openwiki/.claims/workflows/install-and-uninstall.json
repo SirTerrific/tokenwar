@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:39a54934849cb8581634f6416b4f5705356e1ccf7a7dc08804fdacf13dbe7333",
+  "pageVersion": "sha256:801f742e50bf183974c4be550b40021d606d4bdbe24f7f3f92049ddbf6c7623c",
   "claims": [
     {
       "id": "claim_32852836ba08428ba066a894ba5fdc4f",
@@ -101,8 +101,8 @@
           "version": "repo-lines-v1:sha256:42bc54eb2200470ba4a6d29596facd351c0b05252a0b8f18cbb3f5fa96e1eed9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYjQ2Njg0NjM2NDhmM2VmZDBmZjQxODAyZmZkZTZmMWY3NDI5ODE2MzZhMWNkOWUxMzk0NGEzMGVkZjZhMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlN2Y0MGI4YTFjMjY5NmRhMzcwOWJlNjQ1ZmYxZmQ2NzhjYjhmZDNhOWRhOWMyNzU5YTYwNGM2MGI0ZDNkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZTA0NWVmYzQ5NzRiMTFjOWU5NDUxM2U2YWZmODQ0YWI5OTdhZTM5NzdhNzZjNzI3NjlkMGRmNjdmNjUyNTQifQ"
         },
         {
-          "resource": "repo://install.sh#L681-L693",
-          "version": "repo-lines-v1:sha256:6909d6d25020d1206aff800710b592c925a99917b2d685abae326bc0a52cf408:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWU5YTNlMjZhNzFhZjlkN2E1YmJkOGIzMTZlODMxNTI1NDNhZDhlYzA4N2FjZmY1M2FmY2MyYWIzYmNlMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDVjNzVjNTYzYjZmMzE3YzBjZTdhY2FmMWNlZmE2NzliZDVkNjI5YzA2YzNlMjFjZjc0ZDYxMzk2NzYzNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMDVmMzQ3Nzk0MzU1NWY0YzQzMzllNDI5ZDhmNzVhM2E0YjA3MDBhNTQ0ZjJmZDZmZDYzYzU2MTRlYjk2YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMzI5NDdjYzg0Y2ZiZGYwMTJiOTQwNmU3NmU4Y2I0NTJkMDEwZmFiNTgxNTY3ZmZkODYwY2Y4NDNiOGRjYTUifQ"
+          "resource": "repo://install.sh#L681-L690",
+          "version": "repo-lines-v1:sha256:28588aa5a280f6269ce845b60e923dbc5f1270329829cb963559d43eb6bfd80d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWU5YTNlMjZhNzFhZjlkN2E1YmJkOGIzMTZlODMxNTI1NDNhZDhlYzA4N2FjZmY1M2FmY2MyYWIzYmNlMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMDVjNzVjNTYzYjZmMzE3YzBjZTdhY2FmMWNlZmE2NzliZDVkNjI5YzA2YzNlMjFjZjc0ZDYxMzk2NzYzNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwMDVmMzQ3Nzk0MzU1NWY0YzQzMzllNDI5ZDhmNzVhM2E0YjA3MDBhNTQ0ZjJmZDZmZDYzYzU2MTRlYjk2YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlMzI5NDdjYzg0Y2ZiZGYwMTJiOTQwNmU3NmU4Y2I0NTJkMDEwZmFiNTgxNTY3ZmZkODYwY2Y4NDNiOGRjYTUifQ"
         }
       ]
     },
@@ -149,7 +149,7 @@
           "version": "repo-lines-v1:sha256:268fbbc054c58c8d194bbff6b9e3c4bb0ca4ecfb2f3d58cc436252367a8d7683:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNjc4YTE2YjBmOWI3MWQ2NTQ1YWYwZjhlY2Y4Y2UxMWU5NzI4ZDMzODdiZGQwNTMzOTFhZDA5OTczMTI3YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NDhiZDI4ZTAzZWIyNGVkYjQwZjFhNGQ1MjViZDg4N2Q4MzYzYjdjYzhjOWJiZjlmMWNlNTIwMWY5NWE3MWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNjMzk1MGE5ZjBmZGQ2YTdhNjE2MTM5ZGJiM2FlYzNhZmEwNTdjNTdjNjlmNGEyYmYxYjU5NzE4YWIwMjIzMzAifQ"
         },
         {
-          "resource": "repo://install.sh#L740-L748",
+          "resource": "repo://install.sh#L737-L745",
           "version": "repo-lines-v1:sha256:48b6093080dcee9c573cf9a525af030e8c8f35c574d42cdc2956d17f460a465d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAwOTQ5ODM2N2JkY2Q1NTc2ZDQ2YTQ3OWE5MzI5NDNjNWQyMzNjNjQ1NjFjMzQ0MTI2NGI3ODVkY2Q1MWJkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOThmYjY0YThiMmRiY2ZiODlkMzMxMGI0N2Q0YTQzN2E0ZmU4MTBlZDBlZGRlNjY4NDJjOTE0MDVhMzFhNmI3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
@@ -157,30 +157,10 @@
           "version": "repo-file-v1:sha256:df7a4058d201b71ab9bac9d6812449c33c622325aa2c69fd8f1b0a6db832949a"
         }
       ]
-    },
-    {
-      "id": "claim_8b79f767228d4f1c8f77e2890b8654ba",
-      "statement": "install.sh --with-plugins runs scripts/claude-mem-python.sh after installing plugins and only warns when it fails.",
-      "evidence": [
-        {
-          "resource": "repo://install.sh#L682-L685",
-          "version": "repo-lines-v1:sha256:948724701e4eddbb82b146dd890eedb090b24941deaad0c7831cff80de29acd0:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjNWMyNDk3ZjY3YjgyNzQyM2UzZWQyNTlhYzg4MTQ2NmE4NTk3NjUzYjhlZjMyMzRiMWI1OWNlMjA2M2FhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ0MDc4MzczYTY5YTg4N2IxZWMxNDNiZDU1YjA3MmYxODRjODhhNTMyMTc2MTU4NzcwMTc3YTI4M2I2YzIzOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU3NTFmOWI0YjJmMTE0NjU3MTE2MjhiYzkzMmU0NTNlYzZhYWZjM2E4OGE3MDdjM2Q4MjdjNzM4ZGFkZTIwZCJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_19981f8ef23043e6bc388153a0ff4c7d",
-      "statement": "claude-mem-python.sh checks the configured CLAUDE_MEM_PYTHON_VERSION (default 3.13) under uv and falls back to 3.12 then 3.11, writing the first working one to ~/.claude-mem/settings.json.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/claude-mem-python.sh",
-          "version": "repo-file-v1:sha256:5c43e728a9d96455352625f1092b432ab13ef5e74d0d5e821d739eb5b009da8a"
-        }
-      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-14T18:21:33.639Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T03:29:39.113Z"
   }
 }

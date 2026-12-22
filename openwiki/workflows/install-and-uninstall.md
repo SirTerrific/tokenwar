@@ -8,18 +8,16 @@ sources:
     resource: repo://install.ps1
   - id: openwiki-source-03ffc32a0ca502ab67c54b25
     resource: repo://install.sh
-  - id: openwiki-source-31f678fe65287a755b99731f
-    resource: repo://scripts/claude-mem-python.sh
   - id: openwiki-source-cd66c9379c5d094a08541b0b
     resource: repo://tests/install.bats
   - id: openwiki-source-2617925503e63e76fb4bef5a
     resource: repo://uninstall.ps1
   - id: openwiki-source-4ccef873414d626ff66115e6
     resource: repo://uninstall.sh
-generated: { by: "claude-code", at: "2026-12-14T18:21:33.639Z" }
+generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-14T18:21:33.639Z
+  - by: openwiki/0.11.0
+    at: 2026-12-22T03:29:39.113Z
 ---
 
 # Install and uninstall
@@ -60,11 +58,6 @@ Order of work:
    `tokenwar()` and `claude()` (via `pxpipe-claude.sh`), and wraps
    `codex`, `gemini`, `kimi`, `opencode` and `copilot` with the launch banner.
 5. Opt-in installs run in this order: plugins, RTK, pxpipe, graphify, OpenWiki.
-   After plugins, `scripts/claude-mem-python.sh` checks that the Python
-   claude-mem's Chroma search uses (`CLAUDE_MEM_PYTHON_VERSION`, default 3.13)
-   starts under `uv`; if it does not, it falls back to 3.12 then 3.11 and writes
-   the first working one to `~/.claude-mem/settings.json`. A failure here only
-   warns.
 6. RTK's hook is wired (`rtk init -g --auto-patch --hook-only`) when plugins or
    RTK were requested; if opencode is present the RTK opencode plugin is added.
 7. Copilot wiring runs last, so it sees tools installed in the same run.

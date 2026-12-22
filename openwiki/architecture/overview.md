@@ -13,7 +13,7 @@ sources:
     resource: repo://scripts/tokenwar.sh
   - id: openwiki-source-47db2af5ddfc1909ac6b883e
     resource: repo://SKILL.md
-generated: { by: "claude-code", at: "2026-10-05T04:01:37.525Z" }
+generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
 ---
 
 # Architecture overview
@@ -35,11 +35,9 @@ The skill description in `SKILL.md` lists seven core tools. TokenWar also instal
 | ponytail | Ruleset for smaller code and less abstraction | none (ruleset only) |
 | OpenWiki | Durable, grounded Markdown project memory | n/a: a documentation layer |
 
-<!-- openwiki: broken internal link [/openwiki/concepts/savings-accounting.md] link "/openwiki/concepts/savings-accounting.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-`docs/tokenwar-tools.md` has the full comparison, including alternative tools that are tracked but not installed (Serena, Probe, Stacklit, codebase-memory-mcp and others). Telemetry handling is covered in [Savings accounting](/openwiki/concepts/savings-accounting.md).
+`docs/tokenwar-tools.md` has the full comparison, including alternative tools that are tracked but not installed (Serena, Probe, Stacklit, codebase-memory-mcp and others). Telemetry handling is covered in [Savings accounting](../concepts/savings-accounting.md).
 
-<!-- openwiki: broken internal link [/openwiki/workflows/install-and-uninstall.md] link "/openwiki/workflows/install-and-uninstall.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-context-mode, claude-mem, caveman and ponytail are **Claude Code plugins**. RTK, pxpipe, graphify and OpenWiki are **standalone CLIs** installed from GitHub releases, npm or PyPI. See [Install and uninstall](/openwiki/workflows/install-and-uninstall.md).
+context-mode, claude-mem, caveman and ponytail are **Claude Code plugins**. RTK, pxpipe, graphify and OpenWiki are **standalone CLIs** installed from GitHub releases, npm or PyPI. See [Install and uninstall](../workflows/install-and-uninstall.md).
 
 ## Two entry points, one set of scripts
 
@@ -73,21 +71,14 @@ scripts/lib/      (osdetect.sh, plugins.sh, providers.sh, *.mjs)
 | `prune`, `bundle`, `copilot` | `prune.sh`, `bundle.sh`, `copilot.sh` |
 | `pxpipe desktop on\|off\|status` | `pxpipe-desktop.sh` (any other `pxpipe` argument exits 2 with a usage message) |
 
-<!-- openwiki: broken internal link [/openwiki/workflows/status-check-toggle.md] link "/openwiki/workflows/status-check-toggle.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/workflows/upgrade-and-update-check.md] link "/openwiki/workflows/upgrade-and-update-check.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/concepts/scan-and-audit.md] link "/openwiki/concepts/scan-and-audit.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-<!-- openwiki: broken internal link [/openwiki/integrations/pxpipe.md] link "/openwiki/integrations/pxpipe.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-An unknown command prints usage to stderr and exits 2. See [Status, check, toggle](/openwiki/workflows/status-check-toggle.md), [Upgrade](/openwiki/workflows/upgrade-and-update-check.md), [Scan](/openwiki/concepts/scan-and-audit.md) and [pxpipe](/openwiki/integrations/pxpipe.md).
+An unknown command prints usage to stderr and exits 2. See [Status, check, toggle](../workflows/status-check-toggle.md), [Upgrade](../workflows/upgrade-and-update-check.md), [Scan](../concepts/scan-and-audit.md) and [pxpipe](../integrations/pxpipe.md).
 
 ## Shared libraries
 
-<!-- openwiki: broken internal link [/openwiki/platform/windows.md] link "/openwiki/platform/windows.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-- `scripts/lib/osdetect.sh`: platform detection (Linux, macOS, Windows Git Bash/MSYS) and path helpers. Every other library sources it. See [Windows support](/openwiki/platform/windows.md).
+- `scripts/lib/osdetect.sh`: platform detection (Linux, macOS, Windows Git Bash/MSYS) and path helpers. Every other library sources it. See [Windows support](../platform/windows.md).
 - `scripts/lib/plugins.sh`: `tw_load_plugin_list` prints a JSON array of `{id, enabled, version}`. Its main source is `claude plugin list --json`. If that does not return a usable array, it falls back to `installed_plugins.json` plus `enabledPlugins` **OR-merged** from `settings.json` and `settings.local.json`. A plugin that is installed but missing from `enabledPlugins` counts as enabled, matching Claude Code's behavior. An explicit `false` stays disabled. Overrides: `CLAUDE_CONFIG_DIR` and `TW_CLAUDE_BIN`.
-<!-- openwiki: broken internal link [/openwiki/integrations/providers-and-launcher.md] link "/openwiki/integrations/providers-and-launcher.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-- `scripts/lib/providers.sh`: a registry of non-Claude providers (Codex, Gemini, Kimi, opencode, Copilot) and their telemetry. See [Other providers](/openwiki/integrations/providers-and-launcher.md).
-<!-- openwiki: broken internal link [/openwiki/concepts/scan-and-audit.md] link "/openwiki/concepts/scan-and-audit.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-- `scripts/lib/*.mjs`: Node modules for the scanner and for economics. See [Scan](/openwiki/concepts/scan-and-audit.md).
+- `scripts/lib/providers.sh`: a registry of non-Claude providers (Codex, Gemini, Kimi, opencode, Copilot) and their telemetry. See [Other providers](../integrations/providers-and-launcher.md).
+- `scripts/lib/*.mjs`: Node modules for the scanner and for economics. See [Scan](../concepts/scan-and-audit.md).
 
 ## Design invariants
 

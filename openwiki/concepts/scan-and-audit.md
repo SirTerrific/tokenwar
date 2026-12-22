@@ -25,7 +25,7 @@ sources:
     resource: repo://scripts/scan.mjs
   - id: openwiki-source-8e7c03781fb8009c89a2e169
     resource: repo://scripts/scan.sh
-generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
+generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
 ---
 
 # Scan and session audit
@@ -97,8 +97,7 @@ Token figures come from the usage fields the provider reports. The only estimate
 
 ## Cost model
 
-<!-- openwiki: broken internal link [/openwiki/concepts/savings-accounting.md] link "/openwiki/concepts/savings-accounting.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-All dollar figures go through `lib/economics.mjs` (see [Savings accounting](/openwiki/concepts/savings-accounting.md)). A static block in the prompt prefix is billed as a **cache read** on every turn after the first, not as fresh input. The naive "block × turns × input price" overstates the cost by about 9×. The report shows both numbers and says which assumption each one uses. Where the real cost is the window occupancy itself, the report shows the block's share of the context window instead. Cache TTL expiry during idle gaps does not appear in the logs, so the cached cost is a lower bound, not an exact figure.
+All dollar figures go through `lib/economics.mjs` (see [Savings accounting](savings-accounting.md)). A static block in the prompt prefix is billed as a **cache read** on every turn after the first, not as fresh input. The naive "block × turns × input price" overstates the cost by about 9×. The report shows both numbers and says which assumption each one uses. Where the real cost is the window occupancy itself, the report shows the block's share of the context window instead. Cache TTL expiry during idle gaps does not appear in the logs, so the cached cost is a lower bound, not an exact figure.
 
 ## Workload profile
 

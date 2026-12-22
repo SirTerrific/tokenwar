@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:26c6cfdb1c03c0679248939ec6c481d67c8394213179d0dfb9316c0251ade4de",
+  "pageVersion": "sha256:b62aad6018d8a2e81a8d977feddcabe9bfe3d37c6ba8bcdd411c783c3c0f3f5d",
   "claims": [
     {
       "id": "claim_ad9d4503fd35437193c0f70ed3d28cd6",
@@ -69,7 +69,7 @@
       "statement": "upgrade.sh re-runs check-updates with --force first, then asks Upgrade now? [y/N] on /dev/tty unless --yes is given, and skips when no terminal is available.",
       "evidence": [
         {
-          "resource": "repo://scripts/upgrade.sh#L238-L283",
+          "resource": "repo://scripts/upgrade.sh#L234-L279",
           "version": "repo-lines-v1:sha256:4e76fccfea7b0cf72a4e323ea090e06eb3728986de807324160fe97b8b475efe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNDRjNmJlZWI4NDdiM2M2MjA0NzE0MDg5ZDgzYmVhNjM3Yjk2NDVmYzQzMWYxOTc2Yjc4YWVhYjJmOWJjNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhM2Y5ODFkMDhjNTY0NGQxMzIyZmY1ZDc5ZTZjMTRiZGQ3NmNjMmRmNWM0N2Q3NmEyMDNkYmU4ZDY0MjhmMGQifQ"
         }
       ]
@@ -97,7 +97,7 @@
           "version": "repo-lines-v1:sha256:9cbdafcce1acab8d9fef73892585a1c174327d9fde8d22f5ce9a2c531f2e8f34:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGNjZjVhZTFkNTNhNDBlNDI1ODhjM2JiMDRkMWU3M2U2NTIwODNmZTUwMDU3ZmRmYTJlNWRkNTFkYThhMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Q2Y2YxNzhmNTE3MDk0ZjQxNjRmYzM5MmVhMmQ3Mzk4ZThhZmI2ODFlMTMwYWJhYTQzMzE0ZjJiMmVkMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOWI1MmUyYmU0NWM4M2NlOTYzM2EyZGJjNTQ1YjU5MmMyODIyNjhiNTE2MjUwODYwY2RiMDA4MWQ5YzZhZjYifQ"
         },
         {
-          "resource": "repo://scripts/upgrade.sh#L285-L330",
+          "resource": "repo://scripts/upgrade.sh#L281-L326",
           "version": "repo-lines-v1:sha256:4306343a6e29b922e9bda22359e200baa120ee24c0014b60acd4c0eaa0ab61cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZmY3ODExYTIwOWUyYTg0NzkyMzBiYmI5YjZiYzE5ZjdmMzExZDNhZjM4M2VjMzUwYzFkYjJhN2U3ZDU0OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMDQ3ZDk3ODZhM2M5MmNmNTk0ZmFiYmNiNTlkODQzOTA0MjI5OTAyYzQ3Njk5NTk0ZTFiYTQxMTRkYzE2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -129,44 +129,10 @@
           "version": "repo-lines-v1:sha256:db62be3df59cd0bd666a0cf25f833070bf6b4ca4670caf2e6065a45aa199307a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwMmFkMzc5MDlkY2RhMGUzMTY4ZjNhNzJmOTg2NGQzOGQ1MGY1NzUxYjEwYzBhODkwNWVmMjg0NDNiMDY2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI2MDJiOWNhMmM4ZTdhZTBhZDQxNThmZGY4MmI2YmM4MzIyN2JkNGQyZTVhN2M4ZDMwMzI5ZTAzNDIwOWIyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5OGI3MmEzM2U0YTU1Y2EwNWI5Nzc0ZTAwMTI0NjdlMmM4ZTc1Zjc3MTQ2ZmY5OWViMGM5MjY1ZGQxNTdiNiJ9"
         }
       ]
-    },
-    {
-      "id": "claim_25c7550909fb496ba6cc07f2562a962a",
-      "statement": "upgrade.sh runs claude-mem-python.sh before the all-up-to-date exit and ignores its exit code.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/upgrade.sh#L234-L236",
-          "version": "repo-lines-v1:sha256:08025aa9d3985a8a459fa19d7b16a528d0832f2c68ba2032226c52637b88dade:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAxOWNkNzVlYmE4YzFmZmIzMzFjZTFhZGRkZTdhNGE1Zjc4ZjhmYTgzODMwMjViZWNmYzZiZTA0ZTI0ZmE0YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2NTI2ZDk5NTBhOThlZmNjZmUyMWMzYjYzMjJlMmUwZjIzNWI0OGZjY2U3NTY2ODMxMGFhZWZlNmQyNTkyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzI0NTA3OGFhZTc4Njc3NmUwMjRlY2YzNmZlMWFhZDlmNmFmMzc1OTBlZWYxYzcxYTE1YWY3YWU0NDIxYTk2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdmMzdjOTE2ZTZmZjFmZDgwYjRiZTZiMTU1YWMzODE4Y2FhYmE0ZmRkZjg4ZTU4ZmI0ZjU4MGNhYjhlMjMzMiJ9"
-        }
-      ]
-    },
-    {
-      "id": "claim_bc62f88257ef4d6883461b77910af8aa",
-      "statement": "claude-mem-python.sh probes CLAUDE_MEM_PYTHON_VERSION (default 3.13) under uv, falls back to 3.12 then 3.11, writes the first working one to ~/.claude-mem/settings.json, and exits 1 when none starts.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/claude-mem-python.sh#L1-L86",
-          "version": "repo-lines-v1:sha256:5c43e728a9d96455352625f1092b432ab13ef5e74d0d5e821d739eb5b009da8a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjg2OGMyYzQ0ZjA1MzYxOWNlZjFjYzM4M2UxZDUzMDc0M2I1NzRjYTE5MmFjZTkxNjhhOWNjZjQ2YTg2ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
-      "id": "claim_dff54463260a4450b55b8ec4a33320ee",
-      "statement": "claude-mem-python.sh skips when claude-mem is not installed, uv is missing, or CLAUDE_MEM_PYTHON_VERSION is set in the environment; tests live in tests/claude-mem-python.bats.",
-      "evidence": [
-        {
-          "resource": "repo://scripts/claude-mem-python.sh#L13-L34",
-          "version": "repo-lines-v1:sha256:cf51ea6a7f8dbc3503aba261796ef740d9e08d95623c1f20df63f4b504023cbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlNzdiZjIwOGYzMjU4ZmI4ZDUxZGIxOWEwYTRhYjliYmRmMjVhN2ZkMDE5OWFiZjlhY2QyYzcwMjZiMDUyOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZGNkODM0YWZkOGFhM2JjNTZmM2FlNzJmZjZkMWJhYWNmNDM4ZjUxODY5MmQ4NjZhZDNkNTU2YjMyNzZkZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3Mzg4MzZjNTI3ODRiZDA4NDg2OGE3MWYzMmY5N2JlMTQyMTMxN2EzNWEyYzVhYTJiNzUzY2U0MTM0ZWFmZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjODk2MzdlZjQxOTNkZTBkMDAxMDEyZTc3YWUwNmRmOGY4Mzg3OGRiMmVlM2RmNmFkZGI3YmRhZTUwOTAyNjAifQ"
-        },
-        {
-          "resource": "repo://tests/claude-mem-python.bats",
-          "version": "repo-file-v1:sha256:0c01047a537612290943d309cf8f3adf3385440d42ca47fb64463b8284ea5d45"
-        }
-      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-14T18:21:33.639Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-22T03:29:39.113Z"
   }
 }

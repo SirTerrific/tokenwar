@@ -12,7 +12,7 @@ sources:
     resource: repo://install.sh
   - id: openwiki-source-1e2898c546292dad2bfa5898
     resource: repo://tests/graphify.bats
-generated: { by: "claude-code", at: "2026-11-28T21:45:17.042Z" }
+generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
 verified:
   - by: openwiki/0.9.0
     at: 2026-12-14T02:07:17.654Z
@@ -29,8 +29,7 @@ Without durable project memory, every agent session rediscovers the tree, entry 
 
 OpenWiki differs from claude-mem: claude-mem is personal, local session memory; OpenWiki is project-owned, versioned and reviewed. Its Claims tie statements to repository evidence. Agents should read the wiki index and open only relevant pages — loading the whole wiki into every prompt erases part of the gain.
 
-<!-- openwiki: broken internal link [/openwiki/concepts/savings-accounting.md] link "/openwiki/concepts/savings-accounting.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-The accounting is a net figure: *repeated repository-reading tokens avoided − wiki generation and update tokens*. It amortizes faster with larger repos, teams and lifetimes; a throwaway repo may not break even. `tokenwar gain` reports graphify only as a per-query ratio from its own benchmark, never summed into the total (see [Savings accounting](/openwiki/concepts/savings-accounting.md)).
+The accounting is a net figure: *repeated repository-reading tokens avoided − wiki generation and update tokens*. It amortizes faster with larger repos, teams and lifetimes; a throwaway repo may not break even. `tokenwar gain` reports graphify only as a per-query ratio from its own benchmark, never summed into the total (see [Savings accounting](../concepts/savings-accounting.md)).
 
 ## Install
 
@@ -74,5 +73,4 @@ All actions are pinned by commit SHA. The workflow follows OpenWiki's maintained
 - OpenWiki: one initial generation, then updates after merges or on a schedule; treat a clean no-op as cheap and a changed update as metered work.
 - Keep generated knowledge reviewable in Git, and measure provider usage before claiming a net saving.
 
-<!-- openwiki: broken internal link [/openwiki/architecture/overview.md] link "/openwiki/architecture/overview.md" is root-absolute, which no real consumer resolves against the repository root (not a coding agent reading the page, not GitHub's Markdown renderer, not a local viewer); use a path relative to this file instead. Fix the href or restore the target, then delete this comment. -->
-Related: [Architecture overview](/openwiki/architecture/overview.md)
+Related: [Architecture overview](../architecture/overview.md)
