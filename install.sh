@@ -679,10 +679,7 @@ if ! $wired_any && [[ ! -e "$HOME/.bashrc" && ! -e "$HOME/.zshrc" ]]; then
 fi
 
 # 5. plugins + rtk + pxpipe + graphify + OpenWiki (opt-in)
-if $WITH_PLUGINS; then
-    install_plugins; wire_claude_md || true
-    bash "$INSTALL_DIR/scripts/claude-mem-python.sh" || warn "claude-mem: no working Python for Chroma vector search"
-fi
+if $WITH_PLUGINS; then install_plugins; wire_claude_md || true; fi
 if $WITH_RTK; then install_rtk; fi
 if $WITH_PXPIPE; then install_pxpipe; fi
 if $WITH_GRAPHIFY; then install_graphify; fi

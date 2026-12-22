@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.3.3] - 2026-12-21
+
+### Removed
+- `scripts/claude-mem-python.sh` (added in v0.3.2) and its calls from `tokenwar upgrade` and `install.sh --with-plugins`. Since 17.5.0, claude-mem searches by meaning with an index in its own database, without Python, uv or Chroma, and no longer reads `CLAUDE_MEM_PYTHON_VERSION`. A value the script already wrote to `~/.claude-mem/settings.json` is harmless. The old Chroma index stays on disk until you run `npx claude-mem cleanup --chroma`.
+
 ## [v0.3.2] - 2026-12-14
 
 ### Fixed

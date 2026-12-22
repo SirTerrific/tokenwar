@@ -231,10 +231,6 @@ upgrade_graphify() {
     fi
 }
 
-# A broken uv Python breaks claude-mem's Chroma whether or not anything needs
-# an update, so this runs before the "all up-to-date" exit. Never fatal.
-bash "${SCRIPT_DIR}/claude-mem-python.sh" || true
-
 # === collect work ===
 # Ask the registries now rather than trust a cache up to 24h old.
 $force_all || bash "$CHECK_UPDATES" --force --quiet >/dev/null 2>&1 || true
