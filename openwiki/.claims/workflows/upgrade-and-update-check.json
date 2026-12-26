@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b62aad6018d8a2e81a8d977feddcabe9bfe3d37c6ba8bcdd411c783c3c0f3f5d",
+  "pageVersion": "sha256:e9021973cf51a1bd4a5cad8b355f7a52fc09caa33408f2b4693da5a36321fba2",
   "claims": [
     {
       "id": "claim_ad9d4503fd35437193c0f70ed3d28cd6",
@@ -69,7 +69,7 @@
       "statement": "upgrade.sh re-runs check-updates with --force first, then asks Upgrade now? [y/N] on /dev/tty unless --yes is given, and skips when no terminal is available.",
       "evidence": [
         {
-          "resource": "repo://scripts/upgrade.sh#L234-L279",
+          "resource": "repo://scripts/upgrade.sh#L247-L292",
           "version": "repo-lines-v1:sha256:4e76fccfea7b0cf72a4e323ea090e06eb3728986de807324160fe97b8b475efe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNDRjNmJlZWI4NDdiM2M2MjA0NzE0MDg5ZDgzYmVhNjM3Yjk2NDVmYzQzMWYxOTc2Yjc4YWVhYjJmOWJjNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhM2Y5ODFkMDhjNTY0NGQxMzIyZmY1ZDc5ZTZjMTRiZGQ3NmNjMmRmNWM0N2Q3NmEyMDNkYmU4ZDY0MjhmMGQifQ"
         }
       ]
@@ -79,7 +79,7 @@
       "statement": "Plugins are upgraded by fast-forwarding the marketplace clone and then running claude plugin update with the detected scope, to avoid a permanent update-available loop.",
       "evidence": [
         {
-          "resource": "repo://scripts/upgrade.sh#L118-L160",
+          "resource": "repo://scripts/upgrade.sh#L120-L162",
           "version": "repo-lines-v1:sha256:d43899c4bba1e6eea6d7df75ce4079384d046dc7fb82af7245c368912fc93173:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNGVkNTkwM2I5ZTU1YTExNjJhYTY0ZDZhZGQ2NGE3MjEyMTU1OWEyYjBhOTljNGIzYmVlMGRmMzJmN2QyN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNWNmNzZjYTI5NTQyNzNkZjVkZjAwOTVkODk1ZjBiMTlmNGRhYzI3MWQyMWRkMzJjMmRlZjc4OWYyMDE3YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3Mzc5NWY3NDU4ZTY1ZTBhZDg1M2VlYzNlMGExYjc2MzY5ZTQzMWVmNGU2ZDYwZDgwMTQ1NjUzODQ1ZGIzNzEifQ"
         }
       ]
@@ -89,16 +89,16 @@
       "statement": "pxpipe and OpenWiki are upgraded with npm install -g at @latest, graphify through the owning uv tool, pipx or pip followed by graphify install, and tokenwar itself last with git pull --ff-only; if the final re-check fails, upgrade.sh warns and exits non-zero instead of printing Upgrade complete.",
       "evidence": [
         {
-          "resource": "repo://scripts/upgrade.sh#L1-L45",
-          "version": "repo-lines-v1:sha256:b929e0467d283eb1ed39e418408e3359be0ce527f47eb76f6d7b84daf72e999a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMTNlY2M2MDMyZTk5MjFiMDEzYTZkMTZhMDQ1Y2EwMjBmMGFkZmVhZDMxNDU1Y2ZmMzI5MWQxYTBlNmQxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YmMyODRjMWYxMGU3OTEwY2M0M2M3MTYzMzA5NTgxNDA0MjRiNmJmOTEyNjE2NmViMmUwN2Y0NjBiMzVlZDUifQ"
+          "resource": "repo://scripts/upgrade.sh#L190-L245",
+          "version": "repo-lines-v1:sha256:9cbdafcce1acab8d9fef73892585a1c174327d9fde8d22f5ce9a2c531f2e8f34:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGNjZjVhZTFkNTNhNDBlNDI1ODhjM2JiMDRkMWU3M2U2NTIwODNmZTUwMDU3ZmRmYTJlNWRkNTFkYThhMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Q2Y2YxNzhmNTE3MDk0ZjQxNjRmYzM5MmVhMmQ3Mzk4ZThhZmI2ODFlMTMwYWJhYTQzMzE0ZjJiMmVkMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZjM3YzkxNmU2ZmYxZmQ4MGI0YmU2YjE1NWFjMzgxOGNhYWJhNGZkZGY4OGU1OGZiNGY1ODBjYWI4ZTIzMzIifQ"
         },
         {
-          "resource": "repo://scripts/upgrade.sh#L177-L232",
-          "version": "repo-lines-v1:sha256:9cbdafcce1acab8d9fef73892585a1c174327d9fde8d22f5ce9a2c531f2e8f34:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjNGNjZjVhZTFkNTNhNDBlNDI1ODhjM2JiMDRkMWU3M2U2NTIwODNmZTUwMDU3ZmRmYTJlNWRkNTFkYThhMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3N2Q2Y2YxNzhmNTE3MDk0ZjQxNjRmYzM5MmVhMmQ3Mzk4ZThhZmI2ODFlMTMwYWJhYTQzMzE0ZjJiMmVkMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwOWI1MmUyYmU0NWM4M2NlOTYzM2EyZGJjNTQ1YjU5MmMyODIyNjhiNTE2MjUwODYwY2RiMDA4MWQ5YzZhZjYifQ"
+          "resource": "repo://scripts/upgrade.sh#L293-L339",
+          "version": "repo-lines-v1:sha256:5522af07ad723b5a06fc4e0354ed811406da2671faaebe6497e93c0f611507a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYTg2NmMwZTEwYjAwMzY1YWJlYTYzZjc5ZWEzODhiYThiMGZlMzZlODllYzkwN2U4ZjVjMjhhYTgzYmVlMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3NWVlMDczZmI2ZGRjNmZhOWVlYTg3MmY2YTEyMzE1Mzk3M2I2ODY4MzAxMWMxZjA1Mzg3MzUzOTIyOTE5MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://scripts/upgrade.sh#L281-L326",
-          "version": "repo-lines-v1:sha256:4306343a6e29b922e9bda22359e200baa120ee24c0014b60acd4c0eaa0ab61cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzZmY3ODExYTIwOWUyYTg0NzkyMzBiYmI5YjZiYzE5ZjdmMzExZDNhZjM4M2VjMzUwYzFkYjJhN2U3ZDU0OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMDQ3ZDk3ODZhM2M5MmNmNTk0ZmFiYmNiNTlkODQzOTA0MjI5OTAyYzQ3Njk5NTk0ZTFiYTQxMTRkYzE2NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://scripts/upgrade.sh#L40-L46",
+          "version": "repo-lines-v1:sha256:4c7eb6c1dfdc8da22cd41f75eff1e5d977e0ed93935905f8081a01a2ff391a14:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE3NWEyYmEyNWQwODg2NGQ2M2UyYjhlMjM5OTIwMDBkYzk3NTgyN2ViYTk2ODllZjUxNGI0MDhmZmZkNDU5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5MDQ4MGUzNjIwM2I5YjBiYzEzODNkMjFmNGEwY2YxNDVhOTUyYzBlZWU4YWM2N2Q3NzY3NGQyNjljZWU1MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUwZDE2ZmQyY2RhNTk5OTJiM2YzN2Q2YjZlYzI4MjE3ODRkNDBiNDQ4ODE2YWE4OWJiYzAwNzE3MzlmZDRjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQ1NTkzMDczNjRhOGViNTUzNmU0OTU0MjE1OTc2ODJhMDdjYzFlYTZkMDA3OGJlODdjNmVjYzY0Nzg2ODkzZSJ9"
         }
       ]
     },
@@ -129,10 +129,24 @@
           "version": "repo-lines-v1:sha256:db62be3df59cd0bd666a0cf25f833070bf6b4ca4670caf2e6065a45aa199307a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWEwMmFkMzc5MDlkY2RhMGUzMTY4ZjNhNzJmOTg2NGQzOGQ1MGY1NzUxYjEwYzBhODkwNWVmMjg0NDNiMDY2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI2MDJiOWNhMmM4ZTdhZTBhZDQxNThmZGY4MmI2YmM4MzIyN2JkNGQyZTVhN2M4ZDMwMzI5ZTAzNDIwOWIyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE5OGI3MmEzM2U0YTU1Y2EwNWI5Nzc0ZTAwMTI0NjdlMmM4ZTc1Zjc3MTQ2ZmY5OWViMGM5MjY1ZGQxNTdiNiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_40174dc4218045bc967b9c7fe3d0c734",
+      "statement": "After a successful claude-mem plugin update, upgrade.sh restarts the claude-mem worker with npx -y claude-mem@latest restart; a failed restart only warns and does not fail the upgrade.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/upgrade.sh#L164-L173",
+          "version": "repo-lines-v1:sha256:e715fc31f51b315d8e607be8ba8bba1dfedb51085948ba90749384387d7f810a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NGM0MDA5MDIzMzNlNjNlZjU3M2RjYWYyNTFlYWNiZDNiOWNhMGZiNDQwNTQwMDZkNzEwMjgwODI3OWI0NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyNDUwNzhhYWU3ODY3NzZlMDI0ZWNmMzZmZTFhYWQ5ZjZhZjM3NTkwZWVmMWM3MWExNWFmN2FlNDQyMWE5NmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3Mzc5NWY3NDU4ZTY1ZTBhZDg1M2VlYzNlMGExYjc2MzY5ZTQzMWVmNGU2ZDYwZDgwMTQ1NjUzODQ1ZGIzNzEifQ"
+        },
+        {
+          "resource": "repo://tests/upgrade.bats#L107-L146",
+          "version": "repo-lines-v1:sha256:4da092d676755fc2e8ddc020633b57016fa6a0ab48e4d456d0d7ed870ced8708:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZDMyMzJkODU2ZTg1YjFlYzk4ZjhlM2EyOWY3MzdmMGMxOGU3MjcwZDYyMzNmN2Y4ZmE0NTMxMzc5NjZkYTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZjdhMGRhYzE1Y2ZkYjE3MmViMmY0ZTUzNDI0ZTE3NDc1MmUyMzcxNWJmMDU2M2FmMzU1MTNmNzcyMmMzZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2Y2RkMmE1MzQ1ZTA3MGEzNDM0YjZlZjMxYTE5YTA2MjI5ZjhhNjUwZTU4N2U2ZGE3MGYzNDIwOGUzYzRlOWIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.11.0",
-    "at": "2026-12-22T03:29:39.113Z"
+    "at": "2026-12-26T22:12:29.873Z"
   }
 }

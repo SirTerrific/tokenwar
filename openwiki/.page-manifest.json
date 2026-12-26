@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "pages": {
     "/openwiki/architecture/overview.md": {
+      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
+      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3",
       "pageVersion": "sha256:12722e4eb4154684b96ebb9dfb27e7b67cc7e38c28abee59b831a379ccb138c4",
       "completedBy": "claude-code",
-      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3",
-      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
-      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3"
+      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/concepts/savings-accounting.md": {
       "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
@@ -16,18 +16,18 @@
       "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/concepts/scan-and-audit.md": {
+      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
+      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3",
       "pageVersion": "sha256:119b5a77e7ffb0ebb7d83739b894a0adb25f66f1c05557fefef97ad1059b0ba9",
       "completedBy": "claude-code",
-      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3",
-      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
-      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3"
+      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/integrations/providers-and-launcher.md": {
+      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
+      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3",
       "pageVersion": "sha256:0f592b25aaca74f1762399141fc839601816c746441784b9fa4d4d8ba459b3a8",
       "completedBy": "claude-code",
-      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3",
-      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
-      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3"
+      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/integrations/pxpipe.md": {
       "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
@@ -37,11 +37,11 @@
       "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/operations/project-memory.md": {
+      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
+      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3",
       "pageVersion": "sha256:8440547f6ce2cc8b687940bf8fd66c0be2cc38c961b2ea47cf475b780096e273",
       "completedBy": "claude-code",
-      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3",
-      "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
-      "sourceFingerprint": "sha256:caae562f0840676c0db8da3a1d09c619962038cd6cdc73ca526715330a2b7cf3"
+      "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/platform/windows.md": {
       "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
@@ -65,11 +65,11 @@
       "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/workflows/install-and-uninstall.md": {
+      "gitHead": "e867c8b2d55124eb41bbdd39ba695d37a2cf6113",
+      "sourceFingerprint": "sha256:b5794fae9ed771751f39d57186966a61e25db0cbee326754e46f6619f44873e7",
       "pageVersion": "sha256:801f742e50bf183974c4be550b40021d606d4bdbe24f7f3f92049ddbf6c7623c",
       "completedBy": "claude-code",
-      "completedRunId": "75888b23-87d4-4b01-9afc-88314317d0d2",
-      "gitHead": "e867c8b2d55124eb41bbdd39ba695d37a2cf6113",
-      "sourceFingerprint": "sha256:b5794fae9ed771751f39d57186966a61e25db0cbee326754e46f6619f44873e7"
+      "completedRunId": "75888b23-87d4-4b01-9afc-88314317d0d2"
     },
     "/openwiki/workflows/status-check-toggle.md": {
       "gitHead": "a2b2c27bf92818a26eb7d3a47453f9315cce3fbb",
@@ -79,11 +79,11 @@
       "completedRunId": "0faee9c9-f28b-45a0-9804-916c788aa4a3"
     },
     "/openwiki/workflows/upgrade-and-update-check.md": {
-      "pageVersion": "sha256:b62aad6018d8a2e81a8d977feddcabe9bfe3d37c6ba8bcdd411c783c3c0f3f5d",
+      "pageVersion": "sha256:e9021973cf51a1bd4a5cad8b355f7a52fc09caa33408f2b4693da5a36321fba2",
       "completedBy": "claude-code",
-      "completedRunId": "75888b23-87d4-4b01-9afc-88314317d0d2",
-      "gitHead": "e867c8b2d55124eb41bbdd39ba695d37a2cf6113",
-      "sourceFingerprint": "sha256:b5794fae9ed771751f39d57186966a61e25db0cbee326754e46f6619f44873e7"
+      "completedRunId": "6cb49fe9-08a2-4424-8662-753822989ec3",
+      "gitHead": "2a28e1eca3c42fa95983a079a4a56e294597447e",
+      "sourceFingerprint": "sha256:b5def395b54e174668c03502ed02b1f0b7323ad06f243c9654488b5c916ae463"
     }
   }
 }

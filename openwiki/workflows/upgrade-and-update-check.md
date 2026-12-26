@@ -14,10 +14,12 @@ sources:
     resource: repo://scripts/upgrade.sh
   - id: openwiki-source-fa11633e38cde66c15508bcc
     resource: repo://tests/rtk-update.bats
-generated: { by: "claude-code", at: "2026-12-22T03:29:39.113Z" }
+  - id: openwiki-source-36eed53f0a5ce37e0b7eea23
+    resource: repo://tests/upgrade.bats
+generated: { by: "claude-code", at: "2026-12-26T22:12:29.873Z" }
 verified:
   - by: openwiki/0.11.0
-    at: 2026-12-22T03:29:39.113Z
+    at: 2026-12-26T22:12:29.873Z
 ---
 
 # Upgrade and update check
@@ -84,6 +86,9 @@ Flow:
 3. Apply in a fixed order, remembering failures:
    - plugins: fast-forward the marketplace clone, look up the install scope with
      `claude plugin list --json`, then `claude plugin update <slug> --scope <scope>`;
+   - claude-mem: once its plugin update succeeds, restart its background worker
+     with `npx -y claude-mem@latest restart`, because the worker otherwise keeps
+     running the old version. A failed restart only warns;
    - RTK: rebuild a path-installed dev build from its clone, otherwise run
      `rtk-update.sh`;
    - pxpipe and OpenWiki: `npm install -g <pkg>@latest`;
