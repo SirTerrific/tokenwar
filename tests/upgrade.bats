@@ -16,6 +16,10 @@ setup() {
     export CHECK_LOG="$HOME/check-calls.log"
     export TW_CHECK_UPDATES="$MOCK_BIN/check-updates.sh"
     printf '#!/usr/bin/env bash\necho "$*" >> "%s"\n' "$CHECK_LOG" > "$TW_CHECK_UPDATES"
+    # Always stub npx: the real one would restart the developer's claude-mem worker.
+    export NPX_LOG="$HOME/npx-calls.log"
+    printf '#!/usr/bin/env bash\necho "$*" >> "%s"\nexit "${NPX_RC:-0}"\n' "$NPX_LOG" > "$MOCK_BIN/npx"
+    chmod +x "$MOCK_BIN/npx"
 }
 
 teardown() {
@@ -98,6 +102,47 @@ EOF
     # without it, `plugin update` defaults to user scope and fails).
     grep -q "plugin update claude-mem@thedotmack --scope local" "$CLAUDE_LOG"
     grep -q "plugin update context-mode@context-mode --scope user" "$CLAUDE_LOG"
+}
+
+@test "claude-mem update restarts its worker" {
+    mock_claude_scoped
+    write_cache <<'EOF'
+{"tools":{"claude-mem":{"state":"update-available"}}}
+EOF
+    run bash "$SCRIPT" --yes </dev/null
+    [ "$status" -eq 0 ]
+    grep -qx -- "-y claude-mem@latest restart" "$NPX_LOG"
+}
+
+@test "claude-mem worker restart failure warns but does not fail the upgrade" {
+    mock_claude_scoped
+    write_cache <<'EOF'
+{"tools":{"claude-mem":{"state":"update-available"}}}
+EOF
+    NPX_RC=1 run bash "$SCRIPT" --yes </dev/null
+    [ "$status" -eq 0 ]
+    [[ "$output" == *"run: npx claude-mem restart"* ]]
+}
+
+@test "claude-mem worker is left alone when claude-mem is not updated" {
+    mock_claude_scoped
+    write_cache <<'EOF'
+{"tools":{"context-mode":{"state":"update-available"},"claude-mem":{"state":"up-to-date"}}}
+EOF
+    run bash "$SCRIPT" --yes </dev/null
+    [ "$status" -eq 0 ]
+    [ ! -f "$NPX_LOG" ]
+}
+
+@test "claude-mem worker is not restarted when the plugin update fails" {
+    printf '#!/usr/bin/env bash\n[[ "$2" == update ]] && exit 1\nexit 0\n' > "$MOCK_BIN/claude"
+    chmod +x "$MOCK_BIN/claude"
+    write_cache <<'EOF'
+{"tools":{"claude-mem":{"state":"update-available"}}}
+EOF
+    run bash "$SCRIPT" --yes </dev/null
+    [ "$status" -ne 0 ]
+    [ ! -f "$NPX_LOG" ]
 }
 
 @test "refreshes the update check live before reading the cache" {

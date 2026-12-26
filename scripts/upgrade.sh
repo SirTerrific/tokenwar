@@ -39,9 +39,11 @@ readonly SLUG_PONY="ponytail@ponytail"
 readonly CLAUDE_BIN="claude"
 readonly CARGO_BIN="cargo"
 readonly NPM_BIN="npm"
+readonly NPX_BIN="npx"
 # @latest, never a pinned number: a pin goes stale between tokenwar releases.
 readonly PXPIPE_NPM_SPEC="pxpipe-proxy@latest"
 readonly OPENWIKI_NPM_SPEC="openwiki@latest"
+readonly MEM_NPM_SPEC="claude-mem@latest"
 readonly RTK_UPDATE_SCRIPT="${SCRIPT_DIR}/rtk-update.sh"
 # Overridable so tests can stub the network check out.
 readonly CHECK_UPDATES="${TW_CHECK_UPDATES:-${SCRIPT_DIR}/check-updates.sh}"
@@ -156,6 +158,17 @@ upgrade_plugin() {
         "$CLAUDE_BIN" plugin update "$slug" --scope "$scope"
     else
         "$CLAUDE_BIN" plugin update "$slug"
+    fi
+}
+
+# claude-mem's background worker keeps running the old version after the plugin
+# update, so restart it. The plugin itself is updated by then: a failed restart
+# only warns. From $HOME, so a project's own node_modules never shadows it.
+upgrade_claude_mem() {
+    upgrade_plugin "$SLUG_MEM" || return 1
+    say "Restarting the claude-mem worker"
+    if ! (cd "$HOME" && "$NPX_BIN" -y "$MEM_NPM_SPEC" restart </dev/null); then
+        warn "claude-mem worker not restarted, it may still run the old version — run: npx claude-mem restart"
     fi
 }
 
@@ -282,7 +295,7 @@ rc=0
 for key in "${needing[@]}"; do
     case "$key" in
         ctx)  upgrade_plugin "$SLUG_CTX"  || rc=1 ;;
-        mem)  upgrade_plugin "$SLUG_MEM"  || rc=1 ;;
+        mem)  upgrade_claude_mem          || rc=1 ;;
         cave) upgrade_plugin "$SLUG_CAVE" || rc=1 ;;
         pony) upgrade_plugin "$SLUG_PONY" || rc=1 ;;
         rtk)  upgrade_rtk                 || rc=1 ;;

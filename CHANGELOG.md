@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Dates are commit dates.
 
 ## [Unreleased]
 
+## [v0.3.4] - 2026-12-26
+
+### Fixed
+- `tokenwar upgrade` now restarts the claude-mem worker after updating the plugin (`npx -y claude-mem@latest restart`). The background worker used to keep running the old version until a manual restart. A failed restart only warns, since the plugin itself is updated.
+
 ## [v0.3.3] - 2026-12-21
 
 ### Removed
